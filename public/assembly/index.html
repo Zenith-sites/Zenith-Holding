@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore construction partnerships, business development, and building materials with Zenith Holding.">
+  <title>Zenith Holding | The Assembly</title>
+  <link rel="stylesheet" href="/assembly/styles.css">
+  <script src="/assembly/assembly.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#intro-title">Skip to content</a>
+  <header class="header">
+    <a class="brand" href="#overview" aria-label="Zenith Holding, overview"><span class="brand-mark" aria-hidden="true"></span><span>ZENITH<small>HOLDING</small></span></a>
+    <div class="header-actions"><button type="button" class="motion" id="motion" hidden><span class="motion-icon" aria-hidden="true"></span><span id="motion-label">Pause motion</span></button><a class="header-contact" href="#contact">Start a Conversation <span class="arrow" aria-hidden="true"></span></a></div>
+  </header>
+  <nav class="chapters" aria-label="Site sections">
+    <a href="#overview" aria-current="location">Overview</a>
+    <a href="#construction"><span class="full-label">Construction</span><span class="short-label">Build</span></a>
+    <a href="#business"><span class="full-label">Business</span><span class="short-label">Grow</span></a>
+    <a href="#materials"><span class="full-label">Materials</span><span class="short-label">Source</span></a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <main>
+    <section class="scene overview" id="overview" aria-labelledby="intro-title" data-active>
+      <div class="scene-inner">
+        <div class="copy">
+          <h1 id="intro-title" tabindex="-1">Ideas <em>take shape.</em></h1>
+          <p>Find a construction partner, grow your business, or source the materials your project needs.</p>
+          <a class="action primary" href="#construction">Explore Construction <span class="arrow down" aria-hidden="true"></span></a>
+        </div>
+        <figure class="stage" data-form="overview">
+          <canvas width="820" height="720" aria-hidden="true"></canvas>
+          <figcaption>Concept study <span>Architectural massing</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="scene construction" id="construction" aria-labelledby="construction-title">
+      <div class="scene-inner">
+        <div class="copy">
+          <p class="eyebrow">Construction Partnerships</p>
+          <h2 id="construction-title" tabindex="-1">Build with <em>a partner.</em></h2>
+          <p>Tell us where your project stands and the role you want a partner to play.</p>
+          <a class="action primary" href="#contact" data-service="construction">Discuss a Partnership <span class="arrow" aria-hidden="true"></span></a>
+        </div>
+        <figure class="stage" data-form="construction">
+          <canvas width="820" height="720" aria-hidden="true"></canvas>
+          <figcaption>Concept study <span>Structural frame</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="scene business" id="business" aria-labelledby="business-title">
+      <div class="scene-inner">
+        <div class="copy">
+          <p class="eyebrow">Business Development</p>
+          <h2 id="business-title" tabindex="-1">Give growth <em>a direction.</em></h2>
+          <p>Tell us what you want to achieve and which expertise, partnerships, or resources could help.</p>
+          <a class="action primary" href="#contact" data-service="business">Discuss a Growth Goal <span class="arrow" aria-hidden="true"></span></a>
+        </div>
+        <figure class="stage" data-form="business">
+          <canvas width="820" height="720" aria-hidden="true"></canvas>
+          <figcaption>Concept study <span>Interlocking forms</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="scene materials" id="materials" aria-labelledby="materials-title">
+      <div class="scene-inner">
+        <div class="copy">
+          <p class="eyebrow">Building Materials</p>
+          <h2 id="materials-title" tabindex="-1">Start with <em>the material.</em></h2>
+          <p>Share your specifications, quantities, and delivery needs to start a sourcing conversation.</p>
+          <a class="action primary" href="#contact" data-service="materials">Discuss Material Needs <span class="arrow" aria-hidden="true"></span></a>
+        </div>
+        <figure class="stage" data-form="materials">
+          <canvas width="820" height="720" aria-hidden="true"></canvas>
+          <figcaption>Concept study <span>Material layers</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="scene contact" id="contact" aria-labelledby="contact-title">
+      <div class="scene-inner">
+        <div class="copy">
+          <h2 id="contact-title" tabindex="-1">Let’s talk about <em>your project.</em></h2>
+          <p>Choose a service and share what you’d like to discuss.</p>
+        </div>
+        <div class="inquiry-pane">
+          <form id="inquiry-form" novalidate>
+            <p class="form-note">Prototype preview. Your draft stays on this page.</p>
+            <label for="service">Service</label>
+            <select id="service" name="service"><option value="general">General Inquiry</option><option value="construction">Construction Partnerships</option><option value="business">Business Development</option><option value="materials">Building Materials</option></select>
+            <label for="message">What are you working on?</label>
+            <p id="message-hint" class="form-note">Give us a short overview.</p>
+            <textarea id="message" name="message" rows="3" maxlength="1800" required aria-describedby="message-hint form-error"></textarea>
+            <p id="form-error" class="form-error" hidden>Enter a short note before previewing your inquiry.</p>
+            <button class="action primary" type="submit">Preview Inquiry <span class="arrow" aria-hidden="true"></span></button>
+          </form>
+          <section id="inquiry-preview" aria-labelledby="preview-title" hidden>
+            <h3 id="preview-title" tabindex="-1">Review your inquiry</h3>
+            <dl><div><dt>Service</dt><dd id="preview-service"></dd></div><div><dt>Your message</dt><dd id="preview-message"></dd></div></dl>
+            <p class="form-note">Preview only. No inquiry was sent.</p>
+            <button class="action primary" type="button" id="edit">Edit Inquiry <span class="arrow" aria-hidden="true"></span></button>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

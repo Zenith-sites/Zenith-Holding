@@ -21,3 +21,5 @@ Open [the motion studies](docs/motion-demo.html) from a local checkout to compar
 With the local server running, open `/studies` to compare the three [creative directions](docs/creative-directions.md). Use the top navigation to switch studies and the chapter navigation to jump within a study. The inquiry preview runs entirely in the browser.
 
 Run `npm run export:studies` to create `dist/zenith-study-comparison.html`. Open that file in a browser to switch between the updated and previous studies at the same chapter. The export reads the previous version from Git history and bundles both versions for offline use. See [the design audit](docs/design-studies-audit.md) for the findings and changes.
+
+Open `/assembly` to try a separate design concept based on architectural forms that reassemble between chapters. Each sculpture settles after its transition. Use **Pause motion** for a static view, which is also the default when reduced motion is enabled. The inquiry creates a local preview. Run `npm run export:assembly` to create the offline demo at `dist/zenith-assembly.html`.

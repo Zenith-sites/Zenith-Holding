@@ -37,9 +37,13 @@ const staticFiles = {
   '/studies': 'text/html; charset=utf-8',
   '/studies/styles.css': 'text/css; charset=utf-8',
   '/studies/studies.js': 'text/javascript; charset=utf-8',
+  '/assembly': 'text/html; charset=utf-8',
+  '/assembly/styles.css': 'text/css; charset=utf-8',
+  '/assembly/assembly.js': 'text/javascript; charset=utf-8',
   '/images/study-line.webp': 'image/webp',
   '/images/study-brief.webp': 'image/webp',
 };
+const prototypePages = { '/studies': '/studies/index.html', '/assembly': '/assembly/index.html' };
 const htmlEscapes = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const escapeHtml = (value = '') => value.replace(/[&<>"']/g, (character) => htmlEscapes[character]);
 const arrow = '<span class="arrow" aria-hidden="true"></span>';
@@ -193,7 +197,7 @@ const server = createServer(async (req, res) => {
       return;
     }
     if (Object.hasOwn(staticFiles, path)) {
-      const filePath = path === '/studies' ? '/studies/index.html' : path;
+      const filePath = prototypePages[path] ?? path;
       send(res, 200, await readFile(new URL(`./public${filePath}`, import.meta.url)), staticFiles[path]);
       return;
     }
