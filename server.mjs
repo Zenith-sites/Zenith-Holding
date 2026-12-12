@@ -34,6 +34,11 @@ const staticFiles = {
   '/fonts/instrument-sans.woff2': 'font/woff2',
   '/images/hero.webp': 'image/webp',
   ...Object.fromEntries(Object.values(services).map(({ image }) => [`/images/${image}`, 'image/webp'])),
+  '/studies': 'text/html; charset=utf-8',
+  '/studies/styles.css': 'text/css; charset=utf-8',
+  '/studies/studies.js': 'text/javascript; charset=utf-8',
+  '/images/study-line.webp': 'image/webp',
+  '/images/study-brief.webp': 'image/webp',
 };
 const htmlEscapes = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const escapeHtml = (value = '') => value.replace(/[&<>"']/g, (character) => htmlEscapes[character]);
@@ -188,7 +193,8 @@ const server = createServer(async (req, res) => {
       return;
     }
     if (Object.hasOwn(staticFiles, path)) {
-      send(res, 200, await readFile(new URL(`./public${path}`, import.meta.url)), staticFiles[path]);
+      const filePath = path === '/studies' ? '/studies/index.html' : path;
+      send(res, 200, await readFile(new URL(`./public${filePath}`, import.meta.url)), staticFiles[path]);
       return;
     }
     const serviceSlug = /^\/services\/([^/]+)$/.exec(path)?.[1];
