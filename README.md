@@ -15,3 +15,5 @@ Open `http://127.0.0.1:3000/` on the machine running the server. Use `npm run de
 The draft inquiry flow validates form input and displays a confirmation. Data is discarded after validation. No inquiry delivery, database, or account setup is required to review the prototype.
 
 The service catalogue is defined in `server.mjs`. See [the project sitemap](docs/sitemap.md) for the planned structure and future languages.
+
+Open [the motion studies](docs/motion-demo.html) from a local checkout to compare viewport-aligned scrolling and three button treatments. The [viewport motion skill](.agents/skills/viewport-motion/SKILL.md) captures the interaction requirements for future website work.
