@@ -19,3 +19,5 @@ The service catalogue is defined in `server.mjs`. See [the project sitemap](docs
 Open [the motion studies](docs/motion-demo.html) from a local checkout to compare viewport-aligned scrolling and three button treatments. The [viewport motion skill](.agents/skills/viewport-motion/SKILL.md) captures the interaction requirements for future website work.
 
 With the local server running, open `/studies` to compare the three [creative directions](docs/creative-directions.md). Use the top navigation to switch studies and the chapter navigation to jump within a study. The inquiry preview runs entirely in the browser.
+
+Run `npm run export:studies` to create `dist/zenith-study-comparison.html`. Open that file in a browser to switch between the updated and previous studies at the same chapter. The export reads the previous version from Git history and bundles both versions for offline use. See [the design audit](docs/design-studies-audit.md) for the findings and changes.

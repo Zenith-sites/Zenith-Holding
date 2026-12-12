@@ -17,6 +17,7 @@
       <a href="#brief" data-study-target="brief"><span>03</span> <b>The Brief</b></a>
     </nav>
   </header>
+  <nav class="chapter-nav" aria-label="Chapters in this study"></nav>
   <main id="main" tabindex="-1">
     <article data-study="line" aria-label="The continuous line">
       <span class="thread" aria-hidden="true"></span>
@@ -26,6 +27,10 @@
           <h1>See the project<br> take shape.</h1>
           <p class="lead">Find a construction partner, grow a business, or source building materials.</p>
           <a class="action line-action" href="#construction">Explore Construction Partnerships<span class="arrow" aria-hidden="true"></span></a>
+          <div class="line-shortcuts" role="group" aria-label="Other services">
+            <a href="#business">Business Development<span class="arrow" aria-hidden="true"></span></a>
+            <a href="#materials">Building Materials<span class="arrow" aria-hidden="true"></span></a>
+          </div>
         </div>
       </section>
       <section class="scene line-detail construction" id="construction" data-chapter="Construction" data-short-chapter="Build" tabindex="-1">
@@ -34,7 +39,7 @@
             <p class="eyebrow">Construction Partnerships</p>
             <h2>Build with a partner.</h2>
             <p class="lead">Start with the project’s stage, the role you want to play, and what a partnership could make possible.</p>
-            <a class="action line-action" href="#decision" data-goal-link="construction">Discuss a Partnership<span class="arrow" aria-hidden="true"></span></a>
+            <a class="action line-action" href="#goal-details" data-goal-link="construction">Discuss a Partnership<span class="arrow" aria-hidden="true"></span></a>
           </div>
           <figure class="line-figure"><img src="/images/construction.webp" alt="A crane and exposed concrete frame on a construction site"></figure>
         </div>
@@ -45,7 +50,7 @@
             <p class="eyebrow">Business Development</p>
             <h2>Turn a priority into a plan.</h2>
             <p class="lead">Bring a growth goal into focus, then identify the relationships and decisions that can move it forward.</p>
-            <a class="action line-action" href="#decision" data-goal-link="business">Discuss a Business Goal<span class="arrow" aria-hidden="true"></span></a>
+            <a class="action line-action" href="#goal-details" data-goal-link="business">Discuss a Business Goal<span class="arrow" aria-hidden="true"></span></a>
           </div>
           <ol class="growth-map" aria-label="Business development conversation">
             <li><span>01</span> Clarify the opportunity</li><li><span>02</span> Find the right relationships</li><li><span>03</span> Agree on the next step</li>
@@ -58,7 +63,7 @@
             <p class="eyebrow">Building Materials</p>
             <h2>Start with the right material.</h2>
             <p class="lead">Share the specifications and quantities you know, along with when and where the materials are needed.</p>
-            <a class="action line-action" href="#decision" data-goal-link="materials">Start a Materials Inquiry<span class="arrow" aria-hidden="true"></span></a>
+            <a class="action line-action" href="#goal-details" data-goal-link="materials">Start a Materials Inquiry<span class="arrow" aria-hidden="true"></span></a>
           </div>
           <figure class="line-figure"><img src="/images/materials.webp" alt="Stacked limestone and terracotta samples"></figure>
         </div>
@@ -71,9 +76,9 @@
           <div class="enter">
             <h1>What are you<br> working on?</h1>
             <div class="goal-options" role="group" aria-label="Choose your goal">
-              <button type="button" data-goal="construction"><span>Find a construction partner</span><span class="arrow" aria-hidden="true"></span></button>
-              <button type="button" data-goal="business"><span>Grow a business</span><span class="arrow" aria-hidden="true"></span></button>
-              <button type="button" data-goal="materials"><span>Source materials</span><span class="arrow" aria-hidden="true"></span></button>
+              <button type="button" data-goal="construction" aria-labelledby="construction-label" aria-describedby="construction-outcome"><span><strong class="goal-label" id="construction-label">Find a construction partner</strong><small id="construction-outcome">Define your project stage and the role you need filled.</small></span><span class="arrow" aria-hidden="true"></span></button>
+              <button type="button" data-goal="business" aria-labelledby="business-label" aria-describedby="business-outcome"><span><strong class="goal-label" id="business-label">Grow a business</strong><small id="business-outcome">Clarify your growth goal and the support you need.</small></span><span class="arrow" aria-hidden="true"></span></button>
+              <button type="button" data-goal="materials" aria-labelledby="materials-label" aria-describedby="materials-outcome"><span><strong class="goal-label" id="materials-label">Source materials</strong><small id="materials-outcome">Outline specifications, quantities, and delivery needs.</small></span><span class="arrow" aria-hidden="true"></span></button>
             </div>
           </div>
           <figure class="goal-visual"><img id="goal-image" src="/images/construction.webp" alt="" width="640" height="440"><figcaption><strong id="goal-caption">Construction Partnerships</strong><span id="goal-preview">Project stage and what you want in a partner</span></figcaption></figure>
@@ -105,15 +110,29 @@
               <a href="#goal-details">Edit preparation details</a>
             </div>
           </div>
-          <form class="field-card" id="study-form">
-            <p class="form-note">Prototype preview. Information stays on this page.</p>
-            <label for="inquiry-service">Service</label>
-            <select id="inquiry-service"><option value="construction">Construction Partnerships</option><option value="business">Business Development</option><option value="materials">Building Materials</option></select>
-            <label for="inquiry-message">What should we know?</label>
-            <textarea id="inquiry-message" rows="3" required></textarea>
-            <button class="action decision-action" type="submit">Preview Inquiry<span class="arrow" aria-hidden="true"></span></button>
-            <p role="status" id="study-confirmation"></p>
-          </form>
+          <div class="inquiry-column">
+            <form class="field-card" id="study-form" novalidate>
+              <p class="form-note">This prototype keeps your draft on this page.</p>
+              <label for="inquiry-service">Service</label>
+              <select id="inquiry-service"><option value="construction">Construction Partnerships</option><option value="business">Business Development</option><option value="materials">Building Materials</option></select>
+              <label for="inquiry-message">What should we know? <span class="required">Required</span></label>
+              <p class="field-hint" id="inquiry-hint"></p>
+              <textarea id="inquiry-message" rows="3" required aria-describedby="inquiry-hint inquiry-error"></textarea>
+              <p id="inquiry-error" class="field-error" hidden></p>
+              <button class="action decision-action" type="submit">Preview Inquiry<span class="arrow" aria-hidden="true"></span></button>
+            </form>
+            <section id="inquiry-review" class="field-card" aria-labelledby="review-heading" hidden>
+              <h3 id="review-heading" tabindex="-1">Review your inquiry</h3>
+              <dl class="review-details">
+                <div><dt>Service</dt><dd id="review-service"></dd></div>
+                <div id="review-preparation-row" hidden><dt id="review-preparation-label"></dt><dd id="review-preparation"></dd></div>
+                <div id="review-checklist-row" hidden><dt>Information you have</dt><dd id="review-checklist"></dd></div>
+                <div><dt>Your message</dt><dd id="review-message"></dd></div>
+              </dl>
+              <p class="form-note">Preview only. No inquiry was sent.</p>
+              <button class="action decision-action" type="button" id="edit-inquiry">Edit Inquiry<span class="arrow" aria-hidden="true"></span></button>
+            </section>
+          </div>
         </div>
       </section>
     </article>
@@ -139,12 +158,17 @@
       </section>
       <section class="scene brief-scene" id="brief-checklist" data-chapter="Checklist" tabindex="-1">
         <div class="sheet enter">
-          <div class="sheet-copy"><p class="eyebrow">Illustrative Brief · First Conversation</p><h2>What do we need to start?</h2><p>A short project summary is enough to make the first discussion specific.</p><a class="action paper-action" href="#decision" data-goal-link="construction">Prepare a Partnership Inquiry<span class="arrow" aria-hidden="true"></span></a></div>
-          <dl class="sheet-notes"><div><dt>01</dt><dd>The site and intended project</dd></div><div><dt>02</dt><dd>The current stage and key milestones</dd></div><div><dt>03</dt><dd>The kind of participation you’re looking for</dd></div></dl>
+          <div class="sheet-copy"><p class="eyebrow">Illustrative Brief · First Conversation</p><h2>What do we need to start?</h2><p>Mark the information you have. You can prepare an inquiry at any point, and your selections will appear in its preview.</p><a class="action paper-action" href="#goal-inquiry" data-goal-link="construction">Prepare a Partnership Inquiry<span class="arrow" aria-hidden="true"></span></a></div>
+          <fieldset class="brief-checklist">
+            <legend>Information you have</legend>
+            <p id="brief-progress" role="status">0 of 3 ready</p>
+            <label><input type="checkbox" value="Site and project summary"> Site and project summary</label>
+            <label><input type="checkbox" value="Stage and milestones"> Stage and milestones</label>
+            <label><input type="checkbox" value="Type of partnership"> Type of partnership</label>
+          </fieldset>
         </div>
       </section>
     </article>
   </main>
-  <nav class="chapter-nav" aria-label="Chapters in this study"></nav>
 </body>
 </html>
