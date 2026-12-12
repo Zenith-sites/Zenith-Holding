@@ -1,7 +1,7 @@
 # Zenith Holding website sitemap
 
 - **Status** · Draft for review
-- **First release** · English
+- **First release** · English with an international tone and no geographic references in the public copy
 - **Primary audience** · Investors and investment companies
 - **Secondary audience** · Individual clients
 
@@ -47,6 +47,5 @@ Partner referral copy should explain that Zenith Holding makes the introduction 
 
 ## Open decisions
 
-- Confirm launch geography before writing location-specific copy and referral eligibility details.
 - Confirm the offering, available proof points, and contact details for each priority service before drafting its final content.
 - Confirm the names, URLs, and purposes of the two related websites before placing their links.
