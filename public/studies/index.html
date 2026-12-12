@@ -10,7 +10,7 @@
 <body>
   <a class="skip" href="#main">Skip to study</a>
   <header class="switcher">
-    <a class="wordmark" href="#line" aria-label="Zenith Holding, first design study"><span class="mark" aria-hidden="true"></span> Zenith Holding</a>
+    <a class="wordmark" href="#line" aria-label="Zenith Holding, first design study"><span class="mark" aria-hidden="true"></span><span class="brand-name">Zenith Holding</span></a>
     <nav aria-label="Design studies">
       <a href="#line" data-study-target="line" aria-current="location"><span>01</span> <b>The Line</b></a>
       <a href="#decision" data-study-target="decision"><span>02</span> <b>The Decision</b></a>
@@ -20,16 +20,15 @@
   <main id="main" tabindex="-1">
     <article data-study="line" aria-label="The continuous line">
       <span class="thread" aria-hidden="true"></span>
-      <section class="scene line-cover" id="line" data-chapter="Overview" tabindex="-1">
+      <section class="scene line-cover" id="line" data-chapter="Overview" data-short-chapter="Start" tabindex="-1">
         <img class="cover-image" src="/images/study-line.webp" alt="" fetchpriority="high">
         <div class="wrap line-intro enter">
-          <p class="eyebrow">Zenith Holding</p>
           <h1>See the project<br> take shape.</h1>
-          <p class="lead">Construction partnerships, business development, and building materials for your next project.</p>
-          <a class="action line-action" href="#construction">Explore the first chapter<span class="arrow" aria-hidden="true"></span></a>
+          <p class="lead">Find a construction partner, grow a business, or source building materials.</p>
+          <a class="action line-action" href="#construction">Explore Construction Partnerships<span class="arrow" aria-hidden="true"></span></a>
         </div>
       </section>
-      <section class="scene line-detail construction" id="construction" data-chapter="Construction" tabindex="-1">
+      <section class="scene line-detail construction" id="construction" data-chapter="Construction" data-short-chapter="Build" tabindex="-1">
         <div class="wrap line-grid">
           <div class="chapter-copy enter">
             <p class="eyebrow">Construction Partnerships</p>
@@ -40,7 +39,7 @@
           <figure class="line-figure"><img src="/images/construction.webp" alt="A crane and exposed concrete frame on a construction site"></figure>
         </div>
       </section>
-      <section class="scene line-detail business" id="business" data-chapter="Business" tabindex="-1">
+      <section class="scene line-detail business" id="business" data-chapter="Business" data-short-chapter="Grow" tabindex="-1">
         <div class="wrap line-grid">
           <div class="chapter-copy enter">
             <p class="eyebrow">Business Development</p>
@@ -53,7 +52,7 @@
           </ol>
         </div>
       </section>
-      <section class="scene line-detail materials" id="materials" data-chapter="Materials" tabindex="-1">
+      <section class="scene line-detail materials" id="materials" data-chapter="Materials" data-short-chapter="Source" tabindex="-1">
         <div class="wrap line-grid">
           <div class="chapter-copy enter">
             <p class="eyebrow">Building Materials</p>
@@ -70,15 +69,14 @@
       <section class="scene decision-cover" id="decision" data-chapter="Choose" tabindex="-1">
         <div class="wrap decision-grid">
           <div class="enter">
-            <p class="eyebrow">Find your starting point</p>
             <h1>What are you<br> working on?</h1>
-            <div class="goal-options" aria-label="Choose your goal">
+            <div class="goal-options" role="group" aria-label="Choose your goal">
               <button type="button" data-goal="construction"><span>Find a construction partner</span><span class="arrow" aria-hidden="true"></span></button>
               <button type="button" data-goal="business"><span>Grow a business</span><span class="arrow" aria-hidden="true"></span></button>
               <button type="button" data-goal="materials"><span>Source materials</span><span class="arrow" aria-hidden="true"></span></button>
             </div>
           </div>
-          <figure class="goal-visual"><img id="goal-image" src="/images/construction.webp" alt=""><figcaption id="goal-caption">Construction Partnerships</figcaption></figure>
+          <figure class="goal-visual"><img id="goal-image" src="/images/construction.webp" alt="" width="640" height="440"><figcaption><strong id="goal-caption">Construction Partnerships</strong><span id="goal-preview">Project stage and what you want in a partner</span></figcaption></figure>
         </div>
       </section>
       <section class="scene decision-details" id="goal-details" data-chapter="Prepare" tabindex="-1">
@@ -102,7 +100,10 @@
           <div class="enter">
             <p class="eyebrow">Your inquiry</p>
             <h2>Start the conversation.</h2>
-            <p class="lead" id="inquiry-context"></p>
+            <div class="inquiry-summary">
+              <p id="inquiry-context"></p>
+              <a href="#goal-details">Edit preparation details</a>
+            </div>
           </div>
           <form class="field-card" id="study-form">
             <p class="form-note">Prototype preview. Information stays on this page.</p>
@@ -126,19 +127,19 @@
       </section>
       <section class="scene brief-scene" id="project-stage" data-chapter="Stage" tabindex="-1">
         <div class="sheet enter">
-          <div class="sheet-copy"><p class="eyebrow">01 / Project stage</p><h2>Where does the project stand?</h2><p>This illustrative project is at the feasibility stage. The site and initial brief are available for discussion. The development plan and responsibilities are open.</p><a class="action paper-action" href="#partner-role">Next Sheet<span class="arrow" aria-hidden="true"></span></a></div>
+          <div class="sheet-copy"><p class="eyebrow">Illustrative Brief · Project Stage</p><h2>Where does the project stand?</h2><p>This project is at the feasibility stage. The site and initial brief are available for discussion. The development plan and responsibilities are open.</p><a class="action paper-action" href="#partner-role">Explore the Partner’s Role<span class="arrow" aria-hidden="true"></span></a></div>
           <dl class="sheet-notes"><div><dt>In hand</dt><dd>Site information and a preliminary brief</dd></div><div><dt>To discuss</dt><dd>Development goals and partner responsibilities</dd></div><div><dt>First decision</dt><dd>What should be investigated before proceeding?</dd></div></dl>
         </div>
       </section>
       <section class="scene brief-scene" id="partner-role" data-chapter="Role" tabindex="-1">
         <div class="sheet enter">
-          <div class="sheet-copy"><p class="eyebrow">02 / Partnership</p><h2>How might Zenith take part?</h2><p>The first discussion covers roles, contributions, and the decisions each party would need to make before committing.</p><a class="action paper-action" href="#brief-checklist">What to Bring<span class="arrow" aria-hidden="true"></span></a></div>
+          <div class="sheet-copy"><p class="eyebrow">Illustrative Brief · Partnership</p><h2>How might Zenith take part?</h2><p>The first discussion covers roles, contributions, and the decisions each party would need to make before committing.</p><a class="action paper-action" href="#brief-checklist">See What to Bring<span class="arrow" aria-hidden="true"></span></a></div>
           <dl class="sheet-notes"><div><dt>Scope</dt><dd>Where collaboration could help the project</dd></div><div><dt>Inputs</dt><dd>What each party could contribute</dd></div><div><dt>Decision</dt><dd>What needs to be agreed before starting</dd></div></dl>
         </div>
       </section>
       <section class="scene brief-scene" id="brief-checklist" data-chapter="Checklist" tabindex="-1">
         <div class="sheet enter">
-          <div class="sheet-copy"><p class="eyebrow">03 / First conversation</p><h2>What do we need to start?</h2><p>A short project summary is enough to make the first discussion specific.</p><a class="action paper-action" href="#decision" data-goal-link="construction">Prepare a Partnership Inquiry<span class="arrow" aria-hidden="true"></span></a></div>
+          <div class="sheet-copy"><p class="eyebrow">Illustrative Brief · First Conversation</p><h2>What do we need to start?</h2><p>A short project summary is enough to make the first discussion specific.</p><a class="action paper-action" href="#decision" data-goal-link="construction">Prepare a Partnership Inquiry<span class="arrow" aria-hidden="true"></span></a></div>
           <dl class="sheet-notes"><div><dt>01</dt><dd>The site and intended project</dd></div><div><dt>02</dt><dd>The current stage and key milestones</dd></div><div><dt>03</dt><dd>The kind of participation you’re looking for</dd></div></dl>
         </div>
       </section>

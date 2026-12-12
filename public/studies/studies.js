@@ -15,18 +15,21 @@ let currentGoal = 'construction';
 const goals = {
   construction: {
     heading: 'Find a construction partner', service: 'Construction Partnerships', image: '/images/construction.webp',
+    preview: 'Project stage and what you want in a partner',
     description: 'Tell us about the project and the type of participation you have in mind.',
     label: 'Project stage', options: ['Early idea', 'Feasibility', 'Design and approvals', 'Ready for construction'],
     checklist: ['A short project description', 'The stage and next milestone', 'The role you want a partner to play'],
   },
   business: {
     heading: 'Grow a business', service: 'Business Development', image: '/images/business.webp',
+    preview: 'Growth priorities and the relationships that could support them',
     description: 'Share the business opportunity you want to develop and what a useful next step would look like.',
     label: 'Growth priority', options: ['Build partnerships', 'Identify growth opportunities', 'Develop an initiative'],
     checklist: ['Your business and target audience', 'The opportunity you want to pursue', 'The result you want to achieve'],
   },
   materials: {
     heading: 'Source materials', service: 'Building Materials', image: '/images/materials.webp',
+    preview: 'Specifications, quantities, and delivery needs',
     description: 'Share what you need to source and when it should reach your project.',
     label: 'Sourcing stage', options: ['Exploring options', 'Confirming specifications', 'Ready for a quote'],
     checklist: ['Specifications or a material list', 'Estimated quantities', 'Delivery timing and requirements'],
@@ -34,8 +37,20 @@ const goals = {
 };
 const goalDetail = document.querySelector('#goal-detail');
 const inquiryService = document.querySelector('#inquiry-service');
+const inquiryMessage = document.querySelector('#inquiry-message');
 const confirmation = document.querySelector('#study-confirmation');
 const retainedDetails = new Map();
+const retainedMessages = new Map();
+const goalImage = document.querySelector('#goal-image');
+const goalCaption = document.querySelector('#goal-caption');
+const goalPreview = document.querySelector('#goal-preview');
+
+function previewGoal(key) {
+  const goal = goals[key];
+  goalImage.src = goal.image;
+  goalCaption.textContent = goal.service;
+  goalPreview.textContent = goal.preview;
+}
 
 function updateInquiry() {
   const heading = goals[currentGoal].heading;
@@ -49,8 +64,7 @@ function setGoal(key) {
   currentGoal = key;
   document.querySelector('#goal-heading').textContent = goal.heading;
   document.querySelector('#goal-description').textContent = goal.description;
-  document.querySelector('#goal-image').src = goal.image;
-  document.querySelector('#goal-caption').textContent = goal.service;
+  previewGoal(key);
   document.querySelector('#detail-label').textContent = goal.label;
   goalDetail.replaceChildren(new Option('Select an option (optional)', ''), ...goal.options.map(option => new Option(option, option)));
   goalDetail.value = retainedDetails.get(key) ?? '';
@@ -60,6 +74,7 @@ function setGoal(key) {
     return item;
   }));
   inquiryService.value = key;
+  inquiryMessage.value = retainedMessages.get(key) ?? '';
   updateInquiry();
 }
 
@@ -129,14 +144,29 @@ function activateStudy(study) {
   chapterNav.replaceChildren(...scenes.map(scene => {
     const link = document.createElement('a');
     link.href = `#${scene.id}`;
-    link.textContent = scene.dataset.chapter;
+    const label = document.createElement('span');
+    label.textContent = scene.dataset.chapter;
+    link.append(label);
+    if (scene.dataset.shortChapter) {
+      label.className = 'chapter-full';
+      const short = document.createElement('span');
+      short.className = 'chapter-short';
+      short.textContent = scene.dataset.shortChapter;
+      short.setAttribute('aria-hidden', 'true');
+      link.append(short);
+      link.setAttribute('aria-label', `${scene.dataset.shortChapter} · ${scene.dataset.chapter}`);
+    }
     return link;
   }));
   return true;
 }
 
 function goTo(scene, { focus = false, instant = false } = {}) {
-  if (focus) scene.focus({ preventScroll: true });
+  if (focus) {
+    const heading = scene.querySelector('h1, h2');
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+  }
   scene.scrollIntoView({ behavior: instant || reduced.matches ? 'instant' : 'smooth', block: 'start' });
   if (instant || reduced.matches) showScene(scene);
 }
@@ -177,7 +207,19 @@ function carryLabel(button, scene) {
   ], { duration: 550, easing: 'cubic-bezier(.22,.72,.24,1)' }).onfinish = () => copy.remove();
 }
 
-for (const button of document.querySelectorAll('[data-goal]')) {
+const goalOptions = document.querySelector('.goal-options');
+goalOptions.addEventListener('pointerleave', () => {
+  if (!goalOptions.contains(document.activeElement)) previewGoal(currentGoal);
+});
+goalOptions.addEventListener('focusout', event => {
+  if (!goalOptions.contains(event.relatedTarget)) previewGoal(currentGoal);
+});
+
+for (const button of goalOptions.querySelectorAll('[data-goal]')) {
+  button.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'touch') previewGoal(button.dataset.goal);
+  });
+  button.addEventListener('focus', () => previewGoal(button.dataset.goal));
   button.addEventListener('click', () => {
     const scene = document.querySelector('#goal-details');
     setGoal(button.dataset.goal);
@@ -191,7 +233,10 @@ goalDetail.addEventListener('change', () => {
   updateInquiry();
 });
 inquiryService.addEventListener('change', () => setGoal(inquiryService.value));
-document.querySelector('#inquiry-message').addEventListener('input', () => { confirmation.textContent = ''; });
+inquiryMessage.addEventListener('input', () => {
+  retainedMessages.set(currentGoal, inquiryMessage.value);
+  confirmation.textContent = '';
+});
 document.querySelector('#study-form').addEventListener('submit', event => {
   event.preventDefault();
   confirmation.textContent = `Preview ready for ${goals[currentGoal].service}. No inquiry was sent.`;
