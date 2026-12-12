@@ -1,0 +1,17 @@
+# Zenith Holding website prototype
+
+English-language draft inspired by Arup's expertise-led information architecture. The site uses original Zenith branding, typography, layouts, and imagery. Prototype photography illustrates service categories and does not represent completed Zenith projects.
+
+## Run locally
+
+Use Node.js 22 or newer. There are no package dependencies.
+
+```sh
+npm start
+```
+
+Open `http://127.0.0.1:3000/` on the machine running the server. Use `npm run dev` for watch mode. `HOST` and `PORT` can override the listener. Run `npm run check` for a syntax check.
+
+The draft inquiry flow validates form input and displays a confirmation. Data is discarded after validation. No inquiry delivery, database, or account setup is required to review the prototype.
+
+The service catalogue is defined in `server.mjs`. See [the project sitemap](docs/sitemap.md) for the planned structure and future languages.
