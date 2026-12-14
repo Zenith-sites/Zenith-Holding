@@ -123,9 +123,14 @@ html.leaving .copy, html.leaving .chapters, html.leaving .motion, html.leaving .
 /* Language screen, shown before the preloader. One small greeting in the middle changes to the language being pointed at
    (rolling up like the buttons do), with the eight names beneath it. Names use the site's own hover: the label rolls, it
    turns white and the cursor swells into its inverting disc. */
-.lang { position: fixed; z-index: 95; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 0 var(--gutter); background: #0a0b0c; text-align: center; transition: opacity .45s .08s; overflow: hidden; }
+.lang { position: fixed; z-index: 95; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 0 var(--gutter); background: #0a0b0c; text-align: center; transition: opacity .6s var(--ease); overflow: hidden; }
 .lang[hidden] { display: none; }
-.lang.is-leaving { opacity: 0; }
+.lang.is-leaving { opacity: 0; transition: opacity .45s .08s; }
+/* Opening, from the menu or on a first visit: the screen fades in and its three rows rise one after another. */
+.lang-title, .lang-greet, .lang-list { transition: opacity .8s var(--ease), transform .9s var(--ease); }
+.lang-greet { transition-delay: .1s; } .lang-list { transition-delay: .2s; }
+.lang.is-entering, .lang.is-entering .lang-title, .lang.is-entering .lang-greet, .lang.is-entering .lang-list { opacity: 0; }
+.lang.is-entering .lang-title, .lang.is-entering .lang-greet, .lang.is-entering .lang-list { transform: translateY(18px); }
 .lang-brand { text-align: left; position: absolute; top: 0; left: var(--gutter); display: inline-flex; align-items: center; gap: 10px; height: 76px; font-weight: 700; font-size: 1.18rem; line-height: .89; letter-spacing: -.04em; }
 .lang-brand small { display: block; letter-spacing: .22em; font-size: .46rem; margin-top: 5px; }
 .lang-brand .brand-mark { display: inline-block; flex: none; width: 23px; height: 23px; background: var(--copper); clip-path: polygon(0 0,100% 0,100% 24%,36% 76%,100% 76%,100% 100%,0 100%,0 76%,64% 24%,0 24%); }
@@ -152,6 +157,6 @@ html.choosing .loader-text, html.choosing .loader-note { opacity: 0; }
   .lang { gap: 16px; }
   .lang-list { max-width: 340px; gap: 0 18px; }
 }
-@media (prefers-reduced-motion: reduce) { .lang, .lang-word, .lang-item { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .lang, .lang-title, .lang-greet, .lang-list, .lang-word, .lang-item { transition: none; } }
 .lang-toast { position: fixed; left: 50%; bottom: 28px; z-index: 70; transform: translate(-50%, 12px); max-width: calc(100vw - 32px); margin: 0; padding: 12px 18px; background: var(--sand); color: #0a0b0c; font-size: .9rem; font-weight: 600; line-height: 1.3; text-align: center; opacity: 0; pointer-events: none; transition: opacity .25s, transform .3s var(--ease); }
 .lang-toast[data-show] { opacity: 1; transform: translate(-50%, 0); }

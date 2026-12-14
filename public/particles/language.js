@@ -52,8 +52,11 @@ export function chooseLanguage(panel, { still = false } = {}) {
     list.append(li);
     return { li, button, language };
   });
+  panel.classList.add('is-entering');
   panel.hidden = false;
   document.documentElement.classList.add('choosing');
+  void panel.offsetWidth;
+  requestAnimationFrame(() => requestAnimationFrame(() => panel.classList.remove('is-entering')));
   panel.classList.toggle('lang-still', still);
 
   /* The greeting rolls up and out, the next one rolls in from below. A change that arrives mid-roll waits its turn. */
