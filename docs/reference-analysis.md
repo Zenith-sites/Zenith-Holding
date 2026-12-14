@@ -35,11 +35,11 @@ Full-screen particle stage behind the page, one cloud that reshapes between chap
 
 ## Status
 
-Done in `/particles`: lit volumetric particles, dust dispersal between forms, slower guided transitions, condensed display type, mixed-weight paragraphs, preloader, and custom cursor. Still open: statement chapter, giant type, and masked text reveals. Continuous scroll was resolved as continuous background motion with guided text chapters.
+Done in `/particles`: lit volumetric particles, dust dispersal between forms, slower guided transitions, condensed display type, mixed-weight paragraphs, preloader, custom cursor, a pointer pull on nearby particles, and text-roll buttons. Still open: statement chapter, giant type, and masked text reveals. Continuous scroll was resolved as continuous background motion with guided text chapters.
 
-## Pointer reaction (checked closely)
+## Pointer reaction
 
-A zoomed close-up around the cursor shows no hole, ripple, or scatter of individual particles, and the grey cursor disc simply overlays them. The object keeps swaying on its own while the cursor is still, so most of the visible motion is time-based. A slow global lean toward the pointer is possible but not demonstrated. The video resolution limits this finding.
+The first pass of the recordings showed no local reaction, but the project owner pointed out that in the reference the part of a volume under the cursor is drawn toward it within a radius. `/particles` now does this in the vertex shader. The radius, strength, and lag are estimates from the description, not measurements, so tune them against the live site. The form also keeps a slow overall lean toward the pointer.
 
 ## Fit for Zenith
 

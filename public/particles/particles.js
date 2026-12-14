@@ -385,6 +385,7 @@ function start() {
   const dpr = Math.min(devicePixelRatio || 1, lowPower ? 1.5 : 2);
   const uniforms = {
     uT: { value: 0 }, uTime: { value: 0 }, uMotion: { value: 1 }, uSize: { value: 1.8 }, uDpr: { value: dpr }, uIntro: { value: 1 },
+    uPointer: { value: [0, 0] }, uPull: { value: 0 }, uAspect: { value: 1 }, uRadius: { value: 0.36 },
     uWarm: { value: [1.0, 0.64, 0.26] }, uCool: { value: [0.33, 0.62, 1.0] }, uSand: { value: [1.0, 0.93, 0.8] },
   };
   const material = new ShaderMaterial({
@@ -398,6 +399,7 @@ function start() {
       attribute vec4 aRand;
       uniform float uT; uniform float uTime; uniform float uMotion; uniform float uSize; uniform float uDpr; uniform float uIntro;
       uniform vec3 uWarm; uniform vec3 uCool; uniform vec3 uSand;
+      uniform vec2 uPointer; uniform float uPull; uniform float uAspect; uniform float uRadius;
       varying vec3 vColor; varying float vAlpha;
       float sel(float k, float i) { return 1.0 - step(0.5, abs(k - i)); }
       vec3 pickP(float k) { return position * sel(k, 0.0) + s1 * sel(k, 1.0) + s2 * sel(k, 2.0) + s3 * sel(k, 3.0) + s4 * sel(k, 4.0); }
@@ -429,9 +431,17 @@ function start() {
         col *= bright;
 
         vec4 mv = modelViewMatrix * vec4(p, 1.0);
-        gl_Position = projectionMatrix * mv;
+        vec4 clip = projectionMatrix * mv;
+        /* Pointer pull: particles within a radius of the cursor are drawn toward it, so that part of the volume stretches out to meet it. */
+        vec2 ndc = clip.xy / clip.w;
+        vec2 toPointer = uPointer - ndc;
+        float reach = smoothstep(uRadius, 0.0, length(toPointer * vec2(uAspect, 1.0)));
+        float pull = reach * reach * (0.5 + 0.3 * aRand.z) * uPull;
+        ndc += toPointer * pull;
+        gl_Position = vec4(ndc * clip.w, clip.zw);
+        col *= 1.0 + pull * 0.45;
         float glow = clamp(length(col), 0.0, 1.5);
-        gl_PointSize = uSize * uDpr * (0.55 + aRand.y * 0.7 + glow * 0.45) * (7.6 / -mv.z);
+        gl_PointSize = uSize * uDpr * (0.55 + aRand.y * 0.7 + glow * 0.45) * (1.0 + pull * 0.6) * (7.6 / -mv.z);
         float twinkle = 0.8 + 0.2 * sin(uTime * 1.7 + aRand.w * 60.0);
         vAlpha = clamp(0.38 + glow * 0.8, 0.0, 1.0) * (1.0 - 0.3 * scatter) * mix(1.0, twinkle, uMotion);
         vColor = col;
@@ -510,11 +520,18 @@ function start() {
     uniforms.uSize.value = (narrowQuery.matches || lowPower ? 2.2 : 1.95) * Math.max(0.8, Math.min(1.3, height / 900));
   }
 
-  /* ----- Pointer lean. In the reference recordings the particles do not react locally to the cursor; the whole form leans slowly toward it. ----- */
+  /* ----- Pointer: the whole form leans slowly toward the cursor, and particles near the cursor are pulled toward it. ----- */
+  let pullTarget = 0;
+  const pullPoint = { x: 0, y: 0 };
   addEventListener('pointermove', (event) => {
     pointer.x = (event.clientX / innerWidth - 0.5) * 2;
     pointer.y = (event.clientY / innerHeight - 0.5) * 2;
+    if (event.pointerType !== 'mouse') return;
+    if (pullTarget === 0) { pullPoint.x = pointer.x; pullPoint.y = -pointer.y; }
+    pullTarget = 1;
   }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { pullTarget = 0; });
+  addEventListener('blur', () => { pullTarget = 0; });
 
   /* ----- Render ----- */
   let paused = reducedQuery.matches;
@@ -536,6 +553,15 @@ function start() {
     uniforms.uTime.value = time;
     uniforms.uMotion.value = paused ? 0 : 1;
     uniforms.uIntro.value = paused ? 0 : intro;
+    /* The pull follows the cursor with a little lag, so the stretch feels like soft matter rather than a snap. */
+    pullPoint.x += (pointer.x - pullPoint.x) * (1 - Math.exp(-dt * 7));
+    pullPoint.y += (-pointer.y - pullPoint.y) * (1 - Math.exp(-dt * 7));
+    const wanted = paused || intro > 0.05 ? 0 : pullTarget;
+    uniforms.uPull.value += (wanted - uniforms.uPull.value) * (1 - Math.exp(-dt * 4));
+    uniforms.uPointer.value[0] = pullPoint.x;
+    uniforms.uPointer.value[1] = pullPoint.y;
+    uniforms.uAspect.value = innerWidth / innerHeight;
+    uniforms.uRadius.value = innerWidth < 700 ? 0.3 : 0.36;
     const mixView = (list) => list[index] + (list[next] - list[index]) * f;
     group.position.set(mixView(view.x), mixView(view.y), 0);
     group.scale.setScalar(mixView(view.scale));
@@ -740,7 +766,7 @@ function initCursor() {
 }
 if (matchMedia('(hover: hover) and (pointer: fine)').matches) initCursor();
 
-/* ---------- Preloader: a quiet counter, then the letters fan out on an arc before the page opens. ---------- */
+/* ---------- Preloader: a large counter that slides away, then the curtain lifts onto the assembling particles. ---------- */
 
 const loader = document.querySelector('#loader');
 const inertTargets = [...document.querySelectorAll('.header, .chapters, main')];
@@ -765,24 +791,18 @@ function finishLoading() {
 }
 
 function runLoader() {
-  const text = loader.querySelector('.loader-text');
+  const number = loader.querySelector('.loader-num');
   const minimum = 2200;
   const t0 = performance.now();
   setInert(true);
-  text.textContent = 'ZENITH 0%';
   const tick = (now) => {
     const p = Math.min(1, (now - t0) / minimum);
-    text.textContent = `ZENITH ${Math.round(100 * (1 - Math.pow(1 - p, 2.2)))}%`;
+    number.textContent = `${Math.round(100 * (1 - Math.pow(1 - p, 2.2)))}%`;
     if (p < 1) { requestAnimationFrame(tick); return; }
-    const chars = [...'ZENITH 100%'];
-    text.replaceChildren(...chars.map((char, i) => {
-      const span = document.createElement('span');
-      span.textContent = char;
-      span.style.setProperty('--i', String(i - (chars.length - 1) / 2));
-      return span;
-    }));
-    loader.classList.add('spread');
-    setTimeout(finishLoading, 1100);
+    setTimeout(() => {
+      loader.classList.add('done');
+      setTimeout(finishLoading, 500);
+    }, 250);
   };
   requestAnimationFrame(tick);
 }
