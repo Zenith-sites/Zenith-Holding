@@ -83,6 +83,7 @@ export const inquiryOptions = {
 };
 
 export const menuLinks = [
+  ['Home', '/'],
   ['Services', '/services'],
   ['Partner Referrals', '/services/partner-referrals'],
   ['About', '/about'],
