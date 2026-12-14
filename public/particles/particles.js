@@ -28,7 +28,7 @@ let shapeB = 0; /* the form it is becoming */
 let progress = 0; /* 0 to 1 from A to B */
 let activeIndex = -1;
 let onScroll = () => {};
-let intro = 1; /* 1 = particles start fully dispersed, 0 = assembled */
+let intro = 0; /* Short, non-blocking camera entrance. */
 
 /* ---------- Deterministic shape generation ---------- */
 
@@ -801,7 +801,7 @@ addEventListener('keydown', (event) => {
 
 /* In-page links move focus to the chapter heading so keyboard and screen reader users land with the content. */
 document.querySelectorAll('a[href^="#"]:not([data-draft])').forEach((link) => link.addEventListener('click', (event) => {
-  const section = document.querySelector(link.getAttribute('href'));
+  const section = document.getElementById(link.hash.slice(1))?.closest('.scene');
   if (!section) return;
   event.preventDefault();
   navigate(section, true);
@@ -886,139 +886,26 @@ if (menu) {
   menu.querySelectorAll('a, .menu-close button').forEach((el) => el.addEventListener('click', () => setOpen(false)));
 }
 
-/* ---------- Preloader: a small letter-spaced counter whose characters drop away, then the camera pulls in. ---------- */
-
-const loader = document.querySelector('#loader');
-const inertTargets = [...document.querySelectorAll('.header, .chapters, main')];
-
-function setInert(value) {
-  inertTargets.forEach((el) => el.toggleAttribute('inert', value));
-}
-
-/* Opening sequence, timed after the reference (seconds after the counter finishes):
-   0.0  letters of the counter dip and drop away one after another (back-in easing, 0.8 s each, 0.5 s stagger)
-   0.5  the camera starts pulling in and the particles fade up (3 s, quartic ease-out)
-   1.75 headline words rise out of their masks, 2.0 the rest of the hero copy, 1.75 the header */
-
-const OUT_QUART = 'cubic-bezier(0.165, 0.84, 0.44, 1)';
-const IN_BACK = 'cubic-bezier(0.6, -0.28, 0.735, 0.045)';
-
-function splitWords(heading) {
-  const words = [];
-  [...heading.childNodes].forEach((node) => {
-    if (node.nodeType === 3) {
-      node.textContent.split(/(\s+)/).forEach((part) => {
-        if (!part) return;
-        if (/^\s+$/.test(part)) { node.parentNode.insertBefore(document.createTextNode(' '), node); return; }
-        const mask = document.createElement('span');
-        const word = document.createElement('span');
-        mask.className = 'mask';
-        word.className = 'word';
-        word.textContent = part;
-        mask.append(word);
-        node.parentNode.insertBefore(mask, node);
-        words.push(word);
-      });
-      node.remove();
-    } else if (node.nodeType === 1) {
-      const mask = document.createElement('span');
-      mask.className = 'mask';
-      node.parentNode.insertBefore(mask, node);
-      mask.append(node);
-      node.classList.add('word');
-      words.push(node);
-    }
-  });
-  return words;
-}
-
-function play(el, frames, options) {
-  const animation = el.animate(frames, options);
-  animation.finished.then(() => animation.cancel()).catch(() => {});
-  return animation;
-}
-
-function playOpening() {
-  const hero = document.querySelector('#overview .copy');
-  const heading = hero?.querySelector('h1');
-  const header = document.querySelector('.header');
-  const rise = (el, from, delay, duration) => play(el,
-    [{ opacity: 0, transform: from }, { opacity: 1, transform: 'none' }],
-    { duration, delay, easing: OUT_QUART, fill: 'both' },
-  );
-  if (heading) {
-    splitWords(heading).forEach((word, i) => {
-      play(word,
-        [{ transform: 'translateY(110%) rotate(12deg)' }, { transform: 'none' }],
-        { duration: 1000, delay: 1250 + i * 100, easing: OUT_QUART, fill: 'both' },
-      );
-    });
-  }
-  if (hero) [...hero.children].filter((el) => el !== heading).forEach((el, i) => rise(el, 'translateY(40px)', 1500 + i * 90, 800));
-  if (header) rise(header, 'translateY(-50px)', 1250, 1000);
-}
-
-function finishLoading() {
-  root.classList.remove('loading');
-  setInert(false);
-  if (quiet() || !renderer) { intro = 0; return; }
-  playOpening();
-  const t0 = performance.now();
-  const run = (now) => {
-    const p = Math.min(1, (now - t0) / 3000);
-    intro = Math.pow(1 - p, 4);
+/* Settle the camera without covering the page or disabling controls. */
+function enterScene() {
+  if (!renderer || quiet() || location.hash) return;
+  intro = .30;
+  const startedAt = performance.now();
+  const enter = (now) => {
+    const progress = Math.min(1, (now - startedAt) / 700);
+    intro = quiet() || guided || goal !== 0 ? 0 : 0.30 * Math.pow(1 - progress, 3);
     onScroll();
-    if (p < 1) requestAnimationFrame(run);
-    else intro = 0;
+    if (intro > 0) requestAnimationFrame(enter);
   };
-  requestAnimationFrame(run);
-}
-
-function runLoader() {
-  const word = loader.querySelector('.loader-word');
-  const number = loader.querySelector('.loader-num');
-  const minimum = 2200;
-  const t0 = performance.now();
-  setInert(true);
-  const tick = (now) => {
-    const p = Math.min(1, (now - t0) / minimum);
-    number.textContent = `${Math.round(100 * (1 - Math.pow(1 - p, 2.2)))}%`;
-    if (p < 1) { requestAnimationFrame(tick); return; }
-    setTimeout(() => {
-      /* Each character becomes its own piece, then they leave in order. */
-      const chars = [];
-      [word, number].forEach((part) => {
-        const text = part.textContent;
-        part.textContent = '';
-        [...text].forEach((char) => {
-          const span = document.createElement('span');
-          span.className = 'loader-char';
-          span.textContent = char;
-          part.append(span);
-          chars.push(span);
-        });
-      });
-      chars.forEach((char, i) => char.animate(
-        [{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(200px)', opacity: 0 }],
-        { duration: 800, delay: (i * 500) / (chars.length - 1), easing: IN_BACK, fill: 'forwards' },
-      ));
-      loader.classList.add('done');
-      setTimeout(finishLoading, 500);
-    }, 200);
-  };
-  requestAnimationFrame(tick);
+  requestAnimationFrame(enter);
 }
 
 /* Section state and links work with or without WebGL. */
 tops = scenes.map((scene) => scene.offsetTop);
 addEventListener('resize', () => { tops = scenes.map((scene) => scene.offsetTop); updateTarget(); });
-if (renderer) start();
-else updateTarget();
-if (location.hash && document.querySelector(location.hash)?.matches('.scene')) document.querySelector(location.hash).scrollIntoView({ behavior: 'instant', block: 'start' });
-
-if (!loader || quiet() || !renderer) {
-  root.classList.remove('loading');
-  intro = 0;
-} else {
-  runLoader();
-}
+const destination = document.getElementById(location.hash.slice(1));
+if (destination?.matches('.scene')) destination.scrollIntoView({ behavior: 'instant', block: 'start' });
+if (renderer) {
+  enterScene();
+  start();
+} else updateTarget();

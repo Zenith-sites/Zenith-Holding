@@ -29,6 +29,8 @@ const inquiryOptions = {
 };
 
 const staticFiles = {
+  '/': 'text/html; charset=utf-8',
+  '/brand.css': 'text/css; charset=utf-8',
   '/styles.css': 'text/css; charset=utf-8',
   '/site.js': 'text/javascript; charset=utf-8',
   '/fonts/instrument-sans.woff2': 'font/woff2',
@@ -50,17 +52,22 @@ const staticFiles = {
   '/images/study-line.webp': 'image/webp',
   '/images/study-brief.webp': 'image/webp',
 };
-const prototypePages = { '/studies': '/studies/index.html', '/assembly': '/assembly/index.html', '/particles': '/particles/index.html' };
+const entryPages = {
+  '/': '/particles/index.html',
+  '/particles': '/particles/index.html',
+  '/studies': '/studies/index.html',
+  '/assembly': '/assembly/index.html',
+};
 const htmlEscapes = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const escapeHtml = (value = '') => value.replace(/[&<>"']/g, (character) => htmlEscapes[character]);
 const arrow = '<span class="arrow" aria-hidden="true"></span>';
 const link = (label, href, style = 'text-link') => `<a class="${style}" href="${href}">${label}${arrow}</a>`;
-const brand = '<a class="brand" href="/" aria-label="Zenith Holding home"><span class="brand-mark" aria-hidden="true"></span><span>ZENITH<span class="brand-small">HOLDING</span></span></a>';
-const navLinks = [['Services', '/services'], ['About', '/about'], ['Contact', '/contact']];
+const brand = '<a class="brand" href="/" aria-label="Zenith Holding home"><span class="brand-mark" aria-hidden="true"></span><span>ZENITH<small>HOLDING</small></span></a>';
+const navLinks = [['Services', '/services'], ['Partner Referrals', '/services/partner-referrals'], ['About', '/about'], ['Contact', '/contact']];
 
 function layout(title, content, path, description = 'Construction partnerships, business development, and building materials for investors and investment companies.') {
   const navigation = navLinks.map(([name, href]) => {
-    const current = path === href || path.startsWith(`${href}/`);
+    const current = path === href || (href === '/services' && path.startsWith('/services/') && Object.hasOwn(services, path.slice('/services/'.length)));
     return `<a href="${href}"${current ? ' aria-current="page"' : ''}>${name}</a>`;
   }).join('');
   return `<!doctype html>
@@ -70,6 +77,8 @@ function layout(title, content, path, description = 'Construction partnerships, 
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${escapeHtml(description)}">
   <title>${escapeHtml(title)}</title>
+  <meta name="theme-color" content="#0a0b0c">
+  <link rel="stylesheet" href="/brand.css">
   <link rel="stylesheet" href="/styles.css">
   <script src="/site.js" defer></script>
 </head>
@@ -79,7 +88,7 @@ function layout(title, content, path, description = 'Construction partnerships, 
     <div class="frame header-inner">
       ${brand}
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu <span aria-hidden="true">+</span></button>
-      <nav id="navigation" aria-label="Main navigation">${navigation}${link('Discuss a Project', '/inquire', 'button button-dark')}</nav>
+      <nav id="navigation" aria-label="Main navigation">${navigation}${link('Discuss a Project', '/inquire', 'header-link')}</nav>
     </div>
   </header>
   <main id="main">${content}</main>
@@ -102,23 +111,6 @@ function referralBlock() {
   return `<section class="referral"><div class="frame referral-inner"><div><h2>Partner referrals</h2><p>We can introduce you to a partner for financing, visa, company setup, or legal support.</p></div>${link('Explore Partner Referrals', '/services/partner-referrals')}</div></section>`;
 }
 
-function home() {
-  return `<section class="hero" aria-labelledby="hero-heading">
-    <img src="/images/hero.webp" alt="" fetchpriority="high" width="1774" height="887">
-    <div class="frame hero-inner">
-      <h1 id="hero-heading">Bring your next<br class="desktop-break"> project forward.</h1>
-      <p>Zenith Holding helps investors and investment companies explore construction partnerships, develop businesses, and source building materials.</p>
-      ${link('Explore Services', '/services', 'button button-accent')}
-    </div>
-  </section>
-  <section class="frame section" aria-labelledby="services-heading">
-    <div class="section-heading"><h2 id="services-heading">Our services</h2><p>Find the right starting point for your next investment, project, or business initiative.</p></div>
-    ${serviceCards()}
-  </section>
-  <section class="project"><div class="frame project-inner"><h2>Tell us what you’re working on.</h2><div><p>Share a brief overview of your opportunity or project so we can find a starting point together.</p>${link('Discuss a Project', '/inquire', 'button button-accent')}</div></div></section>
-  ${referralBlock()}`;
-}
-
 function pageHeading(title, text, breadcrumb = '') {
   return `<div class="page-heading"><div class="frame">${breadcrumb}<h1>${title}</h1><p>${text}</p></div></div>`;
 }
@@ -126,7 +118,7 @@ function pageHeading(title, text, breadcrumb = '') {
 function servicePage(service, slug) {
   const breadcrumb = '<a class="back" href="/services">← All services</a>';
   return `${pageHeading(service.title, service.intro, breadcrumb)}<section class="frame section detail">
-    <div><h2>Start a conversation</h2><p>${service.details}</p>${link(service.action, `/inquire?service=${slug}`, 'button button-dark')}</div>
+    <div><h2>Start a conversation</h2><p>${service.details}</p>${link(service.action, `/inquire?service=${slug}`, 'button')}</div>
     <img src="/images/${service.image}" alt="${service.alt}" width="640" height="440">
   </section>`;
 }
@@ -144,7 +136,7 @@ function inquiry(selected, values = {}, message = '') {
     <label for="name">Name</label><input id="name" name="name" autocomplete="name" maxlength="120" required value="${escapeHtml(values.name)}">
     <label for="email">Email</label><input id="email" type="email" name="email" autocomplete="email" maxlength="254" required value="${escapeHtml(values.email)}">
     <label for="message">What would you like to discuss?</label><span class="field-hint" id="message-hint">${escapeHtml(prompt)}</span><textarea id="message" name="message" aria-describedby="message-hint" rows="5" minlength="10" maxlength="2000" required>${escapeHtml(values.message)}</textarea>
-    <button class="button button-dark" type="submit">Try the inquiry form ${arrow}</button>
+    <button class="button" type="submit">Try the inquiry form ${arrow}</button>
   </form></section>`;
 }
 
@@ -204,7 +196,7 @@ const server = createServer(async (req, res) => {
       return;
     }
     if (Object.hasOwn(staticFiles, path)) {
-      const filePath = prototypePages[path] ?? path;
+      const filePath = entryPages[path] ?? path;
       send(res, 200, await readFile(new URL(`./public${filePath}`, import.meta.url)), staticFiles[path]);
       return;
     }
@@ -212,10 +204,7 @@ const server = createServer(async (req, res) => {
     let page;
     let title;
     let status = 200;
-    if (path === '/') {
-      title = 'Zenith Holding | Construction Partnerships, Business Development & Building Materials';
-      page = home();
-    } else if (path === '/services') {
+    if (path === '/services') {
       title = 'Services';
       page = `${pageHeading('Our services', 'Explore construction partnerships, business development, and building materials.')}<section class="frame section" aria-label="Priority services">${serviceCards()}</section>${referralBlock()}`;
     } else if (Object.hasOwn(services, serviceSlug)) {
@@ -223,25 +212,25 @@ const server = createServer(async (req, res) => {
       page = servicePage(services[serviceSlug], serviceSlug);
     } else if (path === '/services/partner-referrals') {
       title = 'Partner Referrals';
-      page = `${pageHeading(title, 'We help connect you with a partner who can review your request and provide the service.', '<a class="back" href="/services">← All services</a>')}<section class="frame section reading"><h2>Request an introduction</h2><ul class="topics">${referralTopics.map((topic) => `<li>${topic}</li>`).join('')}</ul><p>Share a short description of what you need so we can discuss the referral.</p>${link('Request an Introduction', '/inquire?service=partner-referrals', 'button button-dark')}</section>`;
+      page = `${pageHeading(title, 'We help connect you with a partner who can review your request and provide the service.', '<a class="back" href="/services">← All services</a>')}<section class="frame section reading"><h2>Request an introduction</h2><ul class="topics">${referralTopics.map((topic) => `<li>${topic}</li>`).join('')}</ul><p>Share a short description of what you need so we can discuss the referral.</p>${link('Request an Introduction', '/inquire?service=partner-referrals', 'button')}</section>`;
     } else if (path === '/about') {
       title = 'About';
-      page = `${pageHeading('About Zenith Holding', 'Bringing construction partnerships, business development, and building materials into one place.')}<section class="frame section reading"><h2>Who we work with</h2><p>We work with investors, investment companies, and individuals looking to take a construction or business initiative forward.</p>${link('Explore Our Services', '/services', 'button button-dark')}</section>`;
+      page = `${pageHeading('About Zenith Holding', 'Bringing construction partnerships, business development, and building materials into one place.')}<section class="frame section reading"><h2>Who we work with</h2><p>We work with investors, investment companies, and individuals looking to take a construction or business initiative forward.</p>${link('Explore Our Services', '/services', 'button')}</section>`;
     } else if (path === '/contact') {
       title = 'Contact';
-      page = `${pageHeading('Contact Zenith Holding', 'Tell us about your project, your goals, or the service you’re looking for.')}<section class="frame section reading"><h2>Start with an inquiry</h2><p>Choose a service if you know what you need, or select a general inquiry.</p>${link('Open the Inquiry Form', '/inquire', 'button button-dark')}</section>`;
+      page = `${pageHeading('Contact Zenith Holding', 'Tell us about your project, your goals, or the service you’re looking for.')}<section class="frame section reading"><h2>Start with an inquiry</h2><p>Choose a service if you know what you need, or select a general inquiry.</p>${link('Open the Inquiry Form', '/inquire', 'button')}</section>`;
     } else if (path === '/inquire') {
       title = 'Discuss a Project';
       page = inquiry(selectedService(url.searchParams.get('service')));
     } else if (path === '/inquire/complete') {
       title = 'Demo Complete';
-      page = `${pageHeading('Inquiry demo complete', 'The form passed validation. Your information was discarded.')}<section class="frame section reading">${link('Back to Services', '/services', 'button button-dark')}</section>`;
+      page = `${pageHeading('Inquiry demo complete', 'The form passed validation. Your information was discarded.')}<section class="frame section reading">${link('Back to Services', '/services', 'button')}</section>`;
     } else {
       status = 404;
       title = 'Page Not Found';
-      page = `${pageHeading('Page not found', 'Check the address or return to the service directory.')}<section class="frame section reading">${link('Explore Services', '/services', 'button button-dark')}</section>`;
+      page = `${pageHeading('Page not found', 'Check the address or return to the service directory.')}<section class="frame section reading">${link('Explore Services', '/services', 'button')}</section>`;
     }
-    send(res, status, layout(path === '/' ? title : `${title} | Zenith Holding`, page, path));
+    send(res, status, layout(`${title} | Zenith Holding`, page, path));
   } catch (error) {
     console.error(error.code ?? error.name);
     if (!res.headersSent) send(res, 500, 'The page could not be loaded.', 'text/plain; charset=utf-8');

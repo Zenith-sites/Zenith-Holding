@@ -1,12 +1,12 @@
-# Handoff: state of the particle homepage (`/particles`)
+# Handoff: state of the particle homepage
 
 Read this before changing anything. It records what exists, why it behaves as it does, and what not to undo. Branch: `claude/determined-wozniak-twvfhk`. Other docs: [homepage-style.md](homepage-style.md) (the spec), [reference-analysis.md](reference-analysis.md) (how the reference site works), [homepage-copy.md](homepage-copy.md), [sitemap.md](sitemap.md).
 
 ## What this is
 
-Homepage for Zenith Holding: investors and investment companies, construction partnerships, business development, building materials. Partner referrals (financing, visa, company setup, legal) are secondary. English only. `/particles` is a Three.js particle-architecture page with five chapters: tower, frame and crane, network, brick wall, closing orbit. It is a style study; it has not replaced `/` yet.
+Homepage for Zenith Holding: investors and investment companies, construction partnerships, business development, building materials. Partner referrals (financing, visa, company setup, legal) are secondary. English only. The homepage at `/` has five Three.js chapters: tower, frame and crane, network, brick wall, closing orbit. The previous `/particles` URL serves the same page. Internal pages share the homepage colors, type, and brand through `public/brand.css`.
 
-Files: `public/particles/{index.html,styles.css,particles.js}`, vendored Three.js in `public/vendor/three/`, `server.mjs` (no dependencies; serves static files from memory, so **restart it after every edit**; sends a CSP of `default-src 'self'`, so no inline `style` attributes and no external hosts).
+Files: `public/particles/{index.html,styles.css,particles.js}`, vendored Three.js in `public/vendor/three/`, `server.mjs` (no dependencies; use `npm run dev` to restart it on server edits. Its CSP serves scripts and styles from the same origin).
 
 ## Standing rules from the owner
 
@@ -23,8 +23,8 @@ Files: `public/particles/{index.html,styles.css,particles.js}`, vendored Three.j
 - **Free scrolling** (no guided tween) switches chapter only past 60% of the way, and morph speed is time-based, never tied to scroll speed.
 - **Density.** 36,000 particles on desktop, 12,000 on low-power devices, 5,000 on narrow screens, plus stars. The owner asked for much lower density on mobile.
 - **Pointer.** Particles near the pointer are pushed away (from the reference mechanics) and swell slightly; the cursor point eases at about 4/s. A custom cursor grows over links.
-- **Header.** Brand on the left; a plain text link "Discuss a Project" (no rectangle); a hamburger that opens on hover or tap with a plain, unboxed list of pages only (Services, Partner Referrals, About, Contact). Chapters are **not** in the menu: they are the numbered row at the bottom centre on every screen size. The pause button is icon-only at the bottom left.
-- **Preloader.** Counter with letters that drop out at 100%, then the camera pulls in over 3 s while particles fade up and the headline words rise from masks.
+- **Header.** Brand on the left; a plain text link "Discuss a Project" (no rectangle); a hamburger that opens on hover or tap with a plain, unboxed list of pages only (Services, Partner Referrals, About, Contact). Chapters are **not** in the menu: the bottom row shows both their numbers and names. The compact mobile row uses a shorter Build label. The pause button is icon-only at the bottom left.
+- **Opening.** Headline and links render immediately while the camera settles in 700 ms. The camera entrance stops when a chapter transition begins and is skipped by reduced motion and direct chapter links.
 - **Mobile horizontal overflow** was a real bug (an 8 px overflow from the `.copy::before` backdrop). Fixed with the inset change, `overflow-x: clip` on `html, body` and `touch-action: pan-y pinch-zoom`. Measure it against `visualViewport` at 320, 360, 390 and 430 px: comparing `scrollWidth` to `innerWidth` hid the bug.
 - Reduced motion starts paused with instant chapter changes; there is a no-WebGL fallback that shows the text.
 
@@ -44,7 +44,6 @@ A private claude.ai artifact copy of the page was published for review. It is bu
 
 ## Open decisions for the owner
 
-- Should `/particles` replace `/`?
 - Should "Explore Services" scroll to the next chapter or open `/services`?
 - Keep the four-item menu?
-- Optional extras: chapter name next to the chapter numbers, fonts closer to the reference (Oswald and Montserrat; Zenith currently uses Barlow Condensed and Instrument Sans), a halftone dot background like the reference.
+- Optional extras: fonts closer to the reference (Oswald and Montserrat; Zenith currently uses Barlow Condensed and Instrument Sans), a halftone dot background like the reference.

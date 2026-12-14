@@ -1,6 +1,6 @@
 const menuToggle = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#navigation');
-const narrowScreen = window.matchMedia('(max-width: 670px)');
+const narrowScreen = window.matchMedia('(max-width: 850px)');
 
 function closeMenu() {
   menuToggle.setAttribute('aria-expanded', 'false');

@@ -10,7 +10,7 @@ Use Node.js 22 or newer. There are no package dependencies.
 npm start
 ```
 
-Open `http://127.0.0.1:3000/` on the machine running the server. Use `npm run dev` for watch mode. `HOST` and `PORT` can override the listener. Run `npm run check` for a syntax check.
+Open `http://127.0.0.1:3000/` on the machine running the server to see the particle homepage. Use `npm run dev` for watch mode. `HOST` and `PORT` can override the listener. Run `npm run check` for a syntax check.
 
 The draft inquiry flow validates form input and displays a confirmation. Data is discarded after validation. No inquiry delivery, database, or account setup is required to review the prototype.
 
@@ -24,6 +24,6 @@ Run `npm run export:studies` to create `dist/zenith-study-comparison.html`. Open
 
 Open `/assembly` to try a separate design concept based on architectural forms that reassemble between chapters. Each sculpture settles after its transition. Use **Pause motion** for a static view, which is also the default when reduced motion is enabled. The inquiry creates a local preview. Run `npm run export:assembly` to create the offline demo at `dist/zenith-assembly.html`.
 
-Open `/particles` for the homepage style study: a full-screen Three.js particle scene that reshapes between five chapters as the visitor scrolls. See [the homepage style](docs/homepage-style.md). Three.js is vendored under `public/vendor/three`, and `node scripts/build-three.mjs` rebuilds the bundle. The inquiry links lead to the draft pages served by the same server.
+The homepage at `/` uses a full-screen Three.js particle scene that reshapes between five chapters. The earlier `/particles` URL serves the same page. Service pages and the draft inquiry use the same dark palette, typography, and brand. See [the homepage style](docs/homepage-style.md). Three.js is vendored under `public/vendor/three`, and `node scripts/build-three.mjs` rebuilds the bundle. The inquiry links lead to the draft pages served by the same server.
 
 Starting a new session on `/particles`? Read [the handoff](docs/handoff.md) first: it lists what was tuned on purpose and what not to undo.
