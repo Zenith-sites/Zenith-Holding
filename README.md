@@ -10,7 +10,7 @@ Use Node.js 22 or newer. There are no package dependencies.
 npm start
 ```
 
-Open `http://127.0.0.1:3000/` on the machine running the server. Use `npm run dev` for watch mode. `HOST` and `PORT` can override the listener. Run `npm run check` for a syntax check.
+Open `http://127.0.0.1:3000/` on the machine running the server to see the particle homepage. Use `npm run dev` for watch mode. `HOST` and `PORT` can override the listener. Run `npm run check` for a syntax check.
 
 The draft inquiry flow validates form input and displays a confirmation. Data is discarded after validation. No inquiry delivery, database, or account setup is required to review the prototype.
 

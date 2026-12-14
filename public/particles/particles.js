@@ -805,7 +805,7 @@ addEventListener('keydown', (event) => {
 
 /* In-page links move focus to the chapter heading so keyboard and screen reader users land with the content. */
 document.querySelectorAll('a[href^="#"]:not([data-draft])').forEach((link) => link.addEventListener('click', (event) => {
-  const section = document.querySelector(link.getAttribute('href'));
+  const section = document.getElementById(link.hash.slice(1))?.closest('.scene');
   if (!section) return;
   event.preventDefault();
   navigate(section, true);
@@ -902,6 +902,7 @@ function finishLoading(t = OPENING.full) {
   playOpening(t);
   const t0 = performance.now();
   const run = (now) => {
+    if (guided || goal !== 0) { intro = 0; onScroll(); return; } /* the entrance gives way as soon as the visitor moves on */
     const p = Math.min(1, (now - t0) / t.dolly);
     intro = Math.pow(1 - p, 4);
     onScroll();
@@ -969,12 +970,14 @@ tops = scenes.map((scene) => scene.offsetTop);
 addEventListener('resize', () => { tops = scenes.map((scene) => scene.offsetTop); updateTarget(); });
 if (renderer) start();
 else updateTarget();
-if (location.hash && document.querySelector(location.hash)?.matches('.scene')) document.querySelector(location.hash).scrollIntoView({ behavior: 'instant', block: 'start' });
+const destination = document.getElementById(location.hash.slice(1));
+const toChapter = Boolean(destination?.matches('.scene'));
+if (toChapter) destination.scrollIntoView({ behavior: 'instant', block: 'start' });
 
 if (!loader || quiet() || !renderer) {
   root.classList.remove('loading');
   intro = 0;
-} else if (arrivedFromPage || seenBefore) {
+} else if (arrivedFromPage || seenBefore || toChapter) {
   finishLoading(OPENING.short);
 } else {
   runLoader();
