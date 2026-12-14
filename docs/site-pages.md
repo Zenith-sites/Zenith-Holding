@@ -24,7 +24,7 @@ Every page except the home page shares the home page's look: near-black backgrou
 ## Transitions
 
 - **Home to a page** · The home page's particles dissolve and fly past the camera while the copy fades (0.8 s), then the page loads. On arrival the dust field starts dense and bright, close to where the particles ended, and settles into a faint ambient field (1.5 s) while the heading and sections rise.
-- **Page to page** · The dust gathers toward the centre and the content fades (0.5 s); the next page's dust settles (0.8 s).
+- **Page to page** · The dust drifts a little toward the centre while fading out, with the content (0.5 s; nothing is left parked on screen); the next page's dust settles (0.8 s).
 - **Page to home** · Same exit; the home page skips the counter and plays its short opening (1.5 s), so the particles assemble from nothing.
 - **Direct load or reload** · No exit; the content rises once and the dust fades in.
 - Reduced motion and middle-click or modified clicks navigate at once, and a page restored from the back-forward cache reloads instead of showing its exited state. The origin of a transition is passed through `sessionStorage` (`zenith-from`).

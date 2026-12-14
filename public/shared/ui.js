@@ -42,6 +42,13 @@ export function initCursor() {
   }
   const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(draw); } };
 
+  function aim(element) {
+    const target = element?.closest?.(actionSelector);
+    sizeTarget = target ? (Number(target.getAttribute('data-cursor')) || 100) * SCALE : REST;
+    discTarget = target ? 0 : 1;
+    kick();
+  }
+
   addEventListener('pointermove', (event) => {
     if (event.pointerType !== 'mouse') return;
     x = event.clientX;
@@ -54,11 +61,18 @@ export function initCursor() {
     }
     dot.removeAttribute('data-hidden');
     disc.removeAttribute('data-hidden');
-    const target = event.target.closest?.(actionSelector);
-    sizeTarget = target ? (Number(target.getAttribute('data-cursor')) || 100) * SCALE : REST;
-    discTarget = target ? 0 : 1;
-    kick();
+    aim(event.target);
   }, { passive: true });
+  /* What the pointer is over can change without the pointer moving (a menu closes under it, a page starts to leave), so the
+     disc is re-aimed when a transition ends or a click lands, or it would stay swollen over nothing. */
+  let recheck = 0;
+  const refresh = () => {
+    clearTimeout(recheck);
+    recheck = setTimeout(() => { if (shown) aim(root.classList.contains('leaving') ? null : document.elementFromPoint(x, y)); }, 60);
+  };
+  new MutationObserver(() => { if (root.classList.contains('leaving')) aim(null); }).observe(root, { attributes: true, attributeFilter: ['class'] }); /* a page that is leaving has nothing left to point at */
+  document.addEventListener('transitionend', refresh, true);
+  document.addEventListener('click', () => { refresh(); setTimeout(refresh, 700); }, true);
   addEventListener('pointerdown', (event) => { if (event.pointerType === 'mouse') { pressed = true; kick(); } });
   addEventListener('pointerup', () => { pressed = false; kick(); });
   root.addEventListener('pointerleave', () => { dot.setAttribute('data-hidden', ''); disc.setAttribute('data-hidden', ''); });

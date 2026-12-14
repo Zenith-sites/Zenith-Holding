@@ -5,7 +5,7 @@ initMenu();
 
 /* ---------- Dust: a quiet field of warm and cool specks behind the page ----------
    It is also the page transition. Arriving from the home page the specks start close together and bright, as the
-   home page's particles have just dissolved, and settle into the field. Leaving, they gather toward the centre. */
+   home page's particles have just dissolved, and settle into the field. Leaving, they drift a little toward the centre while fading out, so nothing is left parked on screen while the next page loads. */
 
 const WARM = [244, 140, 24];
 const COOL = [64, 137, 221];
@@ -56,17 +56,17 @@ if (canvas && canvas.getContext) {
       if (d < 150) { const k = Math.pow(1 - d / 150, 2) * 70 * s.z; x += (dx / (d || 1)) * k; y += (dy / (d || 1)) * k; }
       if (gather) {
         const g = gather * gather * (3 - 2 * gather);
-        x += (w / 2 - x) * g * 0.92;
-        y += (h / 2 - y) * g * 0.92;
+        x += (w / 2 - x) * g * 0.35;
+        y += (h / 2 - y) * g * 0.35 - g * 24 * s.z;
       }
       const mix = 0.5 + 0.5 * Math.sin(x * 0.004 + y * 0.003 + time * 0.2 + s.ph);
       const r = Math.round(COOL[0] + (WARM[0] - COOL[0]) * mix);
       const gr = Math.round(COOL[1] + (WARM[1] - COOL[1]) * mix);
       const b = Math.round(COOL[2] + (WARM[2] - COOL[2]) * mix);
       const twinkle = 0.8 + 0.2 * Math.sin(time * 1.6 + s.ph * 9);
-      const boost = 1 + away * (arrival === 'home' ? 1.8 : 0.6) + gather * 1.4;
-      const alpha = Math.min(1, (0.24 + 0.42 * s.z) * twinkle * boost) * (arrival ? 1 : ease(arrive));
-      const size = (0.9 + s.z * 1.5) * (1 + away * 0.8 + gather * 0.8);
+      const boost = 1 + away * (arrival === 'home' ? 1.8 : 0.6) + gather * 0.5;
+      const alpha = Math.min(1, (0.24 + 0.42 * s.z) * twinkle * boost) * (arrival ? 1 : ease(arrive)) * (1 - gather * gather);
+      const size = (0.9 + s.z * 1.5) * (1 + away * 0.8 - gather * 0.25);
       ctx.fillStyle = `rgba(${r},${gr},${b},${alpha})`;
       ctx.fillRect(x - size / 2, y - size / 2, size, size);
     }
