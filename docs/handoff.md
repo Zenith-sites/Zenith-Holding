@@ -25,6 +25,7 @@ Files: `public/particles/{index.html,styles.css,particles.js}`, vendored Three.j
 - **Pointer.** Particles near the pointer are pushed away (from the reference mechanics) and swell slightly; the cursor point eases at about 4/s. A custom cursor grows over links.
 - **Header.** Brand on the left; a plain text link "Discuss a Project" (no rectangle); a hamburger that opens on hover or tap with a plain, unboxed list of pages only (Services, Partner Referrals, About, Contact). Chapters are **not** in the menu: the bottom row shows both their numbers and names, with a compact `Build` label for chapter 2 on phones. The pause button is icon-only at the bottom left.
 - **Entry.** A short counter (0.9 s) with letters that drop out, then the camera pulls in while particles fade up and the headline words rise from masks: about 3 s to a fully visible hero. The owner found the first version (5.5 s+) too long. Repeat visits and arrivals from other pages skip the counter.
+- **Entry order.** Language screen (first visit or `/?language`, choice kept in `localStorage` as `zenith-lang`) → `ZENITH n%` counter (at least 1.5 s) → opening animation. Arrivals from other pages skip the language screen and counter. "Explore Services" opens `/services`. The cursor was made about 28% smaller (dot 12 px, hover disc at 72%, trailing disc 44 px).
 - **Shared code.** Header, menu, buttons and cursor live in `public/shared/` (`base.css`, `ui.js`) and are used by the home page and the inner pages. Change them there, not in copies.
 - **Page transitions.** Links to other pages play an exit (particles dissolve on the home page, dust gathers on inner pages) before navigating; `/particles` now redirects to `/`.
 - **Mobile horizontal overflow** was a real bug (an 8 px overflow from the `.copy::before` backdrop). Fixed with the inset change, `overflow-x: clip` on `html, body` and `touch-action: pan-y pinch-zoom`. Measure it against `visualViewport` at 320, 360, 390 and 430 px: comparing `scrollWidth` to `innerWidth` hid the bug.
@@ -46,7 +47,7 @@ A private claude.ai artifact copy of the page was published for review. It is bu
 
 ## Open decisions for the owner
 
-- "Explore Services" on the first chapter still scrolls to the next chapter; `/services` is reached from the menu. Should it open `/services` instead?
+- Only English has content. The language screen lists all eight languages but a non-English pick shows "<Language> is coming soon" and continues in English. Should the picker appear on every visit or only the first (now: first visit, then via the menu Language item)? Is the 1.5 s minimum counter right?
 - Marketing is on the Services page as "Also available" with a first-draft page; its scope is unconfirmed.
 - Keep the four-item menu?
 - Optional extras: fonts closer to the reference (Oswald and Montserrat; Zenith currently uses Barlow Condensed and Instrument Sans), a halftone dot background like the reference.

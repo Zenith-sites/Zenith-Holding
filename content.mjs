@@ -87,4 +87,5 @@ export const menuLinks = [
   ['Partner Referrals', '/services/partner-referrals'],
   ['About', '/about'],
   ['Contact', '/contact'],
+  ['Language', '/?language'],
 ];

@@ -92,8 +92,8 @@ button { font: inherit; cursor: pointer; }
 /* Custom cursor: shown only for a mouse. The system pointer returns on touch and when the mouse leaves. */
 .has-cursor, .has-cursor * { cursor: none !important; }
 .cursor-dot, .cursor-disc { position: fixed; z-index: 100; left: 0; top: 0; pointer-events: none; transition: opacity .25s; will-change: transform; }
-.cursor-dot { width: 14px; height: 14px; border-radius: 50%; background: #fff; mix-blend-mode: difference; z-index: 101; }
-.cursor-disc { width: 56px; height: 56px; border-radius: 50%; background: #ffffff26; }
+.cursor-dot { width: 12px; height: 12px; border-radius: 50%; background: #fff; mix-blend-mode: difference; z-index: 101; }
+.cursor-disc { width: 44px; height: 44px; border-radius: 50%; background: #ffffff26; }
 .cursor-dot[data-hidden], .cursor-disc[data-hidden] { opacity: 0; }
 html:not(.has-cursor) .cursor-dot, html:not(.has-cursor) .cursor-disc { display: none; }
 

@@ -15,6 +15,7 @@ const staticFiles = {
   '/fonts/barlow-condensed-700.woff2': 'font/woff2',
   '/particles/styles.css': 'text/css; charset=utf-8',
   '/particles/particles.js': 'text/javascript; charset=utf-8',
+  '/particles/language.js': 'text/javascript; charset=utf-8',
   '/vendor/three/three.js': 'text/javascript; charset=utf-8',
   '/vendor/three/LICENSE.txt': 'text/plain; charset=utf-8',
   '/studies': 'text/html; charset=utf-8',

@@ -1,4 +1,5 @@
 import { initCursor, initMenu, interceptPageLinks, takeArrival } from '/shared/ui.js';
+import { chooseLanguage, storedLanguage } from '/particles/language.js';
 import { WebGLRenderer, Scene, PerspectiveCamera, BufferGeometry, BufferAttribute, Points, ShaderMaterial, AdditiveBlending, Group, Vector3 } from '/vendor/three/three.js';
 
 const root = document.documentElement;
@@ -897,7 +898,6 @@ function playOpening(t) {
 function finishLoading(t = OPENING.full) {
   root.classList.remove('loading');
   setInert(false);
-  try { sessionStorage.setItem('zenith-seen', '1'); } catch { /* storage can be unavailable in a preview frame */ }
   if (quiet() || !renderer) { intro = 0; return; }
   playOpening(t);
   const t0 = performance.now();
@@ -912,10 +912,12 @@ function finishLoading(t = OPENING.full) {
   requestAnimationFrame(run);
 }
 
-function runLoader() {
+function runLoader(note = '') {
   const word = loader.querySelector('.loader-word');
   const number = loader.querySelector('.loader-num');
-  const minimum = 900;
+  const minimum = 1500;
+  const noteEl = document.querySelector('#loader-note');
+  if (noteEl) noteEl.textContent = note;
   const t0 = performance.now();
   setInert(true);
   const fontsReady = Promise.race([document.fonts?.ready ?? Promise.resolve(), new Promise((resolve) => setTimeout(resolve, 2500))]);
@@ -942,6 +944,7 @@ function runLoader() {
         { duration: 600, delay: (i * 260) / (chars.length - 1), easing: IN_BACK, fill: 'forwards' },
       ));
       loader.classList.add('done');
+      if (noteEl) noteEl.style.opacity = '0';
       setTimeout(finishLoading, 320);
     }, 100));
   };
@@ -962,8 +965,6 @@ function startLeave(duration) {
 }
 interceptPageLinks('home', startLeave);
 const arrivedFromPage = takeArrival() !== null;
-let seenBefore = false;
-try { seenBefore = sessionStorage.getItem('zenith-seen') === '1'; } catch { /* ignore */ }
 
 /* Section state and links work with or without WebGL. */
 tops = scenes.map((scene) => scene.offsetTop);
@@ -974,11 +975,33 @@ const destination = document.getElementById(location.hash.slice(1));
 const toChapter = Boolean(destination?.matches('.scene'));
 if (toChapter) destination.scrollIntoView({ behavior: 'instant', block: 'start' });
 
-if (!loader || quiet() || !renderer) {
+/* Entry: the language screen first (once, or when asked for), then the counter, then the opening. Arriving from another page
+   of the site, or from a link to a chapter, goes straight to the short opening. */
+const language = document.querySelector('#language');
+const wantsLanguage = Boolean(language) && (new URLSearchParams(location.search).has('language') || !storedLanguage());
+
+function hideLoader() {
+  if (loader) loader.hidden = true;
   root.classList.remove('loading');
-  intro = 0;
-} else if (arrivedFromPage || seenBefore || toChapter) {
-  finishLoading(OPENING.short);
-} else {
-  runLoader();
 }
+
+async function enter() {
+  let note = '';
+  if (wantsLanguage) {
+    setInert(true);
+    const chosen = await chooseLanguage(language, { still: quiet() });
+    if (location.search) history.replaceState(null, '', location.pathname + location.hash);
+    if (!chosen.ready) note = `${chosen.english} is coming soon. For now the site continues in English.`;
+  }
+  if (!loader || quiet() || !renderer) {
+    hideLoader();
+    setInert(false);
+    intro = 0;
+  } else if (!wantsLanguage && (arrivedFromPage || toChapter)) {
+    hideLoader();
+    finishLoading(OPENING.short);
+  } else {
+    runLoader(note);
+  }
+}
+enter();

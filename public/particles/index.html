@@ -12,7 +12,13 @@
   <script type="module" src="/particles/particles.js"></script>
 </head>
 <body>
-  <div class="loader" id="loader" aria-hidden="true"><p class="loader-text"><span class="loader-word">Zenith</span> <span class="loader-num">0%</span></p></div>
+  <div class="loader" id="loader" aria-hidden="true"><p class="loader-text"><span class="loader-word">Zenith</span> <span class="loader-num">0%</span></p><p class="loader-note" id="loader-note"></p></div>
+  <div class="lang" id="language" role="dialog" aria-modal="true" aria-labelledby="language-title" hidden>
+    <span class="lang-brand" aria-hidden="true"><span class="brand-mark"></span><span>ZENITH<small>HOLDING</small></span></span>
+    <h2 class="lang-title" id="language-title">Choose your language</h2>
+    <ul class="lang-list" id="language-list"></ul>
+    <p class="lang-hint" aria-hidden="true"><span>Scroll</span></p>
+  </div>
   <a class="skip" href="#overview-title">Skip to content</a>
   <canvas id="particles" aria-hidden="true"></canvas>
 
@@ -28,6 +34,7 @@
         <li><a href="/services/partner-referrals">Partner Referrals</a></li>
         <li><a href="/about">About</a></li>
         <li><a href="/contact">Contact</a></li>
+        <li><a href="/?language">Language</a></li>
         <li class="menu-close"><button type="button">Close</button></li>
       </ul>
     </div>
@@ -52,7 +59,7 @@
         <h1 id="overview-title" tabindex="-1">Bring your next <span class="outline">project</span> forward.</h1>
         <p class="lead">Zenith Holding helps investors and investment companies explore construction partnerships, develop businesses, and source building materials.</p>
         <div class="actions">
-          <a class="action primary" href="#construction"><span class="roll"><span class="roll-a">Explore Services</span><span class="roll-b" aria-hidden="true">Explore Services</span></span> <span class="arrow down" aria-hidden="true"></span></a>
+          <a class="action primary" href="/services"><span class="roll"><span class="roll-a">Explore Services</span><span class="roll-b" aria-hidden="true">Explore Services</span></span> <span class="arrow" aria-hidden="true"></span></a>
           <a class="action secondary" href="/inquire"><span class="roll"><span class="roll-a">Discuss a Project</span><span class="roll-b" aria-hidden="true">Discuss a Project</span></span> <span class="arrow" aria-hidden="true"></span></a>
         </div>
       </div>
