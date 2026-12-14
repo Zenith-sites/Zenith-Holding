@@ -9,7 +9,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html, body { overflow-x: clip; }
-html { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none; }
+html { touch-action: pan-y pinch-zoom; overscroll-behavior: none; }
 body, h1, h2, p, ol, figure { margin: 0; }
 body { background: var(--bg); }
 [hidden] { display: none !important; }

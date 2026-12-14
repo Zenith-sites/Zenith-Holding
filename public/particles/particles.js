@@ -757,6 +757,14 @@ addEventListener('wheel', (event) => {
 /* A swipe moves between chapters at the same unhurried pace as the links and the wheel, instead of the browser's quick native
    snap. The first move of a vertical swipe is claimed so the browser does not start scrolling; the swipe then triggers one
    guided change. Inside a tall chapter, or on the first and last chapter, the swipe scrolls normally. */
+/* When every chapter fits the screen, the browser is told not to pan at all (pinch-zoom stays), so the page can only move
+   through the guided change. Otherwise a phone's own scroll starts alongside ours and the page jumps back and forth. */
+function touchMode() {
+  const fits = !quiet() && scenes.every((scene) => scene.offsetHeight <= innerHeight + 2);
+  document.documentElement.style.touchAction = fits ? 'pinch-zoom' : '';
+}
+touchMode();
+addEventListener('resize', touchMode);
 let swipe = null;
 addEventListener('touchstart', (event) => {
   swipe = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY, claimed: false, done: false } : null;
