@@ -88,7 +88,7 @@ export function initMenu() {
     const setOpen = (open) => {
       menu.toggleAttribute('data-open', open);
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      toggle.setAttribute('aria-label', open ? (menu.dataset.labelClose || 'Close menu') : (menu.dataset.labelOpen || 'Open menu'));
     };
     toggle.addEventListener('click', () => setOpen(!menu.hasAttribute('data-open')));
     menu.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse' && hoverCapable.matches) setOpen(true); });

@@ -16,6 +16,8 @@ const staticFiles = {
   '/particles/styles.css': 'text/css; charset=utf-8',
   '/particles/particles.js': 'text/javascript; charset=utf-8',
   '/particles/language.js': 'text/javascript; charset=utf-8',
+  '/particles/locale.js': 'text/javascript; charset=utf-8',
+  '/particles/locales.json': 'application/json; charset=utf-8',
   '/vendor/three/three.js': 'text/javascript; charset=utf-8',
   '/vendor/three/LICENSE.txt': 'text/plain; charset=utf-8',
   '/studies': 'text/html; charset=utf-8',
@@ -30,7 +32,8 @@ const staticFiles = {
   '/images/study-brief.webp': 'image/webp',
 };
 /* The particle page is the home page. `/particles` still works and leads there. */
-const prototypePages = { '/': '/particles/index.html', '/studies': '/studies/index.html', '/assembly': '/assembly/index.html' };
+/* The homepage translations are kept in docs/ as the one source (it is also what reviewers edit), so the route reads it from there. */
+const prototypePages = { '/particles/locales.json': '/../docs/homepage-locales.json', '/': '/particles/index.html', '/studies': '/studies/index.html', '/assembly': '/assembly/index.html' };
 
 function send(res, status, content, type = 'text/html; charset=utf-8') {
   res.writeHead(status, {

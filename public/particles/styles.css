@@ -6,7 +6,7 @@ html { touch-action: pan-y pinch-zoom; }
 .no-webgl body { background: radial-gradient(ellipse at 72% 48%, #3b2417 0, #15100d 38%, var(--bg) 70%); }
 .no-webgl #particles { display: none; }
 
-.motion { position: fixed; z-index: 10; left: calc(var(--gutter) - 14px); bottom: 20px; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; background: none; color: #a79b8a; transition: color .2s, transform .15s var(--ease); }
+.motion { position: fixed; z-index: 10; inset-inline-start: calc(var(--gutter) - 14px); bottom: 20px; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; background: none; color: #a79b8a; transition: color .2s, transform .15s var(--ease); }
 .motion:hover, .motion:focus-visible { color: var(--sand); }
 .motion:active { transform: scale(.9); }
 .motion-icon { display: inline-block; width: 8px; height: 10px; border-inline: 2px solid currentColor; }
@@ -23,8 +23,8 @@ html { touch-action: pan-y pinch-zoom; }
 
 /* Sections */
 main { position: relative; z-index: 1; }
-.scene { position: relative; display: grid; align-items: center; min-height: 100vh; min-height: 100dvh; padding: 104px calc(var(--gutter) + 60px) 96px var(--gutter); scroll-snap-align: start; scroll-snap-stop: always; }
-.scene[data-copy='right'] { justify-items: end; padding: 104px calc(var(--gutter) + 110px) 96px calc(var(--gutter) + 60px); }
+.scene { position: relative; display: grid; align-items: center; min-height: 100vh; min-height: 100dvh; padding-block: 104px 96px; padding-inline: var(--gutter) calc(var(--gutter) + 60px); scroll-snap-align: start; scroll-snap-stop: always; }
+.scene[data-copy='right'] { justify-items: end; padding-inline: calc(var(--gutter) + 60px) calc(var(--gutter) + 110px); }
 .copy { position: relative; width: min(100%, 620px); }
 .copy::before { content: ''; position: absolute; z-index: -1; inset: -70px -90px; background: radial-gradient(closest-side, #0a0b0cb3 40%, #0a0b0c00); }
 .eyebrow { display: flex; gap: 14px; margin-bottom: 20px; font-size: .76rem; font-weight: 680; letter-spacing: .13em; text-transform: uppercase; color: var(--copper); }
@@ -39,7 +39,7 @@ h2 { font-size: clamp(3.2rem, 6.6vw, 7.2rem); }
 .lead strong { font-weight: 650; color: var(--sand); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .referral { display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; margin-top: 34px; padding-top: 18px; max-width: 36ch; border-top: 1px solid var(--line); font-size: .93rem; line-height: 1.5; color: var(--muted); }
-.scroll-hint { position: absolute; left: calc(var(--gutter) + 40px); bottom: 34px; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: #8f8474; display: flex; align-items: center; gap: 14px; }
+.scroll-hint { position: absolute; inset-inline-start: calc(var(--gutter) + 40px); bottom: 34px; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: #8f8474; display: flex; align-items: center; gap: 14px; }
 .scroll-hint::after { content: ''; width: 54px; height: 1px; background: currentColor; transform-origin: left; animation: hint 2.2s var(--ease) infinite; }
 @keyframes hint { 0% { transform: scaleX(0); } 60%, 100% { transform: scaleX(1); opacity: .2; } }
 
@@ -75,11 +75,11 @@ h2 { font-size: clamp(3.2rem, 6.6vw, 7.2rem); }
   .footer .brand { display: none; }
   .footer { padding-top: 6px; }
   .footer nav a { padding: 0 7px; font-size: .82rem; }
-  .footer nav { margin-left: -7px; }
+  .footer nav { margin-inline-start: -7px; }
   .referral { margin-top: 22px; padding-top: 10px; }
 }
 @media (max-width: 520px) {
-  .chapters { right: max(8px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom)); left: max(54px, env(safe-area-inset-left)); transform: none; }
+  .chapters { inset-inline: max(54px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom)); transform: none; }
   .chapters ol { display: grid; grid-template-columns: repeat(5, minmax(44px, 1fr)); gap: 2px; }
   .chapters a { flex-direction: column; gap: 2px; padding: 4px 2px; font-size: .73rem; }
   .chapters .num { font-size: .62rem; }
@@ -123,7 +123,7 @@ html.leaving .copy, html.leaving .chapters, html.leaving .motion, html.leaving .
 /* Language screen, shown before the preloader. One small greeting in the middle changes to the language being pointed at
    (rolling up like the buttons do), with the eight names beneath it. Names use the site's own hover: the label rolls, it
    turns white and the cursor swells into its inverting disc. */
-.lang { position: fixed; z-index: 95; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 0 var(--gutter); background: #0a0b0c; text-align: center; transition: opacity .6s var(--ease); overflow: hidden; }
+.lang { direction: ltr; position: fixed; z-index: 95; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 0 var(--gutter); background: #0a0b0c; text-align: center; transition: opacity .6s var(--ease); overflow: hidden; }
 .lang[hidden] { display: none; }
 .lang.is-leaving { opacity: 0; transition: opacity .45s .08s; }
 /* Opening, from the menu or on a first visit: the screen fades in and its three rows rise one after another. */
@@ -143,6 +143,7 @@ html.leaving .copy, html.leaving .chapters, html.leaving .motion, html.leaving .
 .lang-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px clamp(14px, 2.4vw, 34px); max-width: 860px; margin: 0; padding: 0; list-style: none; }
 .lang-item { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; border: 0; background: none; color: #d4c9b7; font: inherit; font-size: clamp(.95rem, 1.3vw, 1.12rem); font-weight: 560; opacity: .62; transition: opacity .25s, color .25s; }
 .lang-item:focus-visible { outline: none; }
+.lang:not(.lang-still)[data-kbd] .lang-item:focus-visible, .lang-still .lang-item:focus-visible { outline: 2px solid var(--copper); outline-offset: 4px; }
 .lang-item:hover, .lang:not(.lang-still)[data-kbd] .lang-item:focus-visible, .lang-still .lang-item:focus-visible { opacity: 1; color: #fff; }
 .lang-item:hover .roll-a { transform: translateY(105%); }
 .lang-item:hover .roll-b { transform: translateY(0); }
@@ -160,3 +161,44 @@ html.choosing .loader-text, html.choosing .loader-note { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .lang, .lang-title, .lang-greet, .lang-list, .lang-word, .lang-item { transition: none; } }
 .lang-toast { position: fixed; left: 50%; bottom: 28px; z-index: 70; transform: translate(-50%, 12px); max-width: calc(100vw - 32px); margin: 0; padding: 12px 18px; background: var(--sand); color: #0a0b0c; font-size: .9rem; font-weight: 600; line-height: 1.3; text-align: center; opacity: 0; pointer-events: none; transition: opacity .25s, transform .3s var(--ease); }
 .lang-toast[data-show] { opacity: 1; transform: translate(-50%, 0); }
+
+/* Translated home page (see locale.js). The picker itself stays left to right. */
+
+/* Right to left (Arabic, Persian): the grid and flex layouts mirror on their own; these fix the physical values
+   that live in the shared header and menu without editing them. */
+html[dir='rtl'] .header-actions { margin-left: 0; margin-right: auto; }
+html[dir='rtl'] .menu-list { right: auto; left: 0; text-align: left; }
+html[dir='rtl'] .menu-list a, html[dir='rtl'] .menu-list button { text-align: left; transition: padding-left .25s var(--ease), color .2s; }
+html[dir='rtl'] .menu-list a:hover, html[dir='rtl'] .menu-list a:focus-visible, html[dir='rtl'] .menu-list button:hover, html[dir='rtl'] .menu-list button:focus-visible { padding-right: 0; padding-left: 16px; }
+html[dir='rtl'] .scroll-hint::after { transform-origin: right; }
+html[dir='rtl'] .action { text-align: right; }
+
+/* Non-Latin scripts: system fonts (the brand fonts have no glyphs for them), no letter-spacing or capitals, which break
+   joined Arabic and Devanagari, and a taller line so marks above and below the line are not clipped. */
+html:lang(ar), html:lang(fa) { --display: 'Segoe UI', Tahoma, 'Geeza Pro', 'Noto Sans Arabic', 'Noto Naskh Arabic', Dubai, sans-serif; font-family: Instrument, var(--display); }
+html:lang(hi) { --display: 'Nirmala UI', 'Kohinoor Devanagari', 'Noto Sans Devanagari', Mangal, sans-serif; font-family: Instrument, var(--display); }
+html:lang(ja) { --display: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', Meiryo, 'Noto Sans CJK JP', 'Noto Sans JP', sans-serif; font-family: Instrument, var(--display); }
+html:lang(zh-Hans) { --display: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif; font-family: Instrument, var(--display); }
+html:lang(ar) :is(h1, h2), html:lang(fa) :is(h1, h2), html:lang(hi) :is(h1, h2), html:lang(ja) :is(h1, h2), html:lang(zh-Hans) :is(h1, h2) { letter-spacing: 0; text-transform: none; line-height: 1.22; }
+html:lang(ar) :is(.eyebrow, .scroll-hint), html:lang(fa) :is(.eyebrow, .scroll-hint), html:lang(hi) :is(.eyebrow, .scroll-hint), html:lang(ja) :is(.eyebrow, .scroll-hint), html:lang(zh-Hans) :is(.eyebrow, .scroll-hint) { letter-spacing: 0; text-transform: none; }
+html:lang(ar) .lead, html:lang(fa) .lead, html:lang(hi) .lead { line-height: 1.8; }
+html:lang(ar) h1, html:lang(fa) h1, html:lang(hi) h1, html:lang(ja) h1, html:lang(zh-Hans) h1 { font-size: clamp(2.8rem, 5.2vw, 6.2rem); }
+html:lang(ar) h2, html:lang(fa) h2, html:lang(hi) h2, html:lang(ja) h2, html:lang(zh-Hans) h2 { font-size: clamp(2.6rem, 5.4vw, 5.8rem); }
+html:lang(ar) #start-title, html:lang(fa) #start-title, html:lang(hi) #start-title, html:lang(ja) #start-title, html:lang(zh-Hans) #start-title { font-size: clamp(2.4rem, 4.8vw, 5rem); }
+/* An outline stroke cuts through joined letters, so those scripts get a solid copper word instead. */
+html:lang(ar) .outline, html:lang(fa) .outline, html:lang(hi) .outline { color: var(--copper); -webkit-text-stroke: 0; }
+
+/* Russian: Cyrillic is wider than the Latin condensed face and the brand font has no Cyrillic, so the headings are smaller. */
+html:lang(ru) { --display: 'Roboto Condensed', 'Arial Narrow', Oswald, 'Helvetica Neue', Arial, sans-serif; }
+html:lang(ru) h1 { font-size: clamp(2.6rem, 4.6vw, 5.6rem); line-height: .98; }
+html:lang(ru) h2 { font-size: clamp(2.5rem, 4.8vw, 5.4rem); line-height: .98; }
+html:lang(ru) #start-title { font-size: clamp(2.3rem, 4.4vw, 4.8rem); }
+
+@media (max-width: 900px) {
+  html:lang(ar) h1, html:lang(fa) h1, html:lang(hi) h1, html:lang(ja) h1, html:lang(zh-Hans) h1 { font-size: clamp(2.5rem, 12vw, 4.2rem); }
+  html:lang(ar) h2, html:lang(fa) h2, html:lang(hi) h2, html:lang(ja) h2, html:lang(zh-Hans) h2 { font-size: clamp(2.3rem, 11vw, 3.8rem); }
+  html:lang(ar) #start-title, html:lang(fa) #start-title, html:lang(hi) #start-title, html:lang(ja) #start-title, html:lang(zh-Hans) #start-title { font-size: clamp(1.9rem, 8vw, 2.7rem); }
+  html:lang(ru) h1 { font-size: clamp(2.3rem, 10.5vw, 4rem); }
+  html:lang(ru) h2 { font-size: clamp(2.2rem, 9.8vw, 3.6rem); }
+  html:lang(ru) #start-title { font-size: clamp(1.8rem, 7.4vw, 2.6rem); }
+}
