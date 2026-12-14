@@ -571,7 +571,8 @@ function start() {
         else { shapeA = shapeB; shapeB = goal; progress = 1 - progress; }
       }
       if (shapeA !== shapeB) {
-        const wanted = Math.min(MORPH_SPEED, (1 - progress) * MORPH_RATE);
+        const cap = morphSeconds ? 0.93 / morphSeconds : MORPH_SPEED; /* during guided scrolling, take as long as the page does */
+        const wanted = Math.min(cap, (1 - progress) * MORPH_RATE);
         velocity += (wanted - velocity) * (1 - Math.exp(-dt * 3));
         progress += velocity * dt;
         if (progress > 0.9995) settle(shapeB);
@@ -683,6 +684,7 @@ addEventListener('scroll', () => { updateTarget(); onScroll(); }, { passive: tru
 
 let tween = 0;
 let goalTimer = 0;
+let morphSeconds = 0; /* while the page is being guided to a chapter: how long the form should take to change */
 let guided = false;
 let lastWheel = 0;
 let releasedAt = 0;
@@ -730,9 +732,11 @@ function navigate(section, focus = false) {
   const duration = Math.min(4200, TRANSITION_MS + (steps - 1) * 900);
   clearTimeout(goalTimer);
   if (index >= 0) {
-    /* For a long jump the form waits and changes once, timed to land as the page arrives. */
-    if (steps > 1 && !quiet()) goalTimer = setTimeout(() => { goal = index; onScroll(); }, Math.max(0, duration - 2400));
-    else goal = index;
+    /* The form starts dispersing the moment the page starts to move and gathers again as the page arrives, so the particles
+       and the titles travel together; a long jump still changes shape only once. */
+    goal = index;
+    morphSeconds = quiet() ? 0 : duration / 1000;
+    goalTimer = setTimeout(() => { morphSeconds = 0; }, duration + 400);
   }
   scrollToY(section.offsetTop, duration);
 }
@@ -750,7 +754,7 @@ addEventListener('wheel', (event) => {
   navigate(section);
 }, { passive: false });
 
-addEventListener('touchstart', () => { if (guided) { clearTimeout(goalTimer); stopTween(); } }, { passive: true });
+addEventListener('touchstart', () => { if (guided) { clearTimeout(goalTimer); morphSeconds = 0; stopTween(); } }, { passive: true });
 
 addEventListener('keydown', (event) => {
   if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.target.closest?.('input, select, textarea, [contenteditable]')) return;
