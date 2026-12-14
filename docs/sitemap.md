@@ -9,17 +9,18 @@ The site helps investors and companies explore construction partnerships, busine
 
 ## Primary navigation
 
-The Zenith Holding logo links to Home. The proposed menu is **Services**, **About**, and **Contact**, with **Discuss a Project** as the primary action. The Services menu brings the three priority services into view immediately. A separate group within the Services directory introduces available partner referrals.
+The Zenith Holding logo links to Home. The menu is **Services**, **Partner Referrals**, **About**, and **Contact**, with **Discuss a Project** as the primary action beside it. On the home page the five chapters are a separate numbered row at the bottom, not part of the menu.
 
 ## Proposed page structure
 
 | Page | Path | Purpose and next action |
 | --- | --- | --- |
 | Home | `/` | Introduce Zenith Holding and the three priority services. Invite visitors to **Explore Services** or **Discuss a Project**. |
-| Services | `/services` | Help visitors find the relevant service or referral. |
+| Services | `/services` | Introduce every activity in three groups: core services (the three above), also available (Marketing), and partner referrals (Financing, Visa, Company setup, Legal, each linking to its anchor on the referral page). |
 | Construction Partnerships | `/services/construction-partnerships` | Introduce participation in construction projects and how to start a conversation. **Discuss a Construction Partnership**. |
 | Business Development | `/services/business-development` | Introduce business development and invite companies to share their goals. **Discuss Your Business Goals**. |
 | Building Materials | `/services/building-materials` | Introduce the building materials offering and collect inquiry details. **Request a Materials Quote**. |
+| Marketing | `/services/marketing` | Position a project or company for the people it needs to reach. **Discuss Marketing Support**. Shown under "Also available"; scope still to be confirmed (see Expansion). |
 | Partner Referrals | `/services/partner-referrals` | Explain Zenith Holding's introduction role and offer financing, visa, company setup, and legal as referral topics. **Request an Introduction**. |
 | About | `/about` | Introduce the company, how it works, and verified experience or credentials as they become available. |
 | Contact | `/contact` | Provide verified contact details and a way to make a general inquiry. |
@@ -44,7 +45,7 @@ Partner referral copy should explain that Zenith Holding makes the introduction 
 
 ## Expansion and localization
 
-- Add new activities through the Services directory and link to individual service pages as their scope becomes clear. Marketing can be reviewed as an extension of Business Development or as a separate service when its scope is confirmed.
+- Add new activities through the Services directory and link to individual service pages as their scope becomes clear. Marketing is listed on the Services page as "Also available" with a first draft page. Confirm its scope, and whether it stays separate or becomes part of Business Development.
 - Keep the proposed English paths and page structure available for future Hindi and Chinese versions. Plan for translated navigation, service copy, form labels, and confirmation messages. Confirm the intended Chinese audience before choosing the script and locale.
 - Reserve the two outbound placements for the related websites. Add public links when the destination URLs and descriptions are available.
 
@@ -52,4 +53,4 @@ Partner referral copy should explain that Zenith Holding makes the introduction 
 
 - Confirm the offering, available proof points, and contact details for each priority service before drafting its final content.
 - Confirm the names, URLs, and purposes of the two related websites before placing their links.
-- Decide whether the particle study replaces the current homepage and whether the service pages adopt the same style.
+- The particle page now serves `/` (the old homepage template was removed; it remains in Git history), and every other page uses the same dark theme, menu, and cursor. See [the inner pages](site-pages.md).

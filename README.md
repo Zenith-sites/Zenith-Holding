@@ -24,6 +24,6 @@ Run `npm run export:studies` to create `dist/zenith-study-comparison.html`. Open
 
 Open `/assembly` to try a separate design concept based on architectural forms that reassemble between chapters. Each sculpture settles after its transition. Use **Pause motion** for a static view, which is also the default when reduced motion is enabled. The inquiry creates a local preview. Run `npm run export:assembly` to create the offline demo at `dist/zenith-assembly.html`.
 
-Open `/particles` for the homepage style study: a full-screen Three.js particle scene that reshapes between five chapters as the visitor scrolls. See [the homepage style](docs/homepage-style.md). Three.js is vendored under `public/vendor/three`, and `node scripts/build-three.mjs` rebuilds the bundle. The inquiry links lead to the draft pages served by the same server.
+The home page (`/`) is the particle study: a full-screen Three.js particle scene that reshapes between five chapters as the visitor scrolls. See [the homepage style](docs/homepage-style.md). Three.js is vendored under `public/vendor/three`, and `node scripts/build-three.mjs` rebuilds the bundle. `/particles` redirects to `/`. The other pages (Services, Partner Referrals, About, Contact, inquiry) use the same theme; see [the inner pages](docs/site-pages.md). Run `npm run check` for syntax checks.
 
 Starting a new session on `/particles`? Read [the handoff](docs/handoff.md) first: it lists what was tuned on purpose and what not to undo.
