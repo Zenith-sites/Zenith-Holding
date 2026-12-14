@@ -40,10 +40,17 @@ const staticFiles = {
   '/assembly': 'text/html; charset=utf-8',
   '/assembly/styles.css': 'text/css; charset=utf-8',
   '/assembly/assembly.js': 'text/javascript; charset=utf-8',
+  '/particles': 'text/html; charset=utf-8',
+  '/particles/styles.css': 'text/css; charset=utf-8',
+  '/particles/particles.js': 'text/javascript; charset=utf-8',
+  '/fonts/barlow-condensed-600.woff2': 'font/woff2',
+  '/fonts/barlow-condensed-700.woff2': 'font/woff2',
+  '/vendor/three/three.js': 'text/javascript; charset=utf-8',
+  '/vendor/three/LICENSE.txt': 'text/plain; charset=utf-8',
   '/images/study-line.webp': 'image/webp',
   '/images/study-brief.webp': 'image/webp',
 };
-const prototypePages = { '/studies': '/studies/index.html', '/assembly': '/assembly/index.html' };
+const prototypePages = { '/studies': '/studies/index.html', '/assembly': '/assembly/index.html', '/particles': '/particles/index.html' };
 const htmlEscapes = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const escapeHtml = (value = '') => value.replace(/[&<>"']/g, (character) => htmlEscapes[character]);
 const arrow = '<span class="arrow" aria-hidden="true"></span>';

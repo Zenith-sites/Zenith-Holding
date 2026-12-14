@@ -27,10 +27,13 @@ The Zenith Holding logo links to Home. The proposed menu is **Services**, **Abou
 
 ## Home page order
 
+The first visual style for this page is the particle architecture study at `/particles`. See [the homepage style](homepage-style.md) for the five chapters and how they map to this order.
+
+
 1. Open with an investor-facing statement and the two actions **Explore Services** and **Discuss a Project**.
-2. Show Construction Partnerships, Business Development, and Building Materials as the first three service cards. Give each a short description, one link, and a supporting image. Stack the cards in the same order on small screens.
+2. Show Construction Partnerships, Business Development, and Building Materials as the first three service cards. Give each a short description, one link, and a supporting image. Stack the cards in the same order on small screens. In the particle study each service is a full-screen chapter with a particle form in place of the photograph. Photographs can return on the service pages.
 3. Introduce how to work with Zenith Holding. Add project or company evidence here as it is confirmed.
-4. Include a compact link to Partner Referrals farther down the page.
+4. Include a compact link to Partner Referrals farther down the page. In the particle study it sits in the final chapter beside **Discuss a Project**.
 5. Use the footer for navigation and contact details. Reserve space here for the two related websites once their names, URLs, and purposes are provided. Revisit their prominence when their roles are known.
 
 ## Inquiry paths
@@ -49,3 +52,4 @@ Partner referral copy should explain that Zenith Holding makes the introduction 
 
 - Confirm the offering, available proof points, and contact details for each priority service before drafting its final content.
 - Confirm the names, URLs, and purposes of the two related websites before placing their links.
+- Decide whether the particle study replaces the current homepage and whether the service pages adopt the same style.
