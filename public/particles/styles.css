@@ -120,43 +120,38 @@ html:not(.loading) .loader { opacity: 0; visibility: hidden; pointer-events: non
 /* Leaving for another page: the copy fades while the particles dissolve. */
 html.leaving .copy, html.leaving .chapters, html.leaving .motion, html.leaving .scroll-hint { opacity: 0; transition: opacity .45s; pointer-events: none; }
 
-/* Language screen: shown before the preloader. The names loop vertically and move with the wheel, a drag, or the arrow keys.
-   The list is right-aligned like the menu, and a hovered name slides left the way a hovered menu item does. */
-.lang { position: fixed; z-index: 95; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; padding: 0 var(--gutter); background: #0a0b0c; transition: opacity .45s .08s; overflow: hidden; }
+/* Language screen, shown before the preloader. One small greeting in the middle changes to the language being pointed at
+   (rolling up like the buttons do), with the eight names beneath it. Names use the site's own hover: the label rolls, it
+   turns white and the cursor swells into its inverting disc. */
+.lang { position: fixed; z-index: 95; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 0 var(--gutter); background: #0a0b0c; text-align: center; transition: opacity .45s .08s; overflow: hidden; }
 .lang[hidden] { display: none; }
 .lang.is-leaving { opacity: 0; }
-.lang-brand { position: absolute; top: 0; left: var(--gutter); display: inline-flex; align-items: center; gap: 10px; height: 76px; font-weight: 700; font-size: 1.18rem; line-height: .89; letter-spacing: -.04em; }
+.lang-brand { text-align: left; position: absolute; top: 0; left: var(--gutter); display: inline-flex; align-items: center; gap: 10px; height: 76px; font-weight: 700; font-size: 1.18rem; line-height: .89; letter-spacing: -.04em; }
 .lang-brand small { display: block; letter-spacing: .22em; font-size: .46rem; margin-top: 5px; }
 .lang-brand .brand-mark { display: inline-block; flex: none; width: 23px; height: 23px; background: var(--copper); clip-path: polygon(0 0,100% 0,100% 24%,36% 76%,100% 76%,100% 100%,0 100%,0 76%,64% 24%,0 24%); }
-.lang-title { font-size: clamp(3rem, 6.4vw, 6.6rem); max-width: 8ch; }
-.lang-list { position: relative; justify-self: end; width: min(100%, 560px); height: min(78vh, 640px); margin: 0; padding: 0; list-style: none; -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
-.lang-list li { position: absolute; left: 0; right: 0; top: 50%; margin-top: -40px; height: 80px; will-change: transform, opacity; transition: opacity .25s; }
-.lang-item { display: flex; align-items: center; justify-content: flex-end; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: #e4d9c7; font: inherit; text-align: right; text-shadow: 0 0 12px #0a0b0c, 0 0 4px #0a0b0c; touch-action: none; }
-.lang-name { display: inline-block; font-size: clamp(1.9rem, 3.6vw, 3.1rem); font-weight: 560; line-height: 1.15; transition: transform .25s var(--ease), color .2s; }
-.lang-item:hover .lang-name, .lang:not(.lang-still)[data-kbd] .lang-item:focus-visible .lang-name, .lang-still .lang-item:focus-visible .lang-name { transform: translateX(-16px); color: #fff; }
+.lang-title { margin: 0; font-family: Instrument, system-ui, sans-serif; font-size: .74rem; font-weight: 680; letter-spacing: .24em; text-transform: uppercase; color: var(--copper); }
+.lang-greet { display: flex; align-items: center; justify-content: center; width: 100%; height: clamp(3.6rem, 8vw, 5.6rem); overflow: hidden; }
+.lang-word { display: block; font-family: 'Barlow Condensed', Impact, sans-serif; font-weight: 700; font-size: clamp(2.5rem, 5.6vw, 4.6rem); line-height: 1.1; text-transform: uppercase; white-space: nowrap; color: var(--sand); transition: transform .5s var(--ease), opacity .3s; }
+.lang-word.out { transform: translateY(-110%); opacity: 0; transition-duration: .2s; }
+.lang-word.pre { transform: translateY(110%); opacity: 0; transition: none; }
+.lang-word.cjk, .lang-word.deva, .lang-word.arab { font-family: Instrument, system-ui, sans-serif; font-size: clamp(2.2rem, 4.6vw, 3.8rem); text-transform: none; }
+.lang-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px clamp(14px, 2.4vw, 34px); max-width: 860px; margin: 0; padding: 0; list-style: none; }
+.lang-item { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; border: 0; background: none; color: #d4c9b7; font: inherit; font-size: clamp(.95rem, 1.3vw, 1.12rem); font-weight: 560; opacity: .62; transition: opacity .25s, color .25s; }
 .lang-item:focus-visible { outline: none; }
-.lang:not(.lang-still)[data-kbd] .lang-item:focus-visible .lang-name, .lang-still .lang-item:focus-visible .lang-name { text-decoration: underline; text-decoration-color: var(--copper); text-decoration-thickness: 2px; text-underline-offset: 10px; }
-.lang-list li.is-center .lang-name { color: #fff; }
-.lang-list li.is-center .lang-name::after { content: ''; display: inline-block; width: 8px; height: 8px; margin-left: 14px; border-radius: 50%; background: var(--copper); vertical-align: middle; }
-.lang-list li.is-picked { opacity: 1 !important; }
-.lang-list li.is-picked .lang-name { transform: translateX(-28px); color: #fff; }
-.lang-hint { position: absolute; left: var(--gutter); bottom: 34px; display: flex; align-items: center; gap: 14px; margin: 0; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: #8f8474; }
-.lang-hint::after { content: ''; width: 54px; height: 1px; background: currentColor; transform-origin: left; animation: hint 2.2s var(--ease) infinite; }
-/* Without motion the names are a plain column that scrolls like any list. */
-.lang.lang-still .lang-list { height: auto; max-height: 78vh; overflow-y: auto; -webkit-mask-image: none; mask-image: none; }
-.lang.lang-still .lang-list li { position: static; height: auto; margin: 0; }
-.lang.lang-still .lang-item { padding: 12px 0; min-height: 56px; }
-.lang.lang-still .lang-hint { display: none; }
+.lang-item:hover, .lang:not(.lang-still)[data-kbd] .lang-item:focus-visible, .lang-still .lang-item:focus-visible { opacity: 1; color: #fff; }
+.lang-item:hover .roll-a { transform: translateY(105%); }
+.lang-item:hover .roll-b { transform: translateY(0); }
+.lang:not(.lang-still)[data-kbd] .lang-item:focus-visible .roll-a, .lang-still .lang-item:focus-visible .roll-a { transform: translateY(105%); }
+.lang:not(.lang-still)[data-kbd] .lang-item:focus-visible .roll-b, .lang-still .lang-item:focus-visible .roll-b { transform: translateY(0); }
+.lang-list li.is-picked .lang-item { opacity: 1; color: #fff; }
+.lang.is-leaving .lang-list li:not(.is-picked) .lang-item { opacity: 0; }
 html.choosing .loader-text, html.choosing .loader-note { opacity: 0; }
 .loader-note { position: absolute; left: 0; right: 0; bottom: 18vh; margin: 0; padding: 0 var(--gutter); text-align: center; font-size: .86rem; letter-spacing: .04em; color: #8f8474; transition: opacity .3s; }
 .loader-note:empty { display: none; }
-@media (max-width: 900px) {
-  .lang { grid-template-columns: 1fr; align-content: center; padding-top: 96px; }
-  .lang-title { font-size: clamp(2.6rem, 12vw, 4rem); max-width: 10ch; }
-  .lang-list { height: min(60vh, 440px); width: 100%; }
-  .lang-hint { display: none; }
+@media (max-width: 600px) {
+  .lang { gap: 16px; }
+  .lang-list { max-width: 340px; gap: 0 18px; }
 }
-@media (prefers-reduced-motion: reduce) { .lang, .lang-list li, .lang-name { transition: none; } .lang-hint::after { animation: none; } }
-
+@media (prefers-reduced-motion: reduce) { .lang, .lang-word, .lang-item { transition: none; } }
 .lang-toast { position: fixed; left: 50%; bottom: 28px; z-index: 70; transform: translate(-50%, 12px); max-width: calc(100vw - 32px); margin: 0; padding: 12px 18px; background: var(--sand); color: #0a0b0c; font-size: .9rem; font-weight: 600; line-height: 1.3; text-align: center; opacity: 0; pointer-events: none; transition: opacity .25s, transform .3s var(--ease); }
 .lang-toast[data-show] { opacity: 1; transform: translate(-50%, 0); }

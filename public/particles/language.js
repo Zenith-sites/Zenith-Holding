@@ -1,16 +1,17 @@
-/* The language screen shown before the preloader: names that move with the wheel, a drag, or the arrow keys, looping
-   endlessly. Hovering a name does what hovering a menu item does. Only English exists so far; the choice is remembered so
-   translated pages can follow it later. */
+/* The language screen shown before the preloader. A small greeting in the middle changes to the language that is pointed at
+   (or focused, or stepped to with the wheel or arrow keys) and the eight names sit beneath it. Hovering a name does what
+   hovering a site button does: its label rolls and the cursor swells. Only English exists so far; the choice is remembered
+   so translated pages can follow it later. */
 
 export const LANGUAGES = [
-  { code: 'en', name: 'English', english: 'English', ready: true },
-  { code: 'ar', name: 'العربية', english: 'Arabic' },
-  { code: 'zh-Hans', name: '简体中文', english: 'Chinese (Simplified)' },
-  { code: 'fr', name: 'Français', english: 'French' },
-  { code: 'hi', name: 'हिन्दी', english: 'Hindi' },
-  { code: 'ja', name: '日本語', english: 'Japanese' },
-  { code: 'fa', name: 'فارسی', english: 'Persian' },
-  { code: 'ru', name: 'Русский', english: 'Russian' },
+  { code: 'en', name: 'English', english: 'English', hello: 'Welcome', ready: true },
+  { code: 'ar', name: 'العربية', english: 'Arabic', hello: 'مرحباً', script: 'arab' },
+  { code: 'zh-Hans', name: '简体中文', english: 'Chinese (Simplified)', hello: '欢迎', script: 'cjk' },
+  { code: 'fr', name: 'Français', english: 'French', hello: 'Bienvenue' },
+  { code: 'hi', name: 'हिन्दी', english: 'Hindi', hello: 'स्वागत है', script: 'deva' },
+  { code: 'ja', name: '日本語', english: 'Japanese', hello: 'ようこそ', script: 'cjk' },
+  { code: 'fa', name: 'فارسی', english: 'Persian', hello: 'خوش آمدید', script: 'arab' },
+  { code: 'ru', name: 'Русский', english: 'Russian', hello: 'Добро пожаловать' },
 ];
 
 const KEY = 'zenith-lang';
@@ -26,21 +27,27 @@ function remember(language) {
 /* Shows the screen inside `panel` and resolves with the chosen language once the screen has faded away. */
 export function chooseLanguage(panel, { still = false } = {}) {
   const list = panel.querySelector('.lang-list');
+  const word = panel.querySelector('.lang-word');
   const controller = new AbortController(); /* every listener below ends with the screen, so opening it again does not stack them */
   const { signal } = controller;
-  const n = LANGUAGES.length;
   const items = LANGUAGES.map((language) => {
     const li = document.createElement('li');
     const button = document.createElement('button');
-    const name = document.createElement('span');
+    const roll = document.createElement('span');
+    const a = document.createElement('span');
+    const b = document.createElement('span');
     button.type = 'button';
     button.className = 'lang-item';
     button.dataset.cursor = '90';
+    button.lang = language.code;
     button.setAttribute('aria-label', language.english === language.name ? language.name : `${language.name}, ${language.english}`);
-    name.className = 'lang-name';
-    name.lang = language.code;
-    name.textContent = language.name;
-    button.append(name);
+    roll.className = 'roll';
+    a.className = 'roll-a';
+    b.className = 'roll-b';
+    b.setAttribute('aria-hidden', 'true');
+    a.textContent = b.textContent = language.name;
+    roll.append(a, b);
+    button.append(roll);
     li.append(button);
     list.append(li);
     return { li, button, language };
@@ -49,40 +56,33 @@ export function chooseLanguage(panel, { still = false } = {}) {
   document.documentElement.classList.add('choosing');
   panel.classList.toggle('lang-still', still);
 
-  let pos = 0;
-  let target = 0;
-  let raf = 0;
-  let last = 0;
-  let snapTimer = 0;
-  const step = () => Math.min(innerWidth < 600 ? 66 : 86, Math.max(48, innerHeight / 9));
-
-  function layout() {
-    const s = step();
-    items.forEach(({ li }, i) => {
-      let d = (((i - pos) % n) + n) % n;
-      if (d > n / 2) d -= n;
-      const a = Math.abs(d);
-      li.style.transform = `translate3d(0, ${d * s}px, 0)`;
-      li.style.opacity = a > 3.2 ? '0' : String(Math.max(0.1, 1 - a * 0.26));
-      li.style.pointerEvents = a > 3.2 ? 'none' : '';
-      li.style.zIndex = String(10 - Math.round(a));
-      li.classList.toggle('is-center', a < 0.5);
-    });
+  /* The greeting rolls up and out, the next one rolls in from below. A change that arrives mid-roll waits its turn. */
+  let shown = 0;
+  let wanted = 0;
+  let busy = false;
+  function setWord(i) {
+    const language = LANGUAGES[i];
+    word.textContent = language.hello;
+    word.className = `lang-word ${language.script || ''}`;
+    word.lang = language.code;
+    shown = i;
   }
-
-  function tick(now) {
-    const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
-    last = now;
-    pos += (target - pos) * (1 - Math.exp(-dt * 9));
-    layout();
-    raf = Math.abs(target - pos) > 0.002 ? requestAnimationFrame(tick) : 0;
-    if (!raf) { pos = target; layout(); }
+  function roll() {
+    if (busy || shown === wanted) return;
+    busy = true;
+    if (still) { setWord(wanted); busy = false; return; }
+    word.classList.add('out');
+    setTimeout(() => {
+      if (signal.aborted) return;
+      setWord(wanted);
+      word.classList.add('pre');
+      void word.offsetWidth;
+      word.classList.remove('pre');
+      setTimeout(() => { busy = false; roll(); }, 380);
+    }, 210);
   }
-  const move = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
-  const snap = () => { target = Math.round(target); move(); };
-  const settleLater = () => { clearTimeout(snapTimer); snapTimer = setTimeout(snap, 160); };
-
-  if (!still) layout();
+  const greet = (i) => { wanted = i; roll(); };
+  setWord(0);
 
   return new Promise((resolve) => {
     let chosen = false;
@@ -100,72 +100,39 @@ export function chooseLanguage(panel, { still = false } = {}) {
         list.replaceChildren();
         controller.abort();
         delete panel.dataset.kbd;
-        delete panel.dataset.dragged;
-        cancelAnimationFrame(raf);
-        clearTimeout(snapTimer);
         resolve(language);
       }, still ? 120 : 520);
     }
+    const focusAt = (i) => items[((i % items.length) + items.length) % items.length].button.focus({ preventScroll: true });
+    const index = () => Math.max(0, items.findIndex((item) => item.button === document.activeElement));
     items.forEach(({ button, language }, i) => {
-      button.addEventListener('click', (event) => { if (!panel.dataset.dragged) pick(language); else event.preventDefault(); });
-      button.addEventListener('focus', () => {
-        if (still) return;
-        let d = (((i - Math.round(target)) % n) + n) % n;
-        if (d > n / 2) d -= n;
-        target = Math.round(target) + d;
-        move();
-        panel.scrollTop = 0;
-      });
+      button.addEventListener('pointerenter', () => greet(i), { signal });
+      button.addEventListener('focus', () => greet(i), { signal });
+      button.addEventListener('click', () => pick(language), { signal });
     });
-    if (still) { items[0].button.focus({ preventScroll: true }); return; }
+    list.addEventListener('pointerleave', () => greet(index()), { signal });
 
-    /* The focus underline is for keyboard use only: wheel, drag and touch move the names without moving focus. */
-    panel.addEventListener('keydown', () => { panel.dataset.kbd = '1'; }, { capture: true, signal });
-    panel.addEventListener('pointerdown', () => { delete panel.dataset.kbd; }, { capture: true, signal });
-    panel.addEventListener('wheel', () => { delete panel.dataset.kbd; }, { passive: true, signal });
-
-    /* Wheel, keys and drag move the names; everything here stays inside the panel so the page behind never scrolls. */
+    /* Wheel and arrow keys step through the names too, and the page behind never scrolls. */
+    let carry = 0;
     panel.addEventListener('wheel', (event) => {
       event.preventDefault();
       event.stopPropagation();
-      target += Math.max(-1.2, Math.min(1.2, event.deltaY / 90));
-      move();
-      settleLater();
+      delete panel.dataset.kbd;
+      carry += event.deltaY + event.deltaX;
+      if (Math.abs(carry) < 60) return;
+      focusAt(index() + (carry > 0 ? 1 : -1));
+      carry = 0;
     }, { passive: false, signal });
     panel.addEventListener('keydown', (event) => {
-      const down = event.key === 'ArrowDown' || event.key === 'ArrowRight' || event.key === 'PageDown';
-      const up = event.key === 'ArrowUp' || event.key === 'ArrowLeft' || event.key === 'PageUp';
-      if (!down && !up) return;
+      panel.dataset.kbd = '1';
+      const next = ['ArrowRight', 'ArrowDown', 'PageDown'].includes(event.key);
+      const prev = ['ArrowLeft', 'ArrowUp', 'PageUp'].includes(event.key);
+      if (!next && !prev) return;
       event.preventDefault();
       event.stopPropagation();
-      target = Math.round(target) + (down ? 1 : -1);
-      move();
-      items[(((target % n) + n) % n)].button.focus({ preventScroll: true });
-    }, { signal });
-    let drag = null;
-    list.addEventListener('pointerdown', (event) => {
-      if (event.pointerType === 'mouse' && event.button !== 0) return;
-      drag = { y: event.clientY, from: target, moved: false };
-      delete panel.dataset.dragged;
-    }, { signal });
-    addEventListener('pointermove', (event) => {
-      if (!drag) return;
-      const dy = event.clientY - drag.y;
-      if (!drag.moved && Math.abs(dy) < 8) return;
-      drag.moved = true;
-      panel.dataset.dragged = '1';
-      target = drag.from - dy / step();
-      move();
-    }, { signal });
-    const release = () => {
-      if (!drag) return;
-      const moved = drag.moved;
-      drag = null;
-      if (moved) { snap(); setTimeout(() => { delete panel.dataset.dragged; }, 0); }
-    };
-    addEventListener('pointerup', release, { signal });
-    addEventListener('pointercancel', release, { signal });
-    addEventListener('resize', layout, { signal });
+      focusAt(index() + (next ? 1 : -1));
+    }, { capture: true, signal });
+    panel.addEventListener('pointerdown', () => { delete panel.dataset.kbd; }, { capture: true, signal });
     panel.addEventListener('touchmove', (event) => { if (event.cancelable) event.preventDefault(); event.stopPropagation(); }, { passive: false, signal });
     items[0].button.focus({ preventScroll: true });
   });

@@ -47,7 +47,7 @@ A private claude.ai artifact copy of the page was published for review. It is bu
 
 ## Open decisions for the owner
 
-- Only English has content. The language screen lists all eight languages but a non-English pick shows "<Language> is coming soon" and continues in English. Should the picker appear on every visit or only the first (now: first visit, then via the menu Language item)? Is the 1.5 s minimum counter right?
+- Only English has content. The language screen lists all eight languages but a non-English pick shows "<Language> is coming soon" and continues in English. Is the 1.5 s minimum counter right? (The picker shows on a first visit only; the menu Language item reopens it. This was confirmed with the owner.)
 - Marketing is on the Services page as "Also available" with a first-draft page; its scope is unconfirmed.
 - Keep the four-item menu?
 - Optional extras: fonts closer to the reference (Oswald and Montserrat; Zenith currently uses Barlow Condensed and Instrument Sans), a halftone dot background like the reference.
