@@ -17,7 +17,7 @@ export function initCursor() {
   dot.setAttribute('aria-hidden', 'true');
   disc.setAttribute('aria-hidden', 'true');
   document.body.append(disc, dot);
-  const REST = 12;
+  const REST = 8;
   const SCALE = 0.72; /* the data-cursor sizes are the full ones; the disc is drawn at this share of them */
   let x = 0, y = 0, dx = 0, dy = 0;
   let size = REST, sizeTarget = REST;
@@ -36,7 +36,7 @@ export function initCursor() {
     const shownSize = pressed ? size * 0.86 : size;
     dot.style.width = dot.style.height = `${shownSize}px`;
     dot.style.transform = `translate3d(${x - shownSize / 2}px, ${y - shownSize / 2}px, 0)`;
-    disc.style.transform = `translate3d(${dx - 22}px, ${dy - 22}px, 0) scale(${discScale})`;
+    disc.style.transform = `translate3d(${dx - 18}px, ${dy - 18}px, 0) scale(${discScale})`;
     const moving = Math.abs(x - dx) + Math.abs(y - dy) > 0.1 || Math.abs(sizeTarget - size) > 0.2 || Math.abs(discTarget - discScale) > 0.01;
     raf = moving ? requestAnimationFrame(draw) : 0;
   }

@@ -819,6 +819,7 @@ initMenu();
 /* ---------- Preloader: a small letter-spaced counter whose characters drop away, then the camera pulls in. ---------- */
 
 const loader = document.querySelector('#loader');
+const language = document.querySelector('#language');
 const inertTargets = [...document.querySelectorAll('.header, .chapters, main')];
 
 function setInert(value) {
@@ -963,6 +964,31 @@ function startLeave(duration) {
   };
   requestAnimationFrame(run);
 }
+/* The menu's Language item reopens the picker in place, with no page load. This listener has to come before the page-link
+   one below, which leaves links that are already handled alone. */
+const languageToast = document.querySelector('#lang-toast');
+let toastTimer = 0;
+let reopening = false;
+async function reopenLanguage() {
+  if (reopening || !language) return;
+  reopening = true;
+  setInert(true);
+  const chosen = await chooseLanguage(language, { still: quiet() });
+  setInert(false);
+  reopening = false;
+  if (languageToast) {
+    languageToast.textContent = chosen.ready ? `${chosen.name} selected.` : `${chosen.english} is coming soon. For now the site continues in English.`;
+    languageToast.dataset.show = '';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { delete languageToast.dataset.show; }, 3200);
+  }
+}
+document.addEventListener('click', (event) => {
+  const link = event.target.closest?.('a[href="/?language"]');
+  if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  reopenLanguage();
+});
 interceptPageLinks('home', startLeave);
 const arrivedFromPage = takeArrival() !== null;
 
@@ -977,7 +1003,6 @@ if (toChapter) destination.scrollIntoView({ behavior: 'instant', block: 'start' 
 
 /* Entry: the language screen first (once, or when asked for), then the counter, then the opening. Arriving from another page
    of the site, or from a link to a chapter, goes straight to the short opening. */
-const language = document.querySelector('#language');
 const wantsLanguage = Boolean(language) && (new URLSearchParams(location.search).has('language') || !storedLanguage());
 
 function hideLoader() {

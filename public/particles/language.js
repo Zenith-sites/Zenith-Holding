@@ -26,6 +26,8 @@ function remember(language) {
 /* Shows the screen inside `panel` and resolves with the chosen language once the screen has faded away. */
 export function chooseLanguage(panel, { still = false } = {}) {
   const list = panel.querySelector('.lang-list');
+  const controller = new AbortController(); /* every listener below ends with the screen, so opening it again does not stack them */
+  const { signal } = controller;
   const n = LANGUAGES.length;
   const items = LANGUAGES.map((language) => {
     const li = document.createElement('li');
@@ -96,6 +98,11 @@ export function chooseLanguage(panel, { still = false } = {}) {
         panel.classList.remove('is-leaving');
         document.documentElement.classList.remove('choosing');
         list.replaceChildren();
+        controller.abort();
+        delete panel.dataset.kbd;
+        delete panel.dataset.dragged;
+        cancelAnimationFrame(raf);
+        clearTimeout(snapTimer);
         resolve(language);
       }, still ? 120 : 520);
     }
@@ -113,9 +120,9 @@ export function chooseLanguage(panel, { still = false } = {}) {
     if (still) { items[0].button.focus({ preventScroll: true }); return; }
 
     /* The focus underline is for keyboard use only: wheel, drag and touch move the names without moving focus. */
-    panel.addEventListener('keydown', () => { panel.dataset.kbd = '1'; }, true);
-    panel.addEventListener('pointerdown', () => { delete panel.dataset.kbd; }, true);
-    panel.addEventListener('wheel', () => { delete panel.dataset.kbd; }, { passive: true });
+    panel.addEventListener('keydown', () => { panel.dataset.kbd = '1'; }, { capture: true, signal });
+    panel.addEventListener('pointerdown', () => { delete panel.dataset.kbd; }, { capture: true, signal });
+    panel.addEventListener('wheel', () => { delete panel.dataset.kbd; }, { passive: true, signal });
 
     /* Wheel, keys and drag move the names; everything here stays inside the panel so the page behind never scrolls. */
     panel.addEventListener('wheel', (event) => {
@@ -124,7 +131,7 @@ export function chooseLanguage(panel, { still = false } = {}) {
       target += Math.max(-1.2, Math.min(1.2, event.deltaY / 90));
       move();
       settleLater();
-    }, { passive: false });
+    }, { passive: false, signal });
     panel.addEventListener('keydown', (event) => {
       const down = event.key === 'ArrowDown' || event.key === 'ArrowRight' || event.key === 'PageDown';
       const up = event.key === 'ArrowUp' || event.key === 'ArrowLeft' || event.key === 'PageUp';
@@ -134,13 +141,13 @@ export function chooseLanguage(panel, { still = false } = {}) {
       target = Math.round(target) + (down ? 1 : -1);
       move();
       items[(((target % n) + n) % n)].button.focus({ preventScroll: true });
-    });
+    }, { signal });
     let drag = null;
     list.addEventListener('pointerdown', (event) => {
       if (event.pointerType === 'mouse' && event.button !== 0) return;
       drag = { y: event.clientY, from: target, moved: false };
       delete panel.dataset.dragged;
-    });
+    }, { signal });
     addEventListener('pointermove', (event) => {
       if (!drag) return;
       const dy = event.clientY - drag.y;
@@ -149,17 +156,17 @@ export function chooseLanguage(panel, { still = false } = {}) {
       panel.dataset.dragged = '1';
       target = drag.from - dy / step();
       move();
-    });
+    }, { signal });
     const release = () => {
       if (!drag) return;
       const moved = drag.moved;
       drag = null;
       if (moved) { snap(); setTimeout(() => { delete panel.dataset.dragged; }, 0); }
     };
-    addEventListener('pointerup', release);
-    addEventListener('pointercancel', release);
-    addEventListener('resize', layout);
-    panel.addEventListener('touchmove', (event) => { if (event.cancelable) event.preventDefault(); event.stopPropagation(); }, { passive: false });
+    addEventListener('pointerup', release, { signal });
+    addEventListener('pointercancel', release, { signal });
+    addEventListener('resize', layout, { signal });
+    panel.addEventListener('touchmove', (event) => { if (event.cancelable) event.preventDefault(); event.stopPropagation(); }, { passive: false, signal });
     items[0].button.focus({ preventScroll: true });
   });
 }

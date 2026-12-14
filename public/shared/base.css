@@ -74,7 +74,7 @@ button { font: inherit; cursor: pointer; }
 .menu[data-open] .menu-list li:nth-child(2) { transition-delay: .04s; } .menu[data-open] .menu-list li:nth-child(3) { transition-delay: .08s; }
 .menu[data-open] .menu-list li:nth-child(4) { transition-delay: .12s; } .menu[data-open] .menu-list li:nth-child(5) { transition-delay: .16s; }
 .menu-list { text-shadow: 0 0 12px #0a0b0c, 0 0 4px #0a0b0c; }
-.menu-list a, .menu-list button { display: block; width: 100%; min-height: 44px; padding: 10px 0; border: 0; background: none; color: #e4d9c7; font: inherit; font-size: 1.05rem; font-weight: 560; text-align: right; transition: padding-right .25s var(--ease), color .2s; }
+.menu-list a, .menu-list button { display: block; width: 100%; min-height: 38px; padding: 7px 0; border: 0; background: none; color: #e4d9c7; font: inherit; font-size: .9rem; font-weight: 560; text-align: right; transition: padding-right .25s var(--ease), color .2s; }
 .menu-list a:hover, .menu-list a:focus-visible, .menu-list button:hover, .menu-list button:focus-visible { padding-right: 16px; color: #fff; }
 .menu-close { display: none; }
 .header-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 8px; color: #fff; font-size: 1rem; font-weight: 600; }
@@ -92,8 +92,8 @@ button { font: inherit; cursor: pointer; }
 /* Custom cursor: shown only for a mouse. The system pointer returns on touch and when the mouse leaves. */
 .has-cursor, .has-cursor * { cursor: none !important; }
 .cursor-dot, .cursor-disc { position: fixed; z-index: 100; left: 0; top: 0; pointer-events: none; transition: opacity .25s; will-change: transform; }
-.cursor-dot { width: 12px; height: 12px; border-radius: 50%; background: #fff; mix-blend-mode: difference; z-index: 101; }
-.cursor-disc { width: 44px; height: 44px; border-radius: 50%; background: #ffffff26; }
+.cursor-dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; mix-blend-mode: difference; z-index: 101; }
+.cursor-disc { width: 36px; height: 36px; border-radius: 50%; background: #ffffff26; }
 .cursor-dot[data-hidden], .cursor-disc[data-hidden] { opacity: 0; }
 html:not(.has-cursor) .cursor-dot, html:not(.has-cursor) .cursor-disc { display: none; }
 
@@ -101,7 +101,7 @@ html:not(.has-cursor) .cursor-dot, html:not(.has-cursor) .cursor-disc { display:
 @media (max-width: 900px) {
   .menu-list { position: fixed; inset: 76px 0 0; width: auto; padding: 24px var(--gutter); background: #0a0b0ce6; }
   .menu-close { display: block; margin-top: 24px; }
-  .menu-list a, .menu-list button { font-size: 1.4rem; }
+  .menu-list a, .menu-list button { font-size: 1.1rem; }
   .header { gap: 12px; }
   .header-actions { gap: 8px; }
   .header-link { white-space: nowrap; font-size: .95rem; }
