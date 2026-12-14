@@ -754,7 +754,32 @@ addEventListener('wheel', (event) => {
   navigate(section);
 }, { passive: false });
 
-addEventListener('touchstart', () => { if (guided) { clearTimeout(goalTimer); morphSeconds = 0; stopTween(); } }, { passive: true });
+/* A swipe moves between chapters at the same unhurried pace as the links and the wheel, instead of the browser's quick native
+   snap. The first move of a vertical swipe is claimed so the browser does not start scrolling; the swipe then triggers one
+   guided change. Inside a tall chapter, or on the first and last chapter, the swipe scrolls normally. */
+let swipe = null;
+addEventListener('touchstart', (event) => {
+  swipe = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY, claimed: false, done: false } : null;
+}, { passive: true });
+addEventListener('touchmove', (event) => {
+  if (guided) { if (event.cancelable) event.preventDefault(); return; } /* ignore swipes while a change is under way */
+  if (!swipe || quiet() || event.touches.length !== 1) return;
+  const dx = event.touches[0].clientX - swipe.x;
+  const dy = event.touches[0].clientY - swipe.y;
+  if (!swipe.claimed) {
+    if (Math.abs(dy) < 4 && Math.abs(dx) < 4) return;
+    if (Math.abs(dx) > Math.abs(dy) || !nextChapter(dy < 0)) { swipe = null; return; }
+    swipe.claimed = true;
+  }
+  if (event.cancelable) event.preventDefault();
+  if (!swipe.done && Math.abs(dy) > 28) {
+    swipe.done = true;
+    const section = nextChapter(dy < 0);
+    if (section) navigate(section);
+  }
+}, { passive: false });
+addEventListener('touchend', () => { swipe = null; }, { passive: true });
+addEventListener('touchcancel', () => { swipe = null; }, { passive: true });
 
 addEventListener('keydown', (event) => {
   if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.target.closest?.('input, select, textarea, [contenteditable]')) return;
