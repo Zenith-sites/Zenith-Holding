@@ -1,3 +1,5 @@
+import { initCursor, initMenu, interceptPageLinks, takeArrival } from '/shared/ui.js';
+import { chooseLanguage, storedLanguage } from '/particles/language.js';
 import { WebGLRenderer, Scene, PerspectiveCamera, BufferGeometry, BufferAttribute, Points, ShaderMaterial, AdditiveBlending, Group, Vector3 } from '/vendor/three/three.js';
 
 const root = document.documentElement;
@@ -29,6 +31,7 @@ let progress = 0; /* 0 to 1 from A to B */
 let activeIndex = -1;
 let onScroll = () => {};
 let intro = 1; /* 1 = particles start fully dispersed, 0 = assembled */
+let leave = 0; /* 0 to 1 while the page is being left for another page: the form dissolves into dust and fades */
 
 /* ---------- Deterministic shape generation ---------- */
 
@@ -391,7 +394,7 @@ function start() {
 
   const dpr = Math.min(devicePixelRatio || 1, lowPower ? 1.5 : 2);
   const uniforms = {
-    uFrom: { value: 0 }, uTo: { value: 0 }, uF: { value: 0 }, uTime: { value: 0 }, uMotion: { value: 1 }, uSize: { value: 1.8 }, uDpr: { value: dpr }, uIntro: { value: 1 },
+    uFrom: { value: 0 }, uTo: { value: 0 }, uF: { value: 0 }, uTime: { value: 0 }, uMotion: { value: 1 }, uSize: { value: 1.8 }, uDpr: { value: dpr }, uIntro: { value: 1 }, uLeave: { value: 0 },
     uCursor: { value: [0, 0] }, uPull: { value: 0 }, uRadius: { value: 1.5 }, uPush: { value: 0.2 },
     uWarm: { value: [0.96, 0.55, 0.09] }, uCool: { value: [0.25, 0.54, 0.87] }, uSand: { value: [1.0, 0.93, 0.8] },
   };
@@ -404,7 +407,7 @@ function start() {
       attribute vec3 s1; attribute vec3 s2; attribute vec3 s3; attribute vec3 s4;
       attribute vec3 n1; attribute vec3 n2; attribute vec3 n3; attribute vec3 n4;
       attribute vec4 aRand;
-      uniform float uFrom; uniform float uTo; uniform float uF; uniform float uTime; uniform float uMotion; uniform float uSize; uniform float uDpr; uniform float uIntro;
+      uniform float uFrom; uniform float uTo; uniform float uF; uniform float uTime; uniform float uMotion; uniform float uSize; uniform float uDpr; uniform float uIntro; uniform float uLeave;
       uniform vec3 uWarm; uniform vec3 uCool; uniform vec3 uSand;
       uniform vec2 uCursor; uniform float uPull; uniform float uRadius; uniform float uPush;
       varying vec3 vColor; varying float vAlpha;
@@ -428,10 +431,11 @@ function start() {
         vec3 nn = mix(pickN(i), pickN(j), fp);
 
         /* Between forms the cloud disperses across the screen, then gathers again. */
-        float scatter = pow(sin(fp * 3.14159), 1.3) * uMotion;
+        float scatter = max(pow(sin(fp * 3.14159), 1.3) * uMotion, uLeave);
         vec3 dust = (vec3(hash(aRand.w * 91.3 + aRand.x * 17.0), hash(aRand.w * 53.7 + aRand.y * 29.0 + 1.3), hash(aRand.w * 37.1 + aRand.z * 41.0 + 2.1)) - 0.5) * vec3(15.0, 8.5, 6.0);
         dust += 0.45 * vec3(sin(uTime * 0.23 + aRand.w * 40.0), cos(uTime * 0.19 + aRand.w * 31.0), sin(uTime * 0.17 + aRand.w * 23.0));
         p = mix(p, dust, scatter);
+        p.z += uLeave * 2.5;
         p += 0.012 * uMotion * vec3(sin(uTime * 0.7 + aRand.w * 6.28), cos(uTime * 0.6 + aRand.w * 17.0), sin(uTime * 0.5 + aRand.w * 9.0));
 
         /* Pointer reaction, as in the reference: within a radius of the cursor, particles are pushed out of the surface
@@ -458,7 +462,7 @@ function start() {
         float glow = clamp(length(col), 0.0, 1.5);
         gl_PointSize = (uSize * uDpr * (0.55 + aRand.y * 0.7 + glow * 0.45) + near * uDpr * 7.0) * (7.6 / -mv.z);
         float twinkle = 0.8 + 0.2 * sin(uTime * 1.7 + aRand.w * 60.0);
-        vAlpha = clamp(0.38 + glow * 0.8, 0.0, 1.0) * (1.0 - 0.3 * scatter) * mix(1.0, twinkle, uMotion) * (1.0 - uIntro);
+        vAlpha = clamp(0.38 + glow * 0.8, 0.0, 1.0) * (1.0 - 0.3 * scatter) * mix(1.0, twinkle, uMotion) * (1.0 - uIntro) * (1.0 - smoothstep(0.3, 1.0, uLeave));
         vColor = col;
       }`,
     fragmentShader: `
@@ -589,12 +593,13 @@ function start() {
     uniforms.uTime.value = time;
     uniforms.uMotion.value = paused ? 0 : 1;
     uniforms.uIntro.value = paused ? 0 : intro;
+    uniforms.uLeave.value = leave;
     /* The reference eases its 3D cursor point at about 4 per second. The ray from the pointer meets the plane z = 0. */
     pullPoint.x += (pointer.x - pullPoint.x) * (1 - Math.exp(-dt * 4));
     pullPoint.y += (pointer.y - pullPoint.y) * (1 - Math.exp(-dt * 4));
     const wanted = paused || intro > 0.05 ? 0 : pullTarget;
     uniforms.uPull.value += (wanted - uniforms.uPull.value) * (1 - Math.exp(-dt * 4));
-    camera.position.z = BASE_Z * (1 + (paused ? 0 : intro) * 3);
+    camera.position.z = BASE_Z * (1 + (paused ? 0 : intro) * 3 - leave * 0.3);
     camera.lookAt(0, 0, 0);
     camera.updateMatrixWorld();
     ray.set(pullPoint.x, -pullPoint.y, 0.5).unproject(camera).sub(camera.position);
@@ -801,94 +806,20 @@ addEventListener('keydown', (event) => {
 
 /* In-page links move focus to the chapter heading so keyboard and screen reader users land with the content. */
 document.querySelectorAll('a[href^="#"]:not([data-draft])').forEach((link) => link.addEventListener('click', (event) => {
-  const section = document.querySelector(link.getAttribute('href'));
+  const section = document.getElementById(link.hash.slice(1))?.closest('.scene');
   if (!section) return;
   event.preventDefault();
   navigate(section, true);
   try { history.replaceState(null, '', link.getAttribute('href')); } catch { /* the preview frame may refuse */ }
 }));
 
-/* ---------- Custom cursor: a dot that leads and a disc that follows. Over actions the disc fills and inverts what is under it. ---------- */
-
-function initCursor() {
-  /* As in the reference: a small white dot follows instantly and blends by difference. Over links it swells into a large
-     inverting disc, while a dim disc trails behind with lag and shrinks away. */
-  const dot = document.createElement('div');
-  const disc = document.createElement('div');
-  dot.className = 'cursor-dot';
-  disc.className = 'cursor-disc';
-  dot.setAttribute('aria-hidden', 'true');
-  disc.setAttribute('aria-hidden', 'true');
-  document.body.append(disc, dot);
-  const REST = 14;
-  let x = 0, y = 0, dx = 0, dy = 0;
-  let size = REST, sizeTarget = REST;
-  let discScale = 1, discTarget = 1;
-  let shown = false, pressed = false, raf = 0, last = 0;
-  const actionSelector = 'a, button, summary, [role="button"], label, select, [data-cursor]';
-
-  function draw(now) {
-    const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
-    last = now;
-    const rate = quiet() ? 1 : 1 - Math.exp(-dt * 6);
-    dx += (x - dx) * rate;
-    dy += (y - dy) * rate;
-    size += (sizeTarget - size) * (quiet() ? 1 : 1 - Math.exp(-dt * 10));
-    discScale += (discTarget - discScale) * (quiet() ? 1 : 1 - Math.exp(-dt * 10));
-    const shownSize = pressed ? size * 0.86 : size;
-    dot.style.width = dot.style.height = `${shownSize}px`;
-    dot.style.transform = `translate3d(${x - shownSize / 2}px, ${y - shownSize / 2}px, 0)`;
-    disc.style.transform = `translate3d(${dx - 28}px, ${dy - 28}px, 0) scale(${discScale})`;
-    const moving = Math.abs(x - dx) + Math.abs(y - dy) > 0.1 || Math.abs(sizeTarget - size) > 0.2 || Math.abs(discTarget - discScale) > 0.01;
-    raf = moving ? requestAnimationFrame(draw) : 0;
-  }
-  const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(draw); } };
-
-  addEventListener('pointermove', (event) => {
-    if (event.pointerType !== 'mouse') return;
-    x = event.clientX;
-    y = event.clientY;
-    if (!shown) {
-      shown = true;
-      dx = x;
-      dy = y;
-      root.classList.add('has-cursor');
-    }
-    dot.removeAttribute('data-hidden');
-    disc.removeAttribute('data-hidden');
-    const target = event.target.closest?.(actionSelector);
-    sizeTarget = target ? Number(target.getAttribute('data-cursor')) || 100 : REST;
-    discTarget = target ? 0 : 1;
-    kick();
-  }, { passive: true });
-  addEventListener('pointerdown', (event) => { if (event.pointerType === 'mouse') { pressed = true; kick(); } });
-  addEventListener('pointerup', () => { pressed = false; kick(); });
-  root.addEventListener('pointerleave', () => { dot.setAttribute('data-hidden', ''); disc.setAttribute('data-hidden', ''); });
-}
-if (matchMedia('(hover: hover) and (pointer: fine)').matches) initCursor();
-
-/* ---------- Menu: opens on hover for a mouse, on click or tap for everyone else, and closes with Escape. ---------- */
-
-const menu = document.querySelector('#menu');
-if (menu) {
-  const toggle = menu.querySelector('.menu-toggle');
-  const hoverCapable = matchMedia('(hover: hover) and (pointer: fine)');
-  const setOpen = (open) => {
-    menu.toggleAttribute('data-open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  };
-  toggle.addEventListener('click', () => setOpen(!menu.hasAttribute('data-open')));
-  menu.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse' && hoverCapable.matches) setOpen(true); });
-  menu.addEventListener('pointerleave', (event) => { if (event.pointerType === 'mouse' && hoverCapable.matches) setOpen(false); });
-  menu.addEventListener('keydown', (event) => { if (event.key === 'Escape') { setOpen(false); toggle.focus(); } });
-  menu.addEventListener('focusout', (event) => { if (!menu.contains(event.relatedTarget)) setOpen(false); });
-  menu.querySelectorAll('a, .menu-close button').forEach((el) => el.addEventListener('click', () => setOpen(false)));
-}
+initCursor();
+initMenu();
 
 /* ---------- Preloader: a small letter-spaced counter whose characters drop away, then the camera pulls in. ---------- */
 
 const loader = document.querySelector('#loader');
+const language = document.querySelector('#language');
 const inertTargets = [...document.querySelectorAll('.header, .chapters, main')];
 
 function setInert(value) {
@@ -938,7 +869,14 @@ function play(el, frames, options) {
   return animation;
 }
 
-function playOpening() {
+/* Entry timings in ms. A first visit gets the counter and a full opening; coming back within a session, or arriving from
+   another page, skips the counter and uses the short one. */
+const OPENING = {
+  full: { dolly: 2300, words: 450, copy: 750, header: 450 },
+  short: { dolly: 1500, words: 120, copy: 380, header: 120 },
+};
+
+function playOpening(t) {
   const hero = document.querySelector('#overview .copy');
   const heading = hero?.querySelector('h1');
   const header = document.querySelector('.header');
@@ -950,22 +888,23 @@ function playOpening() {
     splitWords(heading).forEach((word, i) => {
       play(word,
         [{ transform: 'translateY(110%) rotate(12deg)' }, { transform: 'none' }],
-        { duration: 1000, delay: 1250 + i * 100, easing: OUT_QUART, fill: 'both' },
+        { duration: 800, delay: t.words + i * 70, easing: OUT_QUART, fill: 'both' },
       );
     });
   }
-  if (hero) [...hero.children].filter((el) => el !== heading).forEach((el, i) => rise(el, 'translateY(40px)', 1500 + i * 90, 800));
-  if (header) rise(header, 'translateY(-50px)', 1250, 1000);
+  if (hero) [...hero.children].filter((el) => el !== heading).forEach((el, i) => rise(el, 'translateY(32px)', t.copy + i * 80, 650));
+  if (header) rise(header, 'translateY(-40px)', t.header, 800);
 }
 
-function finishLoading() {
+function finishLoading(t = OPENING.full) {
   root.classList.remove('loading');
   setInert(false);
   if (quiet() || !renderer) { intro = 0; return; }
-  playOpening();
+  playOpening(t);
   const t0 = performance.now();
   const run = (now) => {
-    const p = Math.min(1, (now - t0) / 3000);
+    if (guided || goal !== 0) { intro = 0; onScroll(); return; } /* the entrance gives way as soon as the visitor moves on */
+    const p = Math.min(1, (now - t0) / t.dolly);
     intro = Math.pow(1 - p, 4);
     onScroll();
     if (p < 1) requestAnimationFrame(run);
@@ -974,17 +913,20 @@ function finishLoading() {
   requestAnimationFrame(run);
 }
 
-function runLoader() {
+function runLoader(note = '') {
   const word = loader.querySelector('.loader-word');
   const number = loader.querySelector('.loader-num');
-  const minimum = 2200;
+  const minimum = 1500;
+  const noteEl = document.querySelector('#loader-note');
+  if (noteEl) noteEl.textContent = note;
   const t0 = performance.now();
   setInert(true);
+  const fontsReady = Promise.race([document.fonts?.ready ?? Promise.resolve(), new Promise((resolve) => setTimeout(resolve, 2500))]);
   const tick = (now) => {
     const p = Math.min(1, (now - t0) / minimum);
     number.textContent = `${Math.round(100 * (1 - Math.pow(1 - p, 2.2)))}%`;
     if (p < 1) { requestAnimationFrame(tick); return; }
-    setTimeout(() => {
+    fontsReady.then(() => setTimeout(() => {
       /* Each character becomes its own piece, then they leave in order. */
       const chars = [];
       [word, number].forEach((part) => {
@@ -1000,25 +942,91 @@ function runLoader() {
       });
       chars.forEach((char, i) => char.animate(
         [{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(200px)', opacity: 0 }],
-        { duration: 800, delay: (i * 500) / (chars.length - 1), easing: IN_BACK, fill: 'forwards' },
+        { duration: 600, delay: (i * 260) / (chars.length - 1), easing: IN_BACK, fill: 'forwards' },
       ));
       loader.classList.add('done');
-      setTimeout(finishLoading, 500);
-    }, 200);
+      if (noteEl) noteEl.style.opacity = '0';
+      setTimeout(finishLoading, 320);
+    }, 100));
   };
   requestAnimationFrame(tick);
 }
+
+/* Leaving for another page: the form dissolves into dust, the camera rushes forward, and the copy fades. */
+function startLeave(duration) {
+  if (!renderer) return;
+  const t0 = performance.now();
+  const run = (now) => {
+    const p = Math.min(1, (now - t0) / duration);
+    leave = p * p * (3 - 2 * p);
+    onScroll();
+    if (p < 1) requestAnimationFrame(run);
+  };
+  requestAnimationFrame(run);
+}
+/* The menu's Language item reopens the picker in place, with no page load. This listener has to come before the page-link
+   one below, which leaves links that are already handled alone. */
+const languageToast = document.querySelector('#lang-toast');
+let toastTimer = 0;
+let reopening = false;
+async function reopenLanguage() {
+  if (reopening || !language) return;
+  reopening = true;
+  setInert(true);
+  const chosen = await chooseLanguage(language, { still: quiet() });
+  setInert(false);
+  reopening = false;
+  if (languageToast) {
+    languageToast.textContent = chosen.ready ? `${chosen.name} selected.` : `${chosen.english} is coming soon. For now the site continues in English.`;
+    languageToast.dataset.show = '';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { delete languageToast.dataset.show; }, 3200);
+  }
+}
+document.addEventListener('click', (event) => {
+  const link = event.target.closest?.('a[href="/?language"]');
+  if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  reopenLanguage();
+});
+interceptPageLinks('home', startLeave);
+const arrivedFromPage = takeArrival() !== null;
 
 /* Section state and links work with or without WebGL. */
 tops = scenes.map((scene) => scene.offsetTop);
 addEventListener('resize', () => { tops = scenes.map((scene) => scene.offsetTop); updateTarget(); });
 if (renderer) start();
 else updateTarget();
-if (location.hash && document.querySelector(location.hash)?.matches('.scene')) document.querySelector(location.hash).scrollIntoView({ behavior: 'instant', block: 'start' });
+const destination = document.getElementById(location.hash.slice(1));
+const toChapter = Boolean(destination?.matches('.scene'));
+if (toChapter) destination.scrollIntoView({ behavior: 'instant', block: 'start' });
 
-if (!loader || quiet() || !renderer) {
+/* Entry: the language screen first (once, or when asked for), then the counter, then the opening. Arriving from another page
+   of the site, or from a link to a chapter, goes straight to the short opening. */
+const wantsLanguage = Boolean(language) && (new URLSearchParams(location.search).has('language') || !storedLanguage());
+
+function hideLoader() {
+  if (loader) loader.hidden = true;
   root.classList.remove('loading');
-  intro = 0;
-} else {
-  runLoader();
 }
+
+async function enter() {
+  let note = '';
+  if (wantsLanguage) {
+    setInert(true);
+    const chosen = await chooseLanguage(language, { still: quiet() });
+    if (location.search) history.replaceState(null, '', location.pathname + location.hash);
+    if (!chosen.ready) note = `${chosen.english} is coming soon. For now the site continues in English.`;
+  }
+  if (!loader || quiet() || !renderer) {
+    hideLoader();
+    setInert(false);
+    intro = 0;
+  } else if (!wantsLanguage && (arrivedFromPage || toChapter)) {
+    hideLoader();
+    finishLoading(OPENING.short);
+  } else {
+    runLoader(note);
+  }
+}
+enter();

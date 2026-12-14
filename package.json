@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node server.mjs",
     "dev": "node --watch server.mjs",
-    "check": "node --check server.mjs",
+    "check": "node --check server.mjs && node --check content.mjs && node --check render.mjs && node --check public/shared/ui.js && node --check public/site/site.js && node --check public/particles/particles.js && node --check public/particles/language.js",
     "export:studies": "node scripts/export-studies.mjs",
     "export:assembly": "node scripts/export-assembly.mjs"
   }

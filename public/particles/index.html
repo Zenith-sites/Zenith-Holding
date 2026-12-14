@@ -6,12 +6,20 @@
   <meta name="description" content="Zenith Holding helps investors and investment companies explore construction partnerships, develop businesses, and source building materials.">
   <meta name="theme-color" content="#0a0b0c">
   <title>Zenith Holding | Construction Partnerships, Business Development &amp; Building Materials</title>
+  <link rel="stylesheet" href="/shared/base.css">
   <link rel="stylesheet" href="/particles/styles.css">
   <noscript><style>.loader{display:none}</style></noscript>
   <script type="module" src="/particles/particles.js"></script>
 </head>
 <body>
-  <div class="loader" id="loader" aria-hidden="true"><p class="loader-text"><span class="loader-word">Zenith</span> <span class="loader-num">0%</span></p></div>
+  <div class="loader" id="loader" aria-hidden="true"><p class="loader-text"><span class="loader-word">Zenith</span> <span class="loader-num">0%</span></p><p class="loader-note" id="loader-note"></p></div>
+  <p class="lang-toast" id="lang-toast" role="status"></p>
+  <div class="lang" id="language" role="dialog" aria-modal="true" aria-labelledby="language-title" hidden>
+    <span class="lang-brand" aria-hidden="true"><span class="brand-mark"></span><span>ZENITH<small>HOLDING</small></span></span>
+    <h2 class="lang-title" id="language-title">Choose your language</h2>
+    <div class="lang-greet" aria-hidden="true"><span class="lang-word" id="language-word">Welcome</span></div>
+    <ul class="lang-list" id="language-list"></ul>
+  </div>
   <a class="skip" href="#overview-title">Skip to content</a>
   <canvas id="particles" aria-hidden="true"></canvas>
 
@@ -23,10 +31,12 @@
     <div class="menu" id="menu">
       <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu-list" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"></span></button>
       <ul class="menu-list" id="menu-list">
+        <li><a href="#overview">Home</a></li>
         <li><a href="/services">Services</a></li>
         <li><a href="/services/partner-referrals">Partner Referrals</a></li>
         <li><a href="/about">About</a></li>
         <li><a href="/contact">Contact</a></li>
+        <li><a href="/?language">Language</a></li>
         <li class="menu-close"><button type="button">Close</button></li>
       </ul>
     </div>
@@ -34,11 +44,11 @@
 
   <nav class="chapters" aria-label="Homepage sections">
     <ol>
-      <li><a href="#overview" title="Overview" aria-current="location"><span class="num">01</span><span class="label">Overview</span></a></li>
-      <li><a href="#construction" title="Construction"><span class="num">02</span><span class="label">Construction</span></a></li>
-      <li><a href="#business" title="Business Development"><span class="num">03</span><span class="label">Business</span></a></li>
-      <li><a href="#materials" title="Building Materials"><span class="num">04</span><span class="label">Materials</span></a></li>
-      <li><a href="#start" title="Start a Conversation"><span class="num">05</span><span class="label">Start</span></a></li>
+      <li><a href="#overview" aria-current="location"><span class="num" aria-hidden="true">01</span><span class="label">Overview</span></a></li>
+      <li><a href="#construction" aria-label="Build · Construction Partnerships"><span class="num" aria-hidden="true">02</span><span class="label">Construction</span><span class="short-label" aria-hidden="true">Build</span></a></li>
+      <li><a href="#business" aria-label="Business Development"><span class="num" aria-hidden="true">03</span><span class="label">Business</span></a></li>
+      <li><a href="#materials" aria-label="Materials · Building Materials"><span class="num" aria-hidden="true">04</span><span class="label">Materials</span></a></li>
+      <li><a href="#start" aria-label="Start a Conversation"><span class="num" aria-hidden="true">05</span><span class="label">Start</span></a></li>
     </ol>
   </nav>
 
@@ -51,7 +61,7 @@
         <h1 id="overview-title" tabindex="-1">Bring your next <span class="outline">project</span> forward.</h1>
         <p class="lead">Zenith Holding helps investors and investment companies explore construction partnerships, develop businesses, and source building materials.</p>
         <div class="actions">
-          <a class="action primary" href="#construction"><span class="roll"><span class="roll-a">Explore Services</span><span class="roll-b" aria-hidden="true">Explore Services</span></span> <span class="arrow down" aria-hidden="true"></span></a>
+          <a class="action primary" href="/services"><span class="roll"><span class="roll-a">Explore Services</span><span class="roll-b" aria-hidden="true">Explore Services</span></span> <span class="arrow" aria-hidden="true"></span></a>
           <a class="action secondary" href="/inquire"><span class="roll"><span class="roll-a">Discuss a Project</span><span class="roll-b" aria-hidden="true">Discuss a Project</span></span> <span class="arrow" aria-hidden="true"></span></a>
         </div>
       </div>
