@@ -11,12 +11,12 @@
   <script type="module" src="/particles/particles.js"></script>
 </head>
 <body>
-  <div class="loader" id="loader" aria-hidden="true"><p class="loader-text"><span class="loader-word">Zenith</span><span class="loader-num">0%</span></p></div>
+  <div class="loader" id="loader" aria-hidden="true"><p class="loader-text"><span class="loader-word">Zenith</span> <span class="loader-num">0%</span></p></div>
   <a class="skip" href="#overview-title">Skip to content</a>
   <canvas id="particles" aria-hidden="true"></canvas>
 
   <header class="header">
-    <a class="brand" href="#overview" aria-label="Zenith Holding, overview"><span class="brand-mark" aria-hidden="true"></span><span>ZENITH<small>HOLDING</small></span></a>
+    <a class="brand" href="#overview" data-cursor="320" aria-label="Zenith Holding, overview"><span class="brand-mark" aria-hidden="true"></span><span>ZENITH<small>HOLDING</small></span></a>
     <nav class="site-nav" aria-label="Main navigation">
       <a href="/services">Services</a>
       <a href="/about">About</a>
@@ -25,6 +25,17 @@
     <div class="header-actions">
       <button type="button" class="motion" id="motion" hidden aria-pressed="false"><span class="motion-icon" aria-hidden="true"></span><span id="motion-label">Pause motion</span></button>
       <a class="action action-small" href="/inquire"><span class="roll"><span class="roll-a">Discuss a Project</span><span class="roll-b" aria-hidden="true">Discuss a Project</span></span> <span class="arrow" aria-hidden="true"></span></a>
+    </div>
+    <div class="menu" id="menu">
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu-list" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"></span></button>
+      <ul class="menu-list" id="menu-list">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#construction">Construction</a></li>
+        <li><a href="#business">Business Development</a></li>
+        <li><a href="#materials">Building Materials</a></li>
+        <li><a href="#start">Start a Conversation</a></li>
+        <li class="menu-close"><button type="button">Close</button></li>
+      </ul>
     </div>
   </header>
 

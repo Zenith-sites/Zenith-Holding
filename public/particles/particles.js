@@ -1,4 +1,4 @@
-import { WebGLRenderer, Scene, PerspectiveCamera, BufferGeometry, BufferAttribute, Points, ShaderMaterial, AdditiveBlending, Group } from '/vendor/three/three.js';
+import { WebGLRenderer, Scene, PerspectiveCamera, BufferGeometry, BufferAttribute, Points, ShaderMaterial, AdditiveBlending, Group, Vector3 } from '/vendor/three/three.js';
 
 const root = document.documentElement;
 const scenes = [...document.querySelectorAll('.scene')];
@@ -14,8 +14,8 @@ const quiet = () => reducedQuery.matches;
 /* Motion tuning. Chapter changes are deliberately slow so the form has time to dissolve and gather. */
 const TRANSITION_MS = 2300; /* one guided chapter change */
 const MORPH_RATE = 2.1; /* how quickly the particles chase the scroll position, per second */
-const POINTER_TILT = { x: 0.1, y: 0.16 }; /* radians of lean toward the pointer */
-const POINTER_RATE = 1.6; /* pointer lean easing, per second */
+const POINTER_TILT = { x: 0.16, y: 0.16 }; /* radians of lean toward the pointer */
+const POINTER_RATE = 4; /* pointer lean easing, per second */
 
 let tops = [];
 let target = 0;
@@ -363,7 +363,8 @@ function start() {
 
   const scene = new Scene();
   const camera = new PerspectiveCamera(38, 1, 0.1, 60);
-  camera.position.set(0, 0.9, 7.6);
+  const BASE_Z = 7.6;
+  camera.position.set(0, 0.9, BASE_Z);
   camera.lookAt(0, 0, 0);
   const group = new Group();
   scene.add(group);
@@ -385,8 +386,8 @@ function start() {
   const dpr = Math.min(devicePixelRatio || 1, lowPower ? 1.5 : 2);
   const uniforms = {
     uT: { value: 0 }, uTime: { value: 0 }, uMotion: { value: 1 }, uSize: { value: 1.8 }, uDpr: { value: dpr }, uIntro: { value: 1 },
-    uPointer: { value: [0, 0] }, uPull: { value: 0 }, uAspect: { value: 1 }, uRadius: { value: 0.36 },
-    uWarm: { value: [1.0, 0.64, 0.26] }, uCool: { value: [0.33, 0.62, 1.0] }, uSand: { value: [1.0, 0.93, 0.8] },
+    uCursor: { value: [0, 0] }, uPull: { value: 0 }, uRadius: { value: 1.5 }, uPush: { value: 0.2 },
+    uWarm: { value: [0.96, 0.55, 0.09] }, uCool: { value: [0.25, 0.54, 0.87] }, uSand: { value: [1.0, 0.93, 0.8] },
   };
   const material = new ShaderMaterial({
     uniforms,
@@ -399,12 +400,18 @@ function start() {
       attribute vec4 aRand;
       uniform float uT; uniform float uTime; uniform float uMotion; uniform float uSize; uniform float uDpr; uniform float uIntro;
       uniform vec3 uWarm; uniform vec3 uCool; uniform vec3 uSand;
-      uniform vec2 uPointer; uniform float uPull; uniform float uAspect; uniform float uRadius;
+      uniform vec2 uCursor; uniform float uPull; uniform float uRadius; uniform float uPush;
       varying vec3 vColor; varying float vAlpha;
       float sel(float k, float i) { return 1.0 - step(0.5, abs(k - i)); }
       vec3 pickP(float k) { return position * sel(k, 0.0) + s1 * sel(k, 1.0) + s2 * sel(k, 2.0) + s3 * sel(k, 3.0) + s4 * sel(k, 4.0); }
       vec3 pickN(float k) { return normal * sel(k, 0.0) + n1 * sel(k, 1.0) + n2 * sel(k, 2.0) + n3 * sel(k, 3.0) + n4 * sel(k, 4.0); }
       float hash(float x) { return fract(sin(x * 127.1) * 43758.5453); }
+      float h3(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+      float vnoise(vec3 x) {
+        vec3 i = floor(x); vec3 f = fract(x); f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(mix(h3(i), h3(i + vec3(1,0,0)), f.x), mix(h3(i + vec3(0,1,0)), h3(i + vec3(1,1,0)), f.x), f.y),
+                   mix(mix(h3(i + vec3(0,0,1)), h3(i + vec3(1,0,1)), f.x), mix(h3(i + vec3(0,1,1)), h3(i + vec3(1,1,1)), f.x), f.y), f.z);
+      }
       void main() {
         float i = min(floor(uT + 0.0001), 4.0);
         float f = clamp(uT - i, 0.0, 1.0);
@@ -414,36 +421,37 @@ function start() {
         vec3 nn = mix(pickN(i), pickN(j), fp);
 
         /* Between forms the cloud disperses across the screen, then gathers again. */
-        float scatter = max(pow(sin(fp * 3.14159), 1.3), uIntro) * uMotion;
+        float scatter = pow(sin(fp * 3.14159), 1.3) * uMotion;
         vec3 dust = (vec3(hash(aRand.w * 91.3 + aRand.x * 17.0), hash(aRand.w * 53.7 + aRand.y * 29.0 + 1.3), hash(aRand.w * 37.1 + aRand.z * 41.0 + 2.1)) - 0.5) * vec3(15.0, 8.5, 6.0);
         dust += 0.45 * vec3(sin(uTime * 0.23 + aRand.w * 40.0), cos(uTime * 0.19 + aRand.w * 31.0), sin(uTime * 0.17 + aRand.w * 23.0));
         p = mix(p, dust, scatter);
         p += 0.012 * uMotion * vec3(sin(uTime * 0.7 + aRand.w * 6.28), cos(uTime * 0.6 + aRand.w * 17.0), sin(uTime * 0.5 + aRand.w * 9.0));
 
-        /* Light the form: a warm key from the upper left, a cool rim from the lower right. */
+        /* Pointer reaction, as in the reference: within a radius of the cursor, particles are pushed out of the surface
+           (toward the camera at the centre, outward at the rim) and swell in size. */
+        vec4 wp = modelMatrix * vec4(p, 1.0);
+        vec2 diff = wp.xy - uCursor;
+        float near = (1.0 - smoothstep(0.0, uRadius, length(diff))) * uPull;
+        wp.xyz += normalize(vec3(diff, uRadius * 0.25)) * near * uPush * (0.55 + 0.9 * aRand.z) * (1.0 + 2.0 * scatter);
+
+        /* Colour comes from a slow noise field that drifts through the volume, from blue to orange, with a soft key light on top. */
+        float pct = vnoise((wp.xyz + vec3(uTime * 0.3, uTime * 0.15, 0.0)) * 0.85) * 2.0 - 0.5;
+        vec3 hue = clamp(mix(uCool, uWarm, pct), 0.0, 1.6);
         float exposure = clamp(length(nn), 0.0, 1.0);
         vec3 N = normalize(normalMatrix * (nn / max(exposure, 0.001)));
         float key = max(dot(N, normalize(vec3(-0.55, 0.65, 0.55))), 0.0);
         float rim = max(dot(N, normalize(vec3(0.75, -0.45, 0.25))), 0.0);
-        vec3 col = uWarm * pow(key, 1.3) * 1.4 + uCool * pow(rim, 1.2) * 1.25 + mix(uWarm, uCool, 0.5) * 0.1 + uSand * pow(key, 10.0) * 0.95;
         float facing = smoothstep(-0.35, 0.45, N.z);
-        float bright = (0.34 + 0.66 * facing) * exposure * (0.7 + 0.6 * aRand.z);
-        col *= bright;
+        vec3 col = hue * (0.5 + 0.75 * key + 0.35 * rim) + uSand * pow(key, 12.0) * 0.5;
+        col *= 1.6 * (0.45 + 0.55 * facing) * exposure * (0.7 + 0.6 * aRand.z);
 
-        vec4 mv = modelViewMatrix * vec4(p, 1.0);
-        vec4 clip = projectionMatrix * mv;
-        /* Pointer pull: particles within a radius of the cursor are drawn toward it, so that part of the volume stretches out to meet it. */
-        vec2 ndc = clip.xy / clip.w;
-        vec2 toPointer = uPointer - ndc;
-        float reach = smoothstep(uRadius, 0.0, length(toPointer * vec2(uAspect, 1.0)));
-        float pull = reach * reach * (0.5 + 0.3 * aRand.z) * uPull;
-        ndc += toPointer * pull;
-        gl_Position = vec4(ndc * clip.w, clip.zw);
-        col *= 1.0 + pull * 0.45;
+        vec4 mv = viewMatrix * wp;
+        gl_Position = projectionMatrix * mv;
+        col *= 1.0 + near * 0.2;
         float glow = clamp(length(col), 0.0, 1.5);
-        gl_PointSize = uSize * uDpr * (0.55 + aRand.y * 0.7 + glow * 0.45) * (1.0 + pull * 0.6) * (7.6 / -mv.z);
+        gl_PointSize = (uSize * uDpr * (0.55 + aRand.y * 0.7 + glow * 0.45) + near * uDpr * 7.0) * (7.6 / -mv.z);
         float twinkle = 0.8 + 0.2 * sin(uTime * 1.7 + aRand.w * 60.0);
-        vAlpha = clamp(0.38 + glow * 0.8, 0.0, 1.0) * (1.0 - 0.3 * scatter) * mix(1.0, twinkle, uMotion);
+        vAlpha = clamp(0.38 + glow * 0.8, 0.0, 1.0) * (1.0 - 0.3 * scatter) * mix(1.0, twinkle, uMotion) * (1.0 - uIntro);
         vColor = col;
       }`,
     fragmentShader: `
@@ -501,7 +509,7 @@ function start() {
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
-    const visibleHeight = 2 * Math.tan((camera.fov * Math.PI) / 360) * camera.position.z;
+    const visibleHeight = 2 * Math.tan((camera.fov * Math.PI) / 360) * BASE_Z;
     const visibleWidth = visibleHeight * camera.aspect;
     scenes.forEach((el, k) => {
       if (narrowQuery.matches) {
@@ -527,11 +535,12 @@ function start() {
     pointer.x = (event.clientX / innerWidth - 0.5) * 2;
     pointer.y = (event.clientY / innerHeight - 0.5) * 2;
     if (event.pointerType !== 'mouse') return;
-    if (pullTarget === 0) { pullPoint.x = pointer.x; pullPoint.y = -pointer.y; }
+    if (pullTarget === 0) { pullPoint.x = pointer.x; pullPoint.y = pointer.y; }
     pullTarget = 1;
   }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => { pullTarget = 0; });
   addEventListener('blur', () => { pullTarget = 0; });
+  const ray = new Vector3();
 
   /* ----- Render ----- */
   let paused = reducedQuery.matches;
@@ -553,15 +562,21 @@ function start() {
     uniforms.uTime.value = time;
     uniforms.uMotion.value = paused ? 0 : 1;
     uniforms.uIntro.value = paused ? 0 : intro;
-    /* The pull follows the cursor with a little lag, so the stretch feels like soft matter rather than a snap. */
-    pullPoint.x += (pointer.x - pullPoint.x) * (1 - Math.exp(-dt * 7));
-    pullPoint.y += (-pointer.y - pullPoint.y) * (1 - Math.exp(-dt * 7));
+    /* The reference eases its 3D cursor point at about 4 per second. The ray from the pointer meets the plane z = 0. */
+    pullPoint.x += (pointer.x - pullPoint.x) * (1 - Math.exp(-dt * 4));
+    pullPoint.y += (pointer.y - pullPoint.y) * (1 - Math.exp(-dt * 4));
     const wanted = paused || intro > 0.05 ? 0 : pullTarget;
     uniforms.uPull.value += (wanted - uniforms.uPull.value) * (1 - Math.exp(-dt * 4));
-    uniforms.uPointer.value[0] = pullPoint.x;
-    uniforms.uPointer.value[1] = pullPoint.y;
-    uniforms.uAspect.value = innerWidth / innerHeight;
-    uniforms.uRadius.value = innerWidth < 700 ? 0.3 : 0.36;
+    camera.position.z = BASE_Z * (1 + (paused ? 0 : intro) * 3);
+    camera.lookAt(0, 0, 0);
+    camera.updateMatrixWorld();
+    ray.set(pullPoint.x, -pullPoint.y, 0.5).unproject(camera).sub(camera.position);
+    const reach = -camera.position.z / ray.z;
+    uniforms.uCursor.value[0] = camera.position.x + ray.x * reach;
+    uniforms.uCursor.value[1] = camera.position.y + ray.y * reach;
+    const visibleHeight = 2 * Math.tan((camera.fov * Math.PI) / 360) * BASE_Z;
+    uniforms.uRadius.value = visibleHeight * (innerWidth < 700 ? 0.24 : 0.29);
+    uniforms.uPush.value = visibleHeight * 0.036;
     const mixView = (list) => list[index] + (list[next] - list[index]) * f;
     group.position.set(mixView(view.x), mixView(view.y), 0);
     group.scale.setScalar(mixView(view.scale));
@@ -718,6 +733,8 @@ document.querySelectorAll('a[href^="#"]:not([data-draft])').forEach((link) => li
 /* ---------- Custom cursor: a dot that leads and a disc that follows. Over actions the disc fills and inverts what is under it. ---------- */
 
 function initCursor() {
+  /* As in the reference: a small white dot follows instantly and blends by difference. Over links it swells into a large
+     inverting disc, while a dim disc trails behind with lag and shrinks away. */
   const dot = document.createElement('div');
   const disc = document.createElement('div');
   dot.className = 'cursor-dot';
@@ -725,23 +742,29 @@ function initCursor() {
   dot.setAttribute('aria-hidden', 'true');
   disc.setAttribute('aria-hidden', 'true');
   document.body.append(disc, dot);
-  let x = 0;
-  let y = 0;
-  let dx = 0;
-  let dy = 0;
-  let shown = false;
-  let raf = 0;
-  const actionSelector = 'a, button, summary, [role="button"], label, select';
+  const REST = 14;
+  let x = 0, y = 0, dx = 0, dy = 0;
+  let size = REST, sizeTarget = REST;
+  let discScale = 1, discTarget = 1;
+  let shown = false, pressed = false, raf = 0, last = 0;
+  const actionSelector = 'a, button, summary, [role="button"], label, select, [data-cursor]';
 
-  function draw() {
-    const ease = quiet() ? 1 : 0.16;
-    dx += (x - dx) * ease;
-    dy += (y - dy) * ease;
-    dot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-    disc.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
-    raf = Math.abs(x - dx) + Math.abs(y - dy) > 0.1 ? requestAnimationFrame(draw) : 0;
+  function draw(now) {
+    const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
+    last = now;
+    const rate = quiet() ? 1 : 1 - Math.exp(-dt * 6);
+    dx += (x - dx) * rate;
+    dy += (y - dy) * rate;
+    size += (sizeTarget - size) * (quiet() ? 1 : 1 - Math.exp(-dt * 10));
+    discScale += (discTarget - discScale) * (quiet() ? 1 : 1 - Math.exp(-dt * 10));
+    const shownSize = pressed ? size * 0.86 : size;
+    dot.style.width = dot.style.height = `${shownSize}px`;
+    dot.style.transform = `translate3d(${x - shownSize / 2}px, ${y - shownSize / 2}px, 0)`;
+    disc.style.transform = `translate3d(${dx - 28}px, ${dy - 28}px, 0) scale(${discScale})`;
+    const moving = Math.abs(x - dx) + Math.abs(y - dy) > 0.1 || Math.abs(sizeTarget - size) > 0.2 || Math.abs(discTarget - discScale) > 0.01;
+    raf = moving ? requestAnimationFrame(draw) : 0;
   }
-  const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
+  const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(draw); } };
 
   addEventListener('pointermove', (event) => {
     if (event.pointerType !== 'mouse') return;
@@ -755,18 +778,37 @@ function initCursor() {
     }
     dot.removeAttribute('data-hidden');
     disc.removeAttribute('data-hidden');
-    const action = Boolean(event.target.closest?.(actionSelector));
-    disc.toggleAttribute('data-hover', action);
-    dot.toggleAttribute('data-hover', action);
+    const target = event.target.closest?.(actionSelector);
+    sizeTarget = target ? Number(target.getAttribute('data-cursor')) || 100 : REST;
+    discTarget = target ? 0 : 1;
     kick();
   }, { passive: true });
-  addEventListener('pointerdown', (event) => { if (event.pointerType === 'mouse') disc.setAttribute('data-press', ''); });
-  addEventListener('pointerup', () => disc.removeAttribute('data-press'));
+  addEventListener('pointerdown', (event) => { if (event.pointerType === 'mouse') { pressed = true; kick(); } });
+  addEventListener('pointerup', () => { pressed = false; kick(); });
   root.addEventListener('pointerleave', () => { dot.setAttribute('data-hidden', ''); disc.setAttribute('data-hidden', ''); });
 }
 if (matchMedia('(hover: hover) and (pointer: fine)').matches) initCursor();
 
-/* ---------- Preloader: a large counter that slides away, then the curtain lifts onto the assembling particles. ---------- */
+/* ---------- Menu: opens on hover for a mouse, on click or tap for everyone else, and closes with Escape. ---------- */
+
+const menu = document.querySelector('#menu');
+if (menu) {
+  const toggle = menu.querySelector('.menu-toggle');
+  const hoverCapable = matchMedia('(hover: hover) and (pointer: fine)');
+  const setOpen = (open) => {
+    menu.toggleAttribute('data-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  toggle.addEventListener('click', () => setOpen(!menu.hasAttribute('data-open')));
+  menu.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse' && hoverCapable.matches) setOpen(true); });
+  menu.addEventListener('pointerleave', (event) => { if (event.pointerType === 'mouse' && hoverCapable.matches) setOpen(false); });
+  menu.addEventListener('keydown', (event) => { if (event.key === 'Escape') { setOpen(false); toggle.focus(); } });
+  menu.addEventListener('focusout', (event) => { if (!menu.contains(event.relatedTarget)) setOpen(false); });
+  menu.querySelectorAll('a, .menu-close button').forEach((el) => el.addEventListener('click', () => setOpen(false)));
+}
+
+/* ---------- Preloader: a small letter-spaced counter whose characters drop away, then the camera pulls in. ---------- */
 
 const loader = document.querySelector('#loader');
 const inertTargets = [...document.querySelectorAll('.header, .chapters, main')];
@@ -775,14 +817,78 @@ function setInert(value) {
   inertTargets.forEach((el) => el.toggleAttribute('inert', value));
 }
 
+/* Opening sequence, timed after the reference (seconds after the counter finishes):
+   0.0  letters of the counter dip and drop away one after another (back-in easing, 0.8 s each, 0.5 s stagger)
+   0.5  the camera starts pulling in and the particles fade up (3 s, quartic ease-out)
+   1.75 headline words rise out of their masks, 2.0 the rest of the hero copy, 1.75 the header */
+
+const OUT_QUART = 'cubic-bezier(0.165, 0.84, 0.44, 1)';
+const IN_BACK = 'cubic-bezier(0.6, -0.28, 0.735, 0.045)';
+
+function splitWords(heading) {
+  const words = [];
+  [...heading.childNodes].forEach((node) => {
+    if (node.nodeType === 3) {
+      node.textContent.split(/(\s+)/).forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { node.parentNode.insertBefore(document.createTextNode(' '), node); return; }
+        const mask = document.createElement('span');
+        const word = document.createElement('span');
+        mask.className = 'mask';
+        word.className = 'word';
+        word.textContent = part;
+        mask.append(word);
+        node.parentNode.insertBefore(mask, node);
+        words.push(word);
+      });
+      node.remove();
+    } else if (node.nodeType === 1) {
+      const mask = document.createElement('span');
+      mask.className = 'mask';
+      node.parentNode.insertBefore(mask, node);
+      mask.append(node);
+      node.classList.add('word');
+      words.push(node);
+    }
+  });
+  return words;
+}
+
+function play(el, frames, options) {
+  const animation = el.animate(frames, options);
+  animation.finished.then(() => animation.cancel()).catch(() => {});
+  return animation;
+}
+
+function playOpening() {
+  const hero = document.querySelector('#overview .copy');
+  const heading = hero?.querySelector('h1');
+  const header = document.querySelector('.header');
+  const rise = (el, from, delay, duration) => play(el,
+    [{ opacity: 0, transform: from }, { opacity: 1, transform: 'none' }],
+    { duration, delay, easing: OUT_QUART, fill: 'both' },
+  );
+  if (heading) {
+    splitWords(heading).forEach((word, i) => {
+      play(word,
+        [{ transform: 'translateY(110%) rotate(12deg)' }, { transform: 'none' }],
+        { duration: 1000, delay: 1250 + i * 100, easing: OUT_QUART, fill: 'both' },
+      );
+    });
+  }
+  if (hero) [...hero.children].filter((el) => el !== heading).forEach((el, i) => rise(el, 'translateY(40px)', 1500 + i * 90, 800));
+  if (header) rise(header, 'translateY(-50px)', 1250, 1000);
+}
+
 function finishLoading() {
   root.classList.remove('loading');
   setInert(false);
   if (quiet() || !renderer) { intro = 0; return; }
+  playOpening();
   const t0 = performance.now();
   const run = (now) => {
     const p = Math.min(1, (now - t0) / 3000);
-    intro = 1 - easeInOut(p);
+    intro = Math.pow(1 - p, 4);
     onScroll();
     if (p < 1) requestAnimationFrame(run);
     else intro = 0;
@@ -791,6 +897,7 @@ function finishLoading() {
 }
 
 function runLoader() {
+  const word = loader.querySelector('.loader-word');
   const number = loader.querySelector('.loader-num');
   const minimum = 2200;
   const t0 = performance.now();
@@ -800,9 +907,26 @@ function runLoader() {
     number.textContent = `${Math.round(100 * (1 - Math.pow(1 - p, 2.2)))}%`;
     if (p < 1) { requestAnimationFrame(tick); return; }
     setTimeout(() => {
+      /* Each character becomes its own piece, then they leave in order. */
+      const chars = [];
+      [word, number].forEach((part) => {
+        const text = part.textContent;
+        part.textContent = '';
+        [...text].forEach((char) => {
+          const span = document.createElement('span');
+          span.className = 'loader-char';
+          span.textContent = char;
+          part.append(span);
+          chars.push(span);
+        });
+      });
+      chars.forEach((char, i) => char.animate(
+        [{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(200px)', opacity: 0 }],
+        { duration: 800, delay: (i * 500) / (chars.length - 1), easing: IN_BACK, fill: 'forwards' },
+      ));
       loader.classList.add('done');
       setTimeout(finishLoading, 500);
-    }, 250);
+    }, 200);
   };
   requestAnimationFrame(tick);
 }

@@ -37,9 +37,18 @@ Full-screen particle stage behind the page, one cloud that reshapes between chap
 
 Done in `/particles`: lit volumetric particles, dust dispersal between forms, slower guided transitions, condensed display type, mixed-weight paragraphs, preloader, custom cursor, a pointer pull on nearby particles, and text-roll buttons. Still open: statement chapter, giant type, and masked text reveals. Continuous scroll was resolved as continuous background motion with guided text chapters.
 
-## Pointer reaction
+## Pointer reaction and opening (from the saved page and the hover recording)
 
-The first pass of the recordings showed no local reaction, but the project owner pointed out that in the reference the part of a volume under the cursor is drawn toward it within a radius. `/particles` now does this in the vertex shader. The radius, strength, and lag are estimates from the description, not measurements, so tune them against the live site. The form also keeps a slow overall lean toward the pointer.
+The project owner supplied the saved page and a recording of hovering menus and buttons. The page's code settles what the videos could not show:
+
+- **Pointer.** The cursor point eases toward the pointer. Particles within a radius move away from that point, mostly toward the camera at the centre, and grow in size. This is a push out of the surface, not a pull in the plane. It is built into `/particles`.
+- **Colour.** Blue-to-orange from drifting 3D noise, plus a second set of colour-cycled specks for the star field.
+- **Cursor.** A small white dot follows instantly with difference blending. On links it grows to the size given in a `data-cursor` attribute (100, and 400 for the logo), while a dim trailing disc scales to zero.
+- **Menu.** Hovering the hamburger plays a timeline where the items drop in from 50 px above with a back ease and a short stagger, and hovered items shift away from the right edge.
+- **Footer links** use a white band that rises behind difference-blended text. The Zenith buttons keep the owner's own request instead: the label slides out and a copy slides in.
+- **Opening.** Counter `USTA n%` with letter spacing. At 100% each character dips, then drops 200 px and fades, one after another. The camera pulls in over 3 s, the particles fade up, headline words rise out of masks, then the paragraph, then the header.
+- **Transition.** Between shapes the points scale outward by up to six times and fade slightly before regathering, which is the dust cloud seen in the videos.
+- **Not copied.** A halftone dot-grid background, the display typeface (a condensed grotesque, Oswald), and the body face (Montserrat). Zenith keeps Barlow Condensed and Instrument Sans.
 
 ## Fit for Zenith
 
