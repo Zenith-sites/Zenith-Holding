@@ -9,12 +9,20 @@ const motionLabel = document.querySelector('#motion-label');
 const reducedQuery = matchMedia('(prefers-reduced-motion: reduce)');
 const narrowQuery = matchMedia('(max-width: 900px)');
 const last = scenes.length - 1;
+const quiet = () => reducedQuery.matches;
+
+/* Motion tuning. Chapter changes are deliberately slow so the form has time to dissolve and gather. */
+const TRANSITION_MS = 2300; /* one guided chapter change */
+const MORPH_RATE = 2.1; /* how quickly the particles chase the scroll position, per second */
+const POINTER_TILT = { x: 0.1, y: 0.16 }; /* radians of lean toward the pointer */
+const POINTER_RATE = 1.6; /* pointer lean easing, per second */
 
 let tops = [];
 let target = 0;
 let current = 0;
 let activeIndex = -1;
 let onScroll = () => {};
+let intro = 1; /* 1 = particles start fully dispersed, 0 = assembled */
 
 /* ---------- Deterministic shape generation ---------- */
 
@@ -34,25 +42,50 @@ function weighted(items, weightOf) {
   let total = 0;
   for (const item of items) cumulative.push((total += weightOf(item)));
   return (rng) => {
-    const target = rng() * total;
+    const goal = rng() * total;
     let low = 0;
     let high = cumulative.length - 1;
     while (low < high) {
       const mid = (low + high) >> 1;
-      if (cumulative[mid] < target) low = mid + 1;
+      if (cumulative[mid] < goal) low = mid + 1;
       else high = mid;
     }
     return items[low];
   };
 }
 
-const segmentLength = ([a, b]) => Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
-function onSegment(rng, [a, b], jitter = 0.012) {
-  const t = rng();
-  return [a[0] + (b[0] - a[0]) * t + gauss(rng) * jitter, a[1] + (b[1] - a[1]) * t + gauss(rng) * jitter, a[2] + (b[2] - a[2]) * t + gauss(rng) * jitter];
+/* Every sample is [x, y, z, nx, ny, nz]. The normal's length is its exposure: 1 on the skin, less deeper inside,
+   so the shader can light the form and let the interior glow through dimly. */
+
+function unit(rng) {
+  const u = rng() * 2 - 1;
+  const a = rng() * TAU;
+  const r = Math.sqrt(1 - u * u);
+  return [Math.cos(a) * r, u, Math.sin(a) * r];
 }
 
-/* A point on the visible surface of a box. Faces are chosen by area; floors snap to horizontal lines when asked. */
+/* A soft tube of particles around a point on a curve. */
+function fuzz(rng, p, radius) {
+  const d = unit(rng);
+  const k = 0.35 + 0.65 * Math.cbrt(rng());
+  const ex = 0.45 + 0.55 * k;
+  return [p[0] + d[0] * radius * k, p[1] + d[1] * radius * k, p[2] + d[2] * radius * k, d[0] * ex, d[1] * ex, d[2] * ex];
+}
+
+/* A point on a surface pushed a little below it, so surfaces read as thin shells with depth. */
+function shell(rng, p, n, thick) {
+  const depth = Math.min(thick * 3, -Math.log(1 - rng() * 0.97) * thick);
+  const ex = Math.max(0.24, Math.exp(-depth / (thick * 1.6)));
+  return [p[0] - n[0] * depth, p[1] - n[1] * depth, p[2] - n[2] * depth, n[0] * ex, n[1] * ex, n[2] * ex];
+}
+
+const segmentLength = ([a, b]) => Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+function along(rng, [a, b]) {
+  const t = rng();
+  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+}
+
+/* A point and outward normal on the surface of a box. Faces are chosen by area. */
 function onBox(rng, box, { lines = 0, top = 1, front = 1 } = {}) {
   const { cx, cy, cz, w, h, d } = box;
   const faces = [
@@ -74,24 +107,28 @@ function onBox(rng, box, { lines = 0, top = 1, front = 1 } = {}) {
   let y = cy + v * h;
   if (lines && kind !== 'y' && rng() < 0.6) y = cy - h / 2 + Math.round((y - (cy - h / 2)) / lines) * lines;
   switch (kind) {
-    case 'z': return [cx + u * w, y, cz + d / 2];
-    case '-z': return [cx + u * w, y, cz - d / 2];
-    case 'x': return [cx + w / 2, y, cz + u * d];
-    case '-x': return [cx - w / 2, y, cz + u * d];
-    default: return [cx + u * w, cy + h / 2, cz + v * d];
+    case 'z': return [[cx + u * w, y, cz + d / 2], [0, 0, 1]];
+    case '-z': return [[cx + u * w, y, cz - d / 2], [0, 0, -1]];
+    case 'x': return [[cx + w / 2, y, cz + u * d], [1, 0, 0]];
+    case '-x': return [[cx - w / 2, y, cz + u * d], [-1, 0, 0]];
+    default: return [[cx + u * w, cy + h / 2, cz + v * d], [0, 1, 0]];
   }
 }
 
 function build(count, seed, sampler) {
   const rng = mulberry(seed);
-  const data = new Float32Array(count * 3);
+  const positions = new Float32Array(count * 3);
+  const normals = new Float32Array(count * 3);
   for (let i = 0; i < count; i++) {
-    const p = sampler(rng, i);
-    data[i * 3] = p[0];
-    data[i * 3 + 1] = p[1];
-    data[i * 3 + 2] = p[2];
+    const s = sampler(rng, i);
+    positions[i * 3] = s[0];
+    positions[i * 3 + 1] = s[1];
+    positions[i * 3 + 2] = s[2];
+    normals[i * 3] = s[3];
+    normals[i * 3 + 1] = s[4];
+    normals[i * 3 + 2] = s[5];
   }
-  return data;
+  return { positions, normals };
 }
 
 /* 01 Overview: a stepped tower that rises to a spire, standing on a faint ground halo. */
@@ -107,17 +144,20 @@ function tower(count) {
   const pickBox = weighted(boxes, (b) => b.w * b.h);
   return build(count, 11, (rng) => {
     const roll = rng();
-    if (roll < 0.7) return onBox(rng, pickBox(rng), { lines: 0.1, top: 0.7 });
-    if (roll < 0.8) {
+    if (roll < 0.76) {
+      const [p, n] = onBox(rng, pickBox(rng), { lines: 0.1, top: 0.7 });
+      return shell(rng, p, n, 0.09);
+    }
+    if (roll < 0.86) {
       const b = pickBox(rng);
       const sx = rng() < 0.5 ? -1 : 1;
       const sz = rng() < 0.5 ? -1 : 1;
-      return [b.cx + (sx * b.w) / 2, b.cy + (rng() - 0.5) * b.h, b.cz + (sz * b.w) / 2];
+      return fuzz(rng, [b.cx + (sx * b.w) / 2, b.cy + (rng() - 0.5) * b.h, b.cz + (sz * b.w) / 2], 0.04);
     }
-    if (roll < 0.88) return [gauss(rng) * 0.012, spireBase + rng() * 0.85, gauss(rng) * 0.012];
+    if (roll < 0.92) return fuzz(rng, [0, spireBase + rng() * 0.85, 0], 0.022);
     const angle = rng() * TAU;
     const radius = 1.05 + Math.sqrt(rng()) * 1.5;
-    return [Math.cos(angle) * radius, -2.4 + gauss(rng) * 0.01, Math.sin(angle) * radius];
+    return [Math.cos(angle) * radius, -2.4 + gauss(rng) * 0.01, Math.sin(angle) * radius, 0, 0.55, 0];
   });
 }
 
@@ -131,35 +171,43 @@ function frame(count) {
   const shift = -0.95;
   const P = (x, y, z) => [x + shift, y, z];
   const segments = [];
+  const add = (a, b, r) => segments.push([a, b, r]);
   grid.forEach((x, xi) => grid.forEach((z, zi) => {
     const storeys = 4 + ((xi * 3 + zi * 5) % 3 === 0 ? 1 : 0);
-    segments.push([P(x, level(0), z), P(x, level(storeys), z)]);
+    add(P(x, level(0), z), P(x, level(storeys), z), 0.045);
   }));
   for (let k = 0; k <= 4; k++) {
     const limit = k === 4 ? 2 : 3;
     grid.forEach((x, xi) => {
       grid.forEach((z, zi) => {
-        if (zi < 3 && (k < 4 || xi <= limit - 1)) segments.push([P(x, level(k), z), P(x, level(k), grid[zi + 1])]);
-        if (xi < 3 && (k < 4 || xi < limit)) segments.push([P(x, level(k), z), P(grid[xi + 1], level(k), z)]);
+        if (zi < 3 && (k < 4 || xi <= limit - 1)) add(P(x, level(k), z), P(x, level(k), grid[zi + 1]), 0.032);
+        if (xi < 3 && (k < 4 || xi < limit)) add(P(x, level(k), z), P(grid[xi + 1], level(k), z), 0.032);
       });
     });
   }
   for (let k = 0; k < 3; k++) {
-    for (let xi = 0; xi < 3; xi++) segments.push([P(grid[xi], level(k), grid[0]), P(grid[xi + 1], level(k + 1), grid[0])]);
+    for (let xi = 0; xi < 3; xi++) add(P(grid[xi], level(k), grid[0]), P(grid[xi + 1], level(k + 1), grid[0]), 0.02);
   }
   const mastX = 2.15;
   const mastZ = grid[0];
   const top = 2.5;
-  segments.push([P(mastX, base, mastZ), P(mastX, top, mastZ)], [P(mastX + 0.16, base, mastZ), P(mastX + 0.16, top, mastZ)]);
-  for (let y = base; y < top - 0.2; y += 0.34) segments.push([P(mastX, y, mastZ), P(mastX + 0.16, y + 0.34, mastZ)]);
-  segments.push([P(-1.1, top, mastZ), P(2.7, top, mastZ)], [P(-1.1, top + 0.14, mastZ), P(mastX + 0.08, top + 0.55, mastZ)], [P(2.7, top, mastZ), P(mastX + 0.08, top + 0.55, mastZ)], [P(0.3, top, mastZ), P(0.3, 1.5, mastZ)]);
+  add(P(mastX, base, mastZ), P(mastX, top, mastZ), 0.035);
+  add(P(mastX + 0.16, base, mastZ), P(mastX + 0.16, top, mastZ), 0.035);
+  for (let y = base; y < top - 0.2; y += 0.34) add(P(mastX, y, mastZ), P(mastX + 0.16, y + 0.34, mastZ), 0.016);
+  add(P(-1.1, top, mastZ), P(2.7, top, mastZ), 0.04);
+  add(P(-1.1, top + 0.14, mastZ), P(mastX + 0.08, top + 0.55, mastZ), 0.016);
+  add(P(2.7, top, mastZ), P(mastX + 0.08, top + 0.55, mastZ), 0.016);
+  add(P(0.3, top, mastZ), P(0.3, 1.5, mastZ), 0.012);
   const pickSegment = weighted(segments, segmentLength);
-  const slabs = [0, 1, 2, 3].map((k) => ({ cx: shift, cy: level(k) + 0.02, cz: 0, w: grid[3] - grid[0], h: 0.04, d: grid[3] - grid[0] }));
+  const slabs = [0, 1, 2, 3].map((k) => ({ cx: shift, cy: level(k) + 0.02, cz: 0, w: grid[3] - grid[0], d: grid[3] - grid[0] }));
   const pickSlab = weighted(slabs, () => 1);
   return build(count, 23, (rng) => {
-    if (rng() < 0.84) return onSegment(rng, pickSegment(rng), 0.014);
+    if (rng() < 0.86) {
+      const segment = pickSegment(rng);
+      return fuzz(rng, along(rng, segment), segment[2]);
+    }
     const s = pickSlab(rng);
-    return [s.cx + (rng() - 0.5) * s.w, s.cy, s.cz + (rng() - 0.5) * s.d];
+    return [s.cx + (rng() - 0.5) * s.w, s.cy + gauss(rng) * 0.015, s.cz + (rng() - 0.5) * s.d, 0, rng() < 0.7 ? 0.7 : -0.5, 0];
   });
 }
 
@@ -192,26 +240,26 @@ function network(count) {
   const pickEdge = weighted(edges, segmentLength);
   return build(count, 41, (rng) => {
     const roll = rng();
-    if (roll < 0.52) {
+    if (roll < 0.46) {
       const [a, b] = pickEdge(rng);
       const t = rng();
-      const p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
       const lift = 1 + 0.1 * Math.sin(Math.PI * t);
-      return [p[0] * lift + gauss(rng) * 0.01, p[1] * lift + gauss(rng) * 0.01, p[2] * lift + gauss(rng) * 0.01];
+      return fuzz(rng, [(a[0] + (b[0] - a[0]) * t) * lift, (a[1] + (b[1] - a[1]) * t) * lift, (a[2] + (b[2] - a[2]) * t) * lift], 0.03);
     }
-    if (roll < 0.82) {
+    if (roll < 0.8) {
       const node = nodes[Math.floor(rng() * nodes.length)];
-      const spread = node.hub ? 0.15 : 0.075;
-      return [node.p[0] + gauss(rng) * spread, node.p[1] + gauss(rng) * spread, node.p[2] + gauss(rng) * spread];
+      const size = node.hub ? 0.2 : 0.1;
+      const r = size * Math.cbrt(rng());
+      const d = unit(rng);
+      const ex = 0.4 + 0.6 * (r / size);
+      return [node.p[0] + d[0] * r, node.p[1] + d[1] * r, node.p[2] + d[2] * r, d[0] * ex, d[1] * ex, d[2] * ex];
     }
-    if (roll < 0.92) {
+    if (roll < 0.9) {
       const angle = rng() * TAU;
-      return [Math.cos(angle) * radius * 1.22, Math.sin(angle) * radius * 0.35 + gauss(rng) * 0.01, Math.sin(angle) * radius * 1.22];
+      return fuzz(rng, [Math.cos(angle) * radius * 1.22, Math.sin(angle) * radius * 0.35, Math.sin(angle) * radius * 1.22], 0.028);
     }
-    const u = rng() * 2 - 1;
-    const angle = rng() * TAU;
-    const ring = Math.sqrt(1 - u * u);
-    return [Math.cos(angle) * ring * radius, u * radius, Math.sin(angle) * ring * radius];
+    const d = unit(rng);
+    return [d[0] * radius, d[1] * radius, d[2] * radius, d[0] * 0.5, d[1] * 0.5, d[2] * 0.5];
   });
 }
 
@@ -239,50 +287,59 @@ function bricks(count) {
       for (let depth = 0; depth < 2; depth++) list.push({ cx: 1.2 + col * (length / 1.5), cy: -1.35 + layer * height + height / 2, cz: 0.75 + depth * (thick + 0.03), w: length / 1.5 - gap, h: height - gap, d: thick });
     }
   }
-  list.push({ cx: 0.05, cy: -1.5, cz: 0.2, w: 4.5, h: 0.03, d: 1.9 });
   const pick = weighted(list, (b) => b.w * b.h + b.w * b.d * 0.4 + b.h * b.d * 0.3);
   return build(count, 59, (rng) => {
+    if (rng() < 0.03) return [(rng() - 0.5) * 4.5, -1.5 + gauss(rng) * 0.01, (rng() - 0.3) * 1.9, 0, 0.5, 0];
     const box = pick(rng);
-    if (box.h < 0.05) return [box.cx + (rng() - 0.5) * box.w, box.cy, box.cz + (rng() - 0.5) * box.d];
-    if (rng() < 0.55) {
+    if (rng() < 0.5) {
       const t = rng() - 0.5;
       const z = box.cz + box.d / 2;
+      let p;
       switch (Math.floor(rng() * 4)) {
-        case 0: return [box.cx + t * box.w, box.cy - box.h / 2, z];
-        case 1: return [box.cx + t * box.w, box.cy + box.h / 2, z];
-        case 2: return [box.cx - box.w / 2, box.cy + t * box.h, z];
-        default: return [box.cx + box.w / 2, box.cy + t * box.h, z];
+        case 0: p = [box.cx + t * box.w, box.cy - box.h / 2, z]; break;
+        case 1: p = [box.cx + t * box.w, box.cy + box.h / 2, z]; break;
+        case 2: p = [box.cx - box.w / 2, box.cy + t * box.h, z]; break;
+        default: p = [box.cx + box.w / 2, box.cy + t * box.h, z];
       }
+      return fuzz(rng, p, 0.022);
     }
-    return onBox(rng, box, { front: 1.4, top: 0.7 });
+    const [p, n] = onBox(rng, box, { front: 1.4, top: 0.7 });
+    return shell(rng, p, n, 0.06);
   });
 }
 
-/* 05 Start: orbits around a rising axis that ends in a bright apex, the point of the zenith. */
+/* 05 Start: orbits around a rising axis that ends in one bright apex, the point of the zenith. */
 function zenith(count) {
   const base = -1.7;
   const apex = 2.0;
   const radii = [0.7, 1.2, 1.7, 2.2];
   return build(count, 73, (rng) => {
     const roll = rng();
-    if (roll < 0.4) {
+    if (roll < 0.38) {
       const r = radii[Math.floor(rng() * radii.length)];
       const angle = rng() * TAU;
-      return [Math.cos(angle) * r, base + gauss(rng) * 0.012, Math.sin(angle) * r];
+      return fuzz(rng, [Math.cos(angle) * r, base, Math.sin(angle) * r], 0.026);
     }
-    if (roll < 0.58) return [gauss(rng) * 0.012, base + rng() * (apex - base), gauss(rng) * 0.012];
-    if (roll < 0.72) {
+    if (roll < 0.56) return fuzz(rng, [0, base + rng() * (apex - base), 0], 0.03);
+    if (roll < 0.68) {
       const spoke = Math.floor(rng() * 12) * (TAU / 12);
       const r = radii[0] + rng() * (radii[3] - radii[0]);
-      return [Math.cos(spoke) * r + gauss(rng) * 0.008, base, Math.sin(spoke) * r + gauss(rng) * 0.008];
+      return fuzz(rng, [Math.cos(spoke) * r, base, Math.sin(spoke) * r], 0.014);
     }
-    if (roll < 0.9) {
+    if (roll < 0.88) {
       const meridian = Math.floor(rng() * 8) * (TAU / 8);
       const t = rng();
       const r = radii[3] * (1 - t);
-      return [Math.cos(meridian) * r, base + (apex - base) * (1 - Math.pow(1 - t, 1.8)), Math.sin(meridian) * r];
+      return fuzz(rng, [Math.cos(meridian) * r, base + (apex - base) * (1 - Math.pow(1 - t, 1.8)), Math.sin(meridian) * r], 0.02);
     }
-    return [gauss(rng) * 0.1, apex + gauss(rng) * 0.1, gauss(rng) * 0.1];
+    if (roll < 0.97) {
+      const d = unit(rng);
+      const r = 0.16 * Math.cbrt(rng());
+      return [d[0] * r, apex + d[1] * r, d[2] * r, d[0], d[1], d[2]];
+    }
+    const angle = rng() * TAU;
+    const radius = 0.4 + Math.sqrt(rng()) * 1.9;
+    return [Math.cos(angle) * radius, base + gauss(rng) * 0.01, Math.sin(angle) * radius, 0, 0.5, 0];
   });
 }
 
@@ -297,10 +354,12 @@ try {
   root.classList.add('no-webgl');
 }
 
+const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
+
 function start() {
   const lowPower = narrowQuery.matches || (navigator.hardwareConcurrency ?? 8) <= 4;
-  const count = lowPower ? 11000 : 26000;
-  const dustCount = lowPower ? 220 : 520;
+  const count = lowPower ? 18000 : 64000;
+  const starCount = lowPower ? 700 : 1500;
 
   const scene = new Scene();
   const camera = new PerspectiveCamera(38, 1, 0.1, 60);
@@ -315,14 +374,18 @@ function start() {
   for (let i = 0; i < count * 4; i++) rand[i] = rng();
 
   const geometry = new BufferGeometry();
-  geometry.setAttribute('position', new BufferAttribute(shapes[0], 3));
-  for (let k = 1; k < shapes.length; k++) geometry.setAttribute(`s${k}`, new BufferAttribute(shapes[k], 3));
+  geometry.setAttribute('position', new BufferAttribute(shapes[0].positions, 3));
+  geometry.setAttribute('normal', new BufferAttribute(shapes[0].normals, 3));
+  for (let k = 1; k < shapes.length; k++) {
+    geometry.setAttribute(`s${k}`, new BufferAttribute(shapes[k].positions, 3));
+    geometry.setAttribute(`n${k}`, new BufferAttribute(shapes[k].normals, 3));
+  }
   geometry.setAttribute('aRand', new BufferAttribute(rand, 4));
 
   const dpr = Math.min(devicePixelRatio || 1, lowPower ? 1.5 : 2);
   const uniforms = {
-    uT: { value: 0 }, uTime: { value: 0 }, uMotion: { value: 1 }, uSize: { value: lowPower ? 2.3 : 1.9 }, uDpr: { value: dpr },
-    uSand: { value: [0.94, 0.9, 0.82] }, uCopper: { value: [0.89, 0.58, 0.38] }, uSteel: { value: [0.5, 0.66, 0.76] },
+    uT: { value: 0 }, uTime: { value: 0 }, uMotion: { value: 1 }, uSize: { value: 1.8 }, uDpr: { value: dpr }, uIntro: { value: 1 },
+    uWarm: { value: [1.0, 0.64, 0.26] }, uCool: { value: [0.33, 0.62, 1.0] }, uSand: { value: [1.0, 0.93, 0.8] },
   };
   const material = new ShaderMaterial({
     uniforms,
@@ -330,61 +393,93 @@ function start() {
     depthWrite: false,
     blending: AdditiveBlending,
     vertexShader: `
-      attribute vec3 s1; attribute vec3 s2; attribute vec3 s3; attribute vec3 s4; attribute vec4 aRand;
-      uniform float uT; uniform float uTime; uniform float uMotion; uniform float uSize; uniform float uDpr;
-      uniform vec3 uSand; uniform vec3 uCopper; uniform vec3 uSteel;
-      varying float vAlpha; varying vec3 vColor;
-      vec3 pick(float k) {
-        return position * (1.0 - step(0.5, abs(k)))
-          + s1 * (1.0 - step(0.5, abs(k - 1.0)))
-          + s2 * (1.0 - step(0.5, abs(k - 2.0)))
-          + s3 * (1.0 - step(0.5, abs(k - 3.0)))
-          + s4 * (1.0 - step(0.5, abs(k - 4.0)));
-      }
+      attribute vec3 s1; attribute vec3 s2; attribute vec3 s3; attribute vec3 s4;
+      attribute vec3 n1; attribute vec3 n2; attribute vec3 n3; attribute vec3 n4;
+      attribute vec4 aRand;
+      uniform float uT; uniform float uTime; uniform float uMotion; uniform float uSize; uniform float uDpr; uniform float uIntro;
+      uniform vec3 uWarm; uniform vec3 uCool; uniform vec3 uSand;
+      varying vec3 vColor; varying float vAlpha;
+      float sel(float k, float i) { return 1.0 - step(0.5, abs(k - i)); }
+      vec3 pickP(float k) { return position * sel(k, 0.0) + s1 * sel(k, 1.0) + s2 * sel(k, 2.0) + s3 * sel(k, 3.0) + s4 * sel(k, 4.0); }
+      vec3 pickN(float k) { return normal * sel(k, 0.0) + n1 * sel(k, 1.0) + n2 * sel(k, 2.0) + n3 * sel(k, 3.0) + n4 * sel(k, 4.0); }
+      float hash(float x) { return fract(sin(x * 127.1) * 43758.5453); }
       void main() {
         float i = min(floor(uT + 0.0001), 4.0);
         float f = clamp(uT - i, 0.0, 1.0);
-        float fp = smoothstep(aRand.x * 0.35, 0.65 + aRand.x * 0.35, f);
-        vec3 p = mix(pick(i), pick(min(i + 1.0, 4.0)), fp);
-        vec3 dir = normalize(vec3(sin(aRand.w * 91.7), cos(aRand.w * 53.3), sin(aRand.w * 37.1)) + 0.0001);
-        p += dir * sin(fp * 3.14159) * uMotion * (0.5 + aRand.y * 1.2);
-        p += 0.014 * uMotion * vec3(sin(uTime * 0.7 + aRand.w * 6.28), cos(uTime * 0.6 + aRand.w * 17.0), sin(uTime * 0.5 + aRand.w * 9.0));
+        float j = min(i + 1.0, 4.0);
+        float fp = smoothstep(aRand.x * 0.2, 0.8 + aRand.x * 0.2, f);
+        vec3 p = mix(pickP(i), pickP(j), fp);
+        vec3 nn = mix(pickN(i), pickN(j), fp);
+
+        /* Between forms the cloud disperses across the screen, then gathers again. */
+        float scatter = max(pow(sin(fp * 3.14159), 1.3), uIntro) * uMotion;
+        vec3 dust = (vec3(hash(aRand.w * 91.3 + aRand.x * 17.0), hash(aRand.w * 53.7 + aRand.y * 29.0 + 1.3), hash(aRand.w * 37.1 + aRand.z * 41.0 + 2.1)) - 0.5) * vec3(15.0, 8.5, 6.0);
+        dust += 0.45 * vec3(sin(uTime * 0.23 + aRand.w * 40.0), cos(uTime * 0.19 + aRand.w * 31.0), sin(uTime * 0.17 + aRand.w * 23.0));
+        p = mix(p, dust, scatter);
+        p += 0.012 * uMotion * vec3(sin(uTime * 0.7 + aRand.w * 6.28), cos(uTime * 0.6 + aRand.w * 17.0), sin(uTime * 0.5 + aRand.w * 9.0));
+
+        /* Light the form: a warm key from the upper left, a cool rim from the lower right. */
+        float exposure = clamp(length(nn), 0.0, 1.0);
+        vec3 N = normalize(normalMatrix * (nn / max(exposure, 0.001)));
+        float key = max(dot(N, normalize(vec3(-0.55, 0.65, 0.55))), 0.0);
+        float rim = max(dot(N, normalize(vec3(0.75, -0.45, 0.25))), 0.0);
+        vec3 col = uWarm * pow(key, 1.3) * 1.4 + uCool * pow(rim, 1.2) * 1.25 + mix(uWarm, uCool, 0.5) * 0.1 + uSand * pow(key, 10.0) * 0.95;
+        float facing = smoothstep(-0.35, 0.45, N.z);
+        float bright = (0.34 + 0.66 * facing) * exposure * (0.7 + 0.6 * aRand.z);
+        col *= bright;
+
         vec4 mv = modelViewMatrix * vec4(p, 1.0);
         gl_Position = projectionMatrix * mv;
-        gl_PointSize = uSize * uDpr * (0.55 + aRand.y * 0.9) * (7.6 / -mv.z);
-        vColor = aRand.z < 0.54 ? uSand : (aRand.z < 0.87 ? uCopper : uSteel);
-        vAlpha = 0.45 + aRand.y * 0.5;
+        float glow = clamp(length(col), 0.0, 1.5);
+        gl_PointSize = uSize * uDpr * (0.55 + aRand.y * 0.7 + glow * 0.45) * (7.6 / -mv.z);
+        float twinkle = 0.8 + 0.2 * sin(uTime * 1.7 + aRand.w * 60.0);
+        vAlpha = clamp(0.38 + glow * 0.8, 0.0, 1.0) * (1.0 - 0.3 * scatter) * mix(1.0, twinkle, uMotion);
+        vColor = col;
       }`,
     fragmentShader: `
-      varying float vAlpha; varying vec3 vColor;
+      varying vec3 vColor; varying float vAlpha;
       void main() {
         float d = length(gl_PointCoord - 0.5);
         if (d > 0.5) discard;
-        gl_FragColor = vec4(vColor, smoothstep(0.5, 0.05, d) * vAlpha);
+        float soft = smoothstep(0.5, 0.0, d);
+        gl_FragColor = vec4(vColor, soft * soft * 1.6 * vAlpha);
       }`,
   });
   group.add(new Points(geometry, material));
 
-  /* Background dust adds depth and slow parallax. */
-  const dustGeometry = new BufferGeometry();
-  const dust = new Float32Array(dustCount * 3);
-  const dustRng = mulberry(101);
-  for (let i = 0; i < dustCount; i++) {
-    dust[i * 3] = (dustRng() - 0.5) * 24;
-    dust[i * 3 + 1] = (dustRng() - 0.5) * 14;
-    dust[i * 3 + 2] = -3 - dustRng() * 10;
+  /* Background stars: warm, cool, and white specks that twinkle and shift slightly with the pointer. */
+  const starGeometry = new BufferGeometry();
+  const stars = new Float32Array(starCount * 3);
+  const starAttr = new Float32Array(starCount * 2);
+  const starRng = mulberry(101);
+  for (let i = 0; i < starCount; i++) {
+    stars[i * 3] = (starRng() - 0.5) * 26;
+    stars[i * 3 + 1] = (starRng() - 0.5) * 15;
+    stars[i * 3 + 2] = -3 - starRng() * 11;
+    starAttr[i * 2] = starRng();
+    starAttr[i * 2 + 1] = starRng();
   }
-  dustGeometry.setAttribute('position', new BufferAttribute(dust, 3));
-  const dustMaterial = new ShaderMaterial({
-    uniforms: { uDpr: uniforms.uDpr },
+  starGeometry.setAttribute('position', new BufferAttribute(stars, 3));
+  starGeometry.setAttribute('aStar', new BufferAttribute(starAttr, 2));
+  const starMaterial = new ShaderMaterial({
+    uniforms: { uDpr: uniforms.uDpr, uTime: uniforms.uTime },
     transparent: true,
     depthWrite: false,
     blending: AdditiveBlending,
-    vertexShader: 'uniform float uDpr; void main() { vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mv; gl_PointSize = 1.4 * uDpr; }',
-    fragmentShader: 'void main() { gl_FragColor = vec4(0.85, 0.8, 0.72, 0.28); }',
+    vertexShader: `
+      attribute vec2 aStar; uniform float uDpr; uniform float uTime; varying vec3 vColor; varying float vAlpha;
+      void main() {
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        gl_Position = projectionMatrix * mv;
+        gl_PointSize = (1.0 + aStar.y * 1.6) * uDpr;
+        vec3 tint = aStar.x < 0.14 ? vec3(1.0, 0.7, 0.3) : (aStar.x < 0.28 ? vec3(0.45, 0.7, 1.0) : vec3(0.9, 0.88, 0.82));
+        vColor = tint;
+        vAlpha = (0.25 + 0.4 * aStar.y) * (0.75 + 0.25 * sin(uTime * (0.8 + aStar.y * 2.0) + aStar.x * 90.0));
+      }`,
+    fragmentShader: 'varying vec3 vColor; varying float vAlpha; void main() { gl_FragColor = vec4(vColor, vAlpha); }',
   });
-  const dustPoints = new Points(dustGeometry, dustMaterial);
-  scene.add(dustPoints);
+  const starPoints = new Points(starGeometry, starMaterial);
+  scene.add(starPoints);
 
   /* ----- Layout: the form sits beside the copy on wide screens and above it on narrow ones. ----- */
   const placements = scenes.map((el) => (el.dataset.copy === 'left' ? 1 : -1));
@@ -400,7 +495,6 @@ function start() {
     const visibleWidth = visibleHeight * camera.aspect;
     scenes.forEach((el, k) => {
       if (narrowQuery.matches) {
-        /* Fit the form into the space above this chapter's copy. */
         const top = 84;
         const bottom = Math.max(top + 210, el.querySelector('.copy').offsetTop - 34);
         view.x[k] = 0;
@@ -409,15 +503,14 @@ function start() {
       } else {
         view.x[k] = placements[k] * visibleWidth * 0.2;
         view.y[k] = 0;
-        view.scale[k] = Math.min(0.8, (visibleWidth * 0.44) / 5.6, visibleHeight / 6.4);
+        view.scale[k] = Math.min(1.0, (visibleWidth * 0.46) / 5.6, visibleHeight / 5.6);
       }
     });
     tops = scenes.map((el) => el.offsetTop);
-    uniforms.uSize.value = (narrowQuery.matches || lowPower ? 2.3 : 1.9) * Math.max(0.8, Math.min(1.3, height / 900));
+    uniforms.uSize.value = (narrowQuery.matches || lowPower ? 2.2 : 1.95) * Math.max(0.8, Math.min(1.3, height / 900));
   }
 
-  /* ----- Pointer parallax ----- */
-  const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
+  /* ----- Pointer lean. In the reference recordings the particles do not react locally to the cursor; the whole form leans slowly toward it. ----- */
   addEventListener('pointermove', (event) => {
     pointer.x = (event.clientX / innerWidth - 0.5) * 2;
     pointer.y = (event.clientY / innerHeight - 0.5) * 2;
@@ -433,7 +526,7 @@ function start() {
   const restAngle = [-0.5, -0.45, 0, -0.35, 0];
   function renderFrame(dt) {
     const effective = paused ? Math.round(target) : target;
-    current = paused ? effective : current + (effective - current) * (1 - Math.exp(-dt * 7));
+    current = paused ? effective : current + (effective - current) * (1 - Math.exp(-dt * MORPH_RATE));
     if (Math.abs(current - effective) < 0.0005) current = effective;
     if (!paused) time += dt;
     const index = Math.min(Math.floor(current + 0.0001), last);
@@ -442,19 +535,18 @@ function start() {
     uniforms.uT.value = current;
     uniforms.uTime.value = time;
     uniforms.uMotion.value = paused ? 0 : 1;
+    uniforms.uIntro.value = paused ? 0 : intro;
     const mixView = (list) => list[index] + (list[next] - list[index]) * f;
     group.position.set(mixView(view.x), mixView(view.y), 0);
     group.scale.setScalar(mixView(view.scale));
+    pointer.sx += (pointer.x - pointer.sx) * (1 - Math.exp(-dt * POINTER_RATE));
+    pointer.sy += (pointer.y - pointer.sy) * (1 - Math.exp(-dt * POINTER_RATE));
     const rest = restAngle[index] + (restAngle[next] - restAngle[index]) * f;
-    group.rotation.y = paused ? rest : rest + Math.sin(time * 0.35) * 0.28 + Math.sin(Math.PI * f) * 0.9;
-    group.rotation.x = 0;
-    pointer.sx += (pointer.x - pointer.sx) * 0.05;
-    pointer.sy += (pointer.y - pointer.sy) * 0.05;
-    camera.position.x = paused ? 0 : pointer.sx * 0.35;
-    camera.position.y = 0.9 + (paused ? 0 : -pointer.sy * 0.2);
-    camera.lookAt(0, 0, 0);
-    dustPoints.position.y = (paused ? 0 : 1) * current * 0.35;
-    dustPoints.rotation.y = paused ? 0 : time * 0.01;
+    group.rotation.y = paused ? rest : rest + Math.sin(time * 0.52) * 0.4 + Math.sin(time * 0.21) * 0.15 + pointer.sx * POINTER_TILT.y * 2;
+    group.rotation.x = paused ? 0 : Math.sin(time * 0.37 + 1.2) * 0.08 + pointer.sy * POINTER_TILT.x * 2;
+    group.rotation.z = paused ? 0 : Math.sin(time * 0.29) * 0.05;
+    starPoints.position.set(paused ? 0 : -pointer.sx * 0.3, paused ? 0 : -pointer.sy * 0.2 + current * 0.35, 0);
+    starPoints.rotation.y = paused ? 0 : time * 0.008;
     renderer.render(scene, camera);
   }
 
@@ -479,8 +571,7 @@ function start() {
   reducedQuery.addEventListener('change', (event) => setPaused(event.matches));
   document.addEventListener('visibilitychange', () => { if (!document.hidden && !paused) wake(); });
 
-  /* Scroll input feeds the shared state, then wakes the loop. */
-  onScroll = () => { if (paused) { renderFrame(0); } else wake(); };
+  onScroll = () => { if (paused) renderFrame(0); else wake(); };
   addEventListener('resize', () => { layout(); updateTarget(); renderFrame(0); });
   layout();
   document.fonts?.ready.then(() => { layout(); updateTarget(); renderFrame(0); });
@@ -491,7 +582,7 @@ function start() {
   root.classList.add('webgl');
 }
 
-/* ---------- Scroll state: the form morphs in the last viewport before each boundary. ---------- */
+/* ---------- Scroll state: the form morphs continuously in the last viewport before each boundary. ---------- */
 
 function updateTarget() {
   const y = scrollY;
@@ -514,12 +605,41 @@ function setActive(index) {
 
 addEventListener('scroll', () => { updateTarget(); onScroll(); }, { passive: true });
 
-/* ---------- Guided navigation: the first deliberate gesture moves to the adjacent chapter. ---------- */
+/* ---------- Guided navigation: the first deliberate gesture moves to the adjacent chapter. ----------
+   The text chapters stay aligned to the viewport, while the particles follow the scroll position continuously. */
 
-const quiet = () => reducedQuery.matches;
+let tween = 0;
 let guided = false;
 let lastWheel = 0;
-let releaseTimer = 0;
+let releasedAt = 0;
+const easeInOut = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+
+function stopTween() {
+  cancelAnimationFrame(tween);
+  tween = 0;
+  root.style.removeProperty('scroll-snap-type');
+  guided = false;
+  releasedAt = performance.now();
+}
+
+function scrollToY(y, duration) {
+  cancelAnimationFrame(tween);
+  const from = scrollY;
+  if (quiet() || Math.abs(y - from) < 2) {
+    window.scrollTo({ top: y, behavior: 'instant' });
+    return;
+  }
+  root.style.setProperty('scroll-snap-type', 'none');
+  const t0 = performance.now();
+  guided = true;
+  const step = (now) => {
+    const p = Math.min(1, (now - t0) / duration);
+    window.scrollTo({ top: from + (y - from) * easeInOut(p), behavior: 'instant' });
+    if (p < 1) tween = requestAnimationFrame(step);
+    else stopTween();
+  };
+  tween = requestAnimationFrame(step);
+}
 
 function nextChapter(down) {
   const el = scenes[activeIndex];
@@ -531,33 +651,29 @@ function nextChapter(down) {
 
 function navigate(section, focus = false) {
   if (focus) section.querySelector('h1, h2')?.focus({ preventScroll: true });
-  section.scrollIntoView({ behavior: quiet() ? 'instant' : 'smooth', block: 'start' });
+  const steps = Math.abs(scenes.indexOf(section) - activeIndex) || 1;
+  scrollToY(section.offsetTop, Math.min(4200, TRANSITION_MS + (steps - 1) * 900));
 }
 
-function endGesture() {
-  clearTimeout(releaseTimer);
-  guided = false;
-}
-
-addEventListener('scrollend', endGesture);
 addEventListener('wheel', (event) => {
   if (!event.cancelable || event.ctrlKey || event.shiftKey || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
   const now = performance.now();
-  const rapid = now - lastWheel < 150;
+  const rapid = now - lastWheel < 160;
   lastWheel = now;
-  if (guided) { event.preventDefault(); return; }
+  if (guided || now - releasedAt < 450) { event.preventDefault(); return; } /* swallow the rest of the gesture and its inertia */
   if (rapid) return;
   const section = nextChapter(event.deltaY > 0);
   if (!section) return;
   event.preventDefault();
-  guided = true;
-  releaseTimer = setTimeout(endGesture, 950);
   navigate(section);
 }, { passive: false });
+
+addEventListener('touchstart', () => { if (guided) stopTween(); }, { passive: true });
 
 addEventListener('keydown', (event) => {
   if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.target.closest?.('input, select, textarea, [contenteditable]')) return;
   if (event.key !== 'PageDown' && event.key !== 'PageUp') return;
+  if (guided) { event.preventDefault(); return; }
   const section = nextChapter(event.key === 'PageDown');
   if (!section) return;
   event.preventDefault();
@@ -565,13 +681,111 @@ addEventListener('keydown', (event) => {
 });
 
 /* In-page links move focus to the chapter heading so keyboard and screen reader users land with the content. */
-document.querySelectorAll('a[href^="#"]').forEach((link) => link.addEventListener('click', (event) => {
+document.querySelectorAll('a[href^="#"]:not([data-draft])').forEach((link) => link.addEventListener('click', (event) => {
   const section = document.querySelector(link.getAttribute('href'));
   if (!section) return;
   event.preventDefault();
   navigate(section, true);
-  history.replaceState(null, '', link.getAttribute('href'));
+  try { history.replaceState(null, '', link.getAttribute('href')); } catch { /* the preview frame may refuse */ }
 }));
+
+/* ---------- Custom cursor: a dot that leads and a disc that follows. Over actions the disc fills and inverts what is under it. ---------- */
+
+function initCursor() {
+  const dot = document.createElement('div');
+  const disc = document.createElement('div');
+  dot.className = 'cursor-dot';
+  disc.className = 'cursor-disc';
+  dot.setAttribute('aria-hidden', 'true');
+  disc.setAttribute('aria-hidden', 'true');
+  document.body.append(disc, dot);
+  let x = 0;
+  let y = 0;
+  let dx = 0;
+  let dy = 0;
+  let shown = false;
+  let raf = 0;
+  const actionSelector = 'a, button, summary, [role="button"], label, select';
+
+  function draw() {
+    const ease = quiet() ? 1 : 0.16;
+    dx += (x - dx) * ease;
+    dy += (y - dy) * ease;
+    dot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    disc.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+    raf = Math.abs(x - dx) + Math.abs(y - dy) > 0.1 ? requestAnimationFrame(draw) : 0;
+  }
+  const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
+
+  addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    x = event.clientX;
+    y = event.clientY;
+    if (!shown) {
+      shown = true;
+      dx = x;
+      dy = y;
+      root.classList.add('has-cursor');
+    }
+    dot.removeAttribute('data-hidden');
+    disc.removeAttribute('data-hidden');
+    const action = Boolean(event.target.closest?.(actionSelector));
+    disc.toggleAttribute('data-hover', action);
+    dot.toggleAttribute('data-hover', action);
+    kick();
+  }, { passive: true });
+  addEventListener('pointerdown', (event) => { if (event.pointerType === 'mouse') disc.setAttribute('data-press', ''); });
+  addEventListener('pointerup', () => disc.removeAttribute('data-press'));
+  root.addEventListener('pointerleave', () => { dot.setAttribute('data-hidden', ''); disc.setAttribute('data-hidden', ''); });
+}
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) initCursor();
+
+/* ---------- Preloader: a quiet counter, then the letters fan out on an arc before the page opens. ---------- */
+
+const loader = document.querySelector('#loader');
+const inertTargets = [...document.querySelectorAll('.header, .chapters, main')];
+
+function setInert(value) {
+  inertTargets.forEach((el) => el.toggleAttribute('inert', value));
+}
+
+function finishLoading() {
+  root.classList.remove('loading');
+  setInert(false);
+  if (quiet() || !renderer) { intro = 0; return; }
+  const t0 = performance.now();
+  const run = (now) => {
+    const p = Math.min(1, (now - t0) / 3000);
+    intro = 1 - easeInOut(p);
+    onScroll();
+    if (p < 1) requestAnimationFrame(run);
+    else intro = 0;
+  };
+  requestAnimationFrame(run);
+}
+
+function runLoader() {
+  const text = loader.querySelector('.loader-text');
+  const minimum = 2200;
+  const t0 = performance.now();
+  setInert(true);
+  text.textContent = 'ZENITH 0%';
+  const tick = (now) => {
+    const p = Math.min(1, (now - t0) / minimum);
+    text.textContent = `ZENITH ${Math.round(100 * (1 - Math.pow(1 - p, 2.2)))}%`;
+    if (p < 1) { requestAnimationFrame(tick); return; }
+    const chars = [...'ZENITH 100%'];
+    text.replaceChildren(...chars.map((char, i) => {
+      const span = document.createElement('span');
+      span.textContent = char;
+      span.style.setProperty('--i', String(i - (chars.length - 1) / 2));
+      return span;
+    }));
+    loader.classList.add('spread');
+    setTimeout(finishLoading, 1100);
+  };
+  requestAnimationFrame(tick);
+}
 
 /* Section state and links work with or without WebGL. */
 tops = scenes.map((scene) => scene.offsetTop);
@@ -579,3 +793,10 @@ addEventListener('resize', () => { tops = scenes.map((scene) => scene.offsetTop)
 if (renderer) start();
 else updateTarget();
 if (location.hash && document.querySelector(location.hash)?.matches('.scene')) document.querySelector(location.hash).scrollIntoView({ behavior: 'instant', block: 'start' });
+
+if (!loader || quiet() || !renderer) {
+  root.classList.remove('loading');
+  intro = 0;
+} else {
+  runLoader();
+}

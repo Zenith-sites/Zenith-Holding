@@ -33,6 +33,14 @@ Full-screen particle stage behind the page, one cloud that reshapes between chap
 8. **Masked text reveal.** Slide headings up from a clipped edge instead of the current fade and rise.
 9. **Continuous scroll.** Smoothed scroll-scrubbing between chapters. This conflicts with the saved preference that the first gesture moves to the adjacent chapter, so it needs a decision.
 
+## Status
+
+Done in `/particles`: lit volumetric particles, dust dispersal between forms, slower guided transitions, condensed display type, mixed-weight paragraphs, preloader, and custom cursor. Still open: statement chapter, giant type, and masked text reveals. Continuous scroll was resolved as continuous background motion with guided text chapters.
+
+## Pointer reaction (checked closely)
+
+A zoomed close-up around the cursor shows no hole, ripple, or scatter of individual particles, and the grey cursor disc simply overlays them. The object keeps swaying on its own while the cursor is still, so most of the visible motion is time-based. A slow global lean toward the pointer is possible but not demonstrated. The video resolution limits this finding.
+
 ## Fit for Zenith
 
 The audience is investors, so keep the closing calls to action, the readable body text, the Partner Referrals link, and the inquiry paths exactly as they are. Treat heavy effects (preloader, cursor, giant type) as opt-in layers that never block content or inquiry links.
