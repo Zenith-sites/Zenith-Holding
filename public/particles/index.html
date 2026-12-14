@@ -17,23 +17,23 @@
 
   <header class="header">
     <a class="brand" href="#overview" data-cursor="320" aria-label="Zenith Holding, overview"><span class="brand-mark" aria-hidden="true"></span><span>ZENITH<small>HOLDING</small></span></a>
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="/services">Services</a>
-      <a href="/about">About</a>
-      <a href="/contact">Contact</a>
-    </nav>
     <div class="header-actions">
-      <button type="button" class="motion" id="motion" hidden aria-pressed="false"><span class="motion-icon" aria-hidden="true"></span><span id="motion-label">Pause motion</span></button>
       <a class="action action-small" href="/inquire"><span class="roll"><span class="roll-a">Discuss a Project</span><span class="roll-b" aria-hidden="true">Discuss a Project</span></span> <span class="arrow" aria-hidden="true"></span></a>
     </div>
     <div class="menu" id="menu">
       <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu-list" aria-label="Open menu"><span class="menu-bars" aria-hidden="true"></span></button>
       <ul class="menu-list" id="menu-list">
-        <li><a href="#overview">Overview</a></li>
-        <li><a href="#construction">Construction</a></li>
-        <li><a href="#business">Business Development</a></li>
-        <li><a href="#materials">Building Materials</a></li>
-        <li><a href="#start">Start a Conversation</a></li>
+        <li class="menu-label" aria-hidden="true">Pages</li>
+        <li><a href="/services">Services</a></li>
+        <li><a href="/services/partner-referrals">Partner Referrals</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li class="menu-label" aria-hidden="true">On this page</li>
+        <li><a class="menu-chapter" href="#overview"><span>01</span>Overview</a></li>
+        <li><a class="menu-chapter" href="#construction"><span>02</span>Construction</a></li>
+        <li><a class="menu-chapter" href="#business"><span>03</span>Business Development</a></li>
+        <li><a class="menu-chapter" href="#materials"><span>04</span>Building Materials</a></li>
+        <li><a class="menu-chapter" href="#start"><span>05</span>Start a Conversation</a></li>
         <li class="menu-close"><button type="button">Close</button></li>
       </ul>
     </div>
@@ -48,6 +48,8 @@
       <li><a href="#start"><span class="num">05</span><span class="label">Start</span></a></li>
     </ol>
   </nav>
+
+  <button type="button" class="motion" id="motion" hidden aria-pressed="false" title="Pause motion"><span class="motion-icon" aria-hidden="true"></span><span id="motion-label" class="visually-hidden">Pause motion</span></button>
 
   <main>
     <section class="scene" id="overview" data-copy="left" aria-labelledby="overview-title">

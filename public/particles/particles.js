@@ -358,7 +358,7 @@ const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
 
 function start() {
   const lowPower = narrowQuery.matches || (navigator.hardwareConcurrency ?? 8) <= 4;
-  const count = lowPower ? 18000 : 64000;
+  const count = lowPower ? 12000 : 36000;
   const starCount = lowPower ? 700 : 1500;
 
   const scene = new Scene();
@@ -525,7 +525,7 @@ function start() {
       }
     });
     tops = scenes.map((el) => el.offsetTop);
-    uniforms.uSize.value = (narrowQuery.matches || lowPower ? 2.2 : 1.95) * Math.max(0.8, Math.min(1.3, height / 900));
+    uniforms.uSize.value = (narrowQuery.matches || lowPower ? 2.5 : 2.3) * Math.max(0.8, Math.min(1.3, height / 900));
   }
 
   /* ----- Pointer: the whole form leans slowly toward the cursor, and particles near the cursor are pulled toward it. ----- */
@@ -604,6 +604,7 @@ function start() {
     paused = value;
     motionButton.setAttribute('aria-pressed', String(value));
     motionLabel.textContent = value ? 'Play motion' : 'Pause motion';
+    motionButton.title = motionLabel.textContent;
     if (value) { cancelAnimationFrame(frame); frame = 0; renderFrame(0); } else wake();
   }
 
