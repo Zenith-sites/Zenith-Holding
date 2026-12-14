@@ -13,13 +13,19 @@ const quiet = () => reducedQuery.matches;
 
 /* Motion tuning. Chapter changes are deliberately slow so the form has time to dissolve and gather. */
 const TRANSITION_MS = 2300; /* one guided chapter change */
-const MORPH_RATE = 2.1; /* how quickly the particles chase the scroll position, per second */
+const MORPH_RATE = 2.1; /* how strongly the particles ease toward the current chapter, per second */
+const MORPH_SPEED = 0.5; /* the fastest the form changes, in chapters per second, however fast the visitor scrolls */
 const POINTER_TILT = { x: 0.16, y: 0.16 }; /* radians of lean toward the pointer */
 const POINTER_RATE = 4; /* pointer lean easing, per second */
 
 let tops = [];
-let target = 0;
-let current = 0;
+let target = 0; /* scroll position in chapters, used for the still view */
+let goal = 0; /* the chapter the form is heading for */
+let velocity = 0;
+let current = 0; /* where the form is, in chapter units, for the stars and layout */
+let shapeA = 0; /* the form it is leaving, or resting on */
+let shapeB = 0; /* the form it is becoming */
+let progress = 0; /* 0 to 1 from A to B */
 let activeIndex = -1;
 let onScroll = () => {};
 let intro = 1; /* 1 = particles start fully dispersed, 0 = assembled */
@@ -358,8 +364,8 @@ const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
 
 function start() {
   const lowPower = narrowQuery.matches || (navigator.hardwareConcurrency ?? 8) <= 4;
-  const count = lowPower ? 12000 : 36000;
-  const starCount = lowPower ? 700 : 1500;
+  const count = narrowQuery.matches ? 5000 : lowPower ? 12000 : 36000;
+  const starCount = narrowQuery.matches ? 400 : lowPower ? 700 : 1500;
 
   const scene = new Scene();
   const camera = new PerspectiveCamera(38, 1, 0.1, 60);
@@ -385,7 +391,7 @@ function start() {
 
   const dpr = Math.min(devicePixelRatio || 1, lowPower ? 1.5 : 2);
   const uniforms = {
-    uT: { value: 0 }, uTime: { value: 0 }, uMotion: { value: 1 }, uSize: { value: 1.8 }, uDpr: { value: dpr }, uIntro: { value: 1 },
+    uFrom: { value: 0 }, uTo: { value: 0 }, uF: { value: 0 }, uTime: { value: 0 }, uMotion: { value: 1 }, uSize: { value: 1.8 }, uDpr: { value: dpr }, uIntro: { value: 1 },
     uCursor: { value: [0, 0] }, uPull: { value: 0 }, uRadius: { value: 1.5 }, uPush: { value: 0.2 },
     uWarm: { value: [0.96, 0.55, 0.09] }, uCool: { value: [0.25, 0.54, 0.87] }, uSand: { value: [1.0, 0.93, 0.8] },
   };
@@ -398,7 +404,7 @@ function start() {
       attribute vec3 s1; attribute vec3 s2; attribute vec3 s3; attribute vec3 s4;
       attribute vec3 n1; attribute vec3 n2; attribute vec3 n3; attribute vec3 n4;
       attribute vec4 aRand;
-      uniform float uT; uniform float uTime; uniform float uMotion; uniform float uSize; uniform float uDpr; uniform float uIntro;
+      uniform float uFrom; uniform float uTo; uniform float uF; uniform float uTime; uniform float uMotion; uniform float uSize; uniform float uDpr; uniform float uIntro;
       uniform vec3 uWarm; uniform vec3 uCool; uniform vec3 uSand;
       uniform vec2 uCursor; uniform float uPull; uniform float uRadius; uniform float uPush;
       varying vec3 vColor; varying float vAlpha;
@@ -413,9 +419,10 @@ function start() {
                    mix(mix(h3(i + vec3(0,0,1)), h3(i + vec3(1,0,1)), f.x), mix(h3(i + vec3(0,1,1)), h3(i + vec3(1,1,1)), f.x), f.y), f.z);
       }
       void main() {
-        float i = min(floor(uT + 0.0001), 4.0);
-        float f = clamp(uT - i, 0.0, 1.0);
-        float j = min(i + 1.0, 4.0);
+        /* One direct change from one form to another, whatever their distance apart. */
+        float i = uFrom;
+        float f = uF;
+        float j = uTo;
         float fp = smoothstep(aRand.x * 0.2, 0.8 + aRand.x * 0.2, f);
         vec3 p = mix(pickP(i), pickP(j), fp);
         vec3 nn = mix(pickN(i), pickN(j), fp);
@@ -525,7 +532,7 @@ function start() {
       }
     });
     tops = scenes.map((el) => el.offsetTop);
-    uniforms.uSize.value = (narrowQuery.matches || lowPower ? 2.5 : 2.3) * Math.max(0.8, Math.min(1.3, height / 900));
+    uniforms.uSize.value = (narrowQuery.matches ? 3.1 : lowPower ? 2.5 : 2.3) * Math.max(0.8, Math.min(1.3, height / 900));
   }
 
   /* ----- Pointer: the whole form leans slowly toward the cursor, and particles near the cursor are pulled toward it. ----- */
@@ -551,14 +558,33 @@ function start() {
   const smooth = (v) => v * v * (3 - 2 * v);
   const restAngle = [-0.5, -0.45, 0, -0.35, 0];
   function renderFrame(dt) {
-    const effective = paused ? Math.round(target) : target;
-    current = paused ? effective : current + (effective - current) * (1 - Math.exp(-dt * MORPH_RATE));
-    if (Math.abs(current - effective) < 0.0005) current = effective;
+    /* The form changes at its own pace and goes straight from the form it is on to the chosen one, even across several
+       chapters, so a quick flick of the thumb or a jump to the top never makes it wander through the forms in between. */
+    const settle = (k) => { shapeA = k; shapeB = k; progress = 0; velocity = 0; };
+    if (paused) {
+      settle(Math.round(target));
+    } else {
+      if (goal !== shapeB) {
+        if (shapeA === shapeB) shapeB = goal;
+        else if (goal === shapeA) { shapeA = shapeB; shapeB = goal; progress = 1 - progress; }
+        else if (progress < 0.5) shapeB = goal;
+        else { shapeA = shapeB; shapeB = goal; progress = 1 - progress; }
+      }
+      if (shapeA !== shapeB) {
+        const wanted = Math.min(MORPH_SPEED, (1 - progress) * MORPH_RATE);
+        velocity += (wanted - velocity) * (1 - Math.exp(-dt * 3));
+        progress += velocity * dt;
+        if (progress > 0.9995) settle(shapeB);
+      }
+    }
     if (!paused) time += dt;
-    const index = Math.min(Math.floor(current + 0.0001), last);
-    const next = Math.min(index + 1, last);
-    const f = smooth(Math.min(1, Math.max(0, current - index)));
-    uniforms.uT.value = current;
+    const index = shapeA;
+    const next = shapeB;
+    const f = smooth(progress);
+    current = index + (next - index) * f;
+    uniforms.uFrom.value = shapeA;
+    uniforms.uTo.value = shapeB;
+    uniforms.uF.value = progress;
     uniforms.uTime.value = time;
     uniforms.uMotion.value = paused ? 0 : 1;
     uniforms.uIntro.value = paused ? 0 : intro;
@@ -618,7 +644,11 @@ function start() {
   layout();
   document.fonts?.ready.then(() => { layout(); updateTarget(); renderFrame(0); });
   updateTarget();
-  current = paused ? Math.round(target) : target;
+  goal = Math.round(target);
+  shapeA = goal;
+  shapeB = goal;
+  progress = 0;
+  current = goal;
   setPaused(paused);
   if (!paused) wake();
   root.classList.add('webgl');
@@ -633,6 +663,7 @@ function updateTarget() {
   for (let k = 0; k < last; k++) t += Math.min(1, Math.max(0, (y - (tops[k + 1] - h)) / h));
   if (y >= document.documentElement.scrollHeight - h - 2) t = last;
   target = t;
+  if (!guided && Math.abs(t - goal) > 0.6) goal = Math.round(t); /* switch chapters once the scroll is well past the halfway point */
   let active = 0;
   tops.forEach((top, k) => { if (top <= y + h * 0.5) active = k; });
   setActive(active);
@@ -648,9 +679,10 @@ function setActive(index) {
 addEventListener('scroll', () => { updateTarget(); onScroll(); }, { passive: true });
 
 /* ---------- Guided navigation: the first deliberate gesture moves to the adjacent chapter. ----------
-   The text chapters stay aligned to the viewport, while the particles follow the scroll position continuously. */
+   The text chapters stay aligned to the viewport. The particles head for the chosen chapter at their own limited speed. */
 
 let tween = 0;
+let goalTimer = 0;
 let guided = false;
 let lastWheel = 0;
 let releasedAt = 0;
@@ -693,8 +725,16 @@ function nextChapter(down) {
 
 function navigate(section, focus = false) {
   if (focus) section.querySelector('h1, h2')?.focus({ preventScroll: true });
-  const steps = Math.abs(scenes.indexOf(section) - activeIndex) || 1;
-  scrollToY(section.offsetTop, Math.min(4200, TRANSITION_MS + (steps - 1) * 900));
+  const index = scenes.indexOf(section);
+  const steps = Math.abs(index - activeIndex) || 1;
+  const duration = Math.min(4200, TRANSITION_MS + (steps - 1) * 900);
+  clearTimeout(goalTimer);
+  if (index >= 0) {
+    /* For a long jump the form waits and changes once, timed to land as the page arrives. */
+    if (steps > 1 && !quiet()) goalTimer = setTimeout(() => { goal = index; onScroll(); }, Math.max(0, duration - 2400));
+    else goal = index;
+  }
+  scrollToY(section.offsetTop, duration);
 }
 
 addEventListener('wheel', (event) => {
@@ -710,7 +750,7 @@ addEventListener('wheel', (event) => {
   navigate(section);
 }, { passive: false });
 
-addEventListener('touchstart', () => { if (guided) stopTween(); }, { passive: true });
+addEventListener('touchstart', () => { if (guided) { clearTimeout(goalTimer); stopTween(); } }, { passive: true });
 
 addEventListener('keydown', (event) => {
   if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.target.closest?.('input, select, textarea, [contenteditable]')) return;
