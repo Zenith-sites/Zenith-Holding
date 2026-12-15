@@ -21,14 +21,15 @@ To avoid editing the same lines, stay inside the files your task needs.
 | Page templates | `render.mjs`, `public/site/site.css`, `public/site/site.js` | Inner pages (Services, About, Contact, inquiry). |
 | Home page | `public/particles/*` | Three.js scene, language screen, loader. Ask first. |
 | Shared UI | `public/shared/*` | Header, menu, cursor, buttons. Used by every page: change only when asked. |
-| Server | `server.mjs` | Routes, security headers, form handling. |
+| Server | `server.mjs`, `i18n.mjs` | Routes, security headers, form handling, language choice (cookie) and English fallback. |
+| Translations | `docs/homepage-locales.json`, `docs/inner-page-locales.json` | Same keys as the English copy (`content.mjs` `ui`, the homepage markup). Plain text. |
 | Docs | `docs/*`, `README.md` | Record what you changed and any open question. |
 
 If your task needs a file outside its area, say so in the pull request instead of making a wide change.
 
 ## Content rules
 
-- The site is English only for now. A language picker exists, but only English has content.
+- English is the source language. The language picker also offers Arabic, Simplified Chinese, French, Hindi, Japanese, Persian and Russian; the translations are in `docs/homepage-locales.json` and `docs/inner-page-locales.json` and have not had a native-speaker review. When you change English copy, say which translations it affects and leave them alone unless asked; `npm run check` fails if a language is missing a key.
 - Audience: investors and investment companies. Main services: construction partnerships, business development, building materials. Partner referrals (financing, visa, company setup, legal) are a secondary service.
 - Write plain, careful English. Do not invent claims, numbers, clients, projects, prices, licences or credentials. Unverified items are listed in `docs/site-pages.md`; leave them as drafts and ask.
 - Do not change the look (colours, fonts, spacing, motion) while editing copy.

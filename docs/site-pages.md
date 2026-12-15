@@ -7,7 +7,10 @@ Every page except the home page shares the home page's look: near-black backgrou
 | File | Role |
 | --- | --- |
 | `content.mjs` | Services (Construction Partnerships, Business Development, Building Materials, Marketing), referral topics, inquiry options, menu. Edit copy here. |
-| `render.mjs` | Page templates: layout, Services, service detail, Partner Referrals, About, Contact, inquiry, 404. |
+| `content.mjs` `ui` | The English interface copy for these pages (same shape as `docs/inner-page-locales.json`). |
+| `i18n.mjs` | Picks the language from the `zenith-lang` cookie and lays the translation over the English copy. |
+| `docs/inner-page-locales.json` | Reviewed translations (Arabic, Simplified Chinese, French, Hindi, Japanese, Persian, Russian) of the inner pages, form, 404 and server messages. See `docs/inner-page-localization-handoff.md`. |
+| `render.mjs` | Page templates (they take the language copy `c`): layout, Services, service detail, Partner Referrals, About, Contact, inquiry, 404. |
 | `public/shared/base.css` | Fonts, tokens, header, menu, buttons, cursor. Used by the home page and the inner pages. |
 | `public/shared/ui.js` | Cursor, menu, and the page-transition helper. Used by both. |
 | `public/site/site.css`, `site.js` | Inner-page layout and the dust field. |

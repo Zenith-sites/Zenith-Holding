@@ -4,7 +4,7 @@
    so translated pages can follow it later. */
 
 export const LANGUAGES = [
-  { code: 'en', name: 'English', english: 'English', hello: 'Welcome', ready: true },
+  { code: 'en', name: 'English', english: 'English', hello: 'Welcome' },
   { code: 'ar', name: 'العربية', english: 'Arabic', hello: 'مرحباً', script: 'arab' },
   { code: 'zh-Hans', name: '简体中文', english: 'Chinese (Simplified)', hello: '欢迎', script: 'cjk' },
   { code: 'fr', name: 'Français', english: 'French', hello: 'Bienvenue' },
@@ -25,7 +25,7 @@ function remember(language) {
 }
 
 /* Shows the screen inside `panel` and resolves with the chosen language once the screen has faded away. */
-export function chooseLanguage(panel, { still = false } = {}) {
+export function chooseLanguage(panel, { still = false, onPick } = {}) {
   const list = panel.querySelector('.lang-list');
   const word = panel.querySelector('.lang-word');
   const controller = new AbortController(); /* every listener below ends with the screen, so opening it again does not stack them */
@@ -96,14 +96,17 @@ export function chooseLanguage(panel, { still = false } = {}) {
       panel.classList.add('is-leaving');
       panel.querySelectorAll('.lang-item').forEach((button) => { button.disabled = true; });
       items.find((item) => item.language === language).li.classList.add('is-picked');
-      setTimeout(() => {
+      const applying = Promise.resolve(onPick?.(language)).catch(() => {}); /* the page is translated while the screen fades out */
+      const viaKeyboard = Boolean(panel.dataset.kbd);
+      setTimeout(async () => {
+        await applying;
         panel.hidden = true;
         panel.classList.remove('is-leaving');
         document.documentElement.classList.remove('choosing');
         list.replaceChildren();
         controller.abort();
         delete panel.dataset.kbd;
-        resolve(language);
+        resolve({ ...language, viaKeyboard });
       }, still ? 120 : 520);
     }
     const focusAt = (i) => items[((i % items.length) + items.length) % items.length].button.focus({ preventScroll: true });
@@ -128,6 +131,11 @@ export function chooseLanguage(panel, { still = false } = {}) {
     }, { passive: false, signal });
     panel.addEventListener('keydown', (event) => {
       panel.dataset.kbd = '1';
+      if (event.key === 'Tab') { /* focus stays inside the dialog while it is open */
+        const at = index();
+        if (event.shiftKey ? at === 0 : at === items.length - 1) { event.preventDefault(); focusAt(event.shiftKey ? items.length - 1 : 0); }
+        return;
+      }
       const next = ['ArrowRight', 'ArrowDown', 'PageDown'].includes(event.key);
       const prev = ['ArrowLeft', 'ArrowUp', 'PageUp'].includes(event.key);
       if (!next && !prev) return;

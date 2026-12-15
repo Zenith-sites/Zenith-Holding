@@ -1,7 +1,8 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 
-import { services, referralTopics, inquiryOptions } from './content.mjs';
+import { services, inquiryOptions } from './content.mjs';
+import { copyFor, languageFromRequest } from './i18n.mjs';
 import { layout, servicesPage, servicePage, referralsPage, aboutPage, contactPage, inquiryPage, completePage, notFoundPage } from './render.mjs';
 
 const staticFiles = {
@@ -13,9 +14,14 @@ const staticFiles = {
   '/fonts/instrument-sans.woff2': 'font/woff2',
   '/fonts/barlow-condensed-600.woff2': 'font/woff2',
   '/fonts/barlow-condensed-700.woff2': 'font/woff2',
+  '/fonts/estedad-400.woff2': 'font/woff2',
+  '/fonts/estedad-700.woff2': 'font/woff2',
+  '/fonts/ESTEDAD-OFL.txt': 'text/plain; charset=utf-8',
   '/particles/styles.css': 'text/css; charset=utf-8',
   '/particles/particles.js': 'text/javascript; charset=utf-8',
   '/particles/language.js': 'text/javascript; charset=utf-8',
+  '/particles/locale.js': 'text/javascript; charset=utf-8',
+  '/particles/locales.json': 'application/json; charset=utf-8',
   '/vendor/three/three.js': 'text/javascript; charset=utf-8',
   '/vendor/three/LICENSE.txt': 'text/plain; charset=utf-8',
   '/studies': 'text/html; charset=utf-8',
@@ -30,7 +36,8 @@ const staticFiles = {
   '/images/study-brief.webp': 'image/webp',
 };
 /* The particle page is the home page. `/particles` still works and leads there. */
-const prototypePages = { '/': '/particles/index.html', '/studies': '/studies/index.html', '/assembly': '/assembly/index.html' };
+/* The homepage translations are kept in docs/ as the one source (it is also what reviewers edit), so the route reads it from there. */
+const prototypePages = { '/particles/locales.json': '/../docs/homepage-locales.json', '/': '/particles/index.html', '/studies': '/studies/index.html', '/assembly': '/assembly/index.html' };
 
 function send(res, status, content, type = 'text/html; charset=utf-8') {
   res.writeHead(status, {
@@ -43,19 +50,21 @@ function send(res, status, content, type = 'text/html; charset=utf-8') {
 }
 
 const selectedService = (candidate) => (Object.hasOwn(inquiryOptions, candidate) ? candidate : 'general');
-const page = (title, content, path, description) => layout({ title: `${title} | Zenith Holding`, content, path, description });
+const page = (c, title, content, path, description) => layout({ title: `${title} | Zenith Holding`, content, path, description, c });
 
 async function handleInquiry(req, res, path) {
   const type = req.headers['content-type']?.split(';', 1)[0];
-  const again = (status, title, message, selected = 'general', values = {}) => send(res, status, page(title, inquiryPage(selected, values, message), path));
-  if (type !== 'application/x-www-form-urlencoded') return again(415, 'Unsupported form', 'Use the inquiry form to submit this request.');
+  const c = copyFor(languageFromRequest(req));
+  const { errors } = c.t;
+  const again = (status, title, message, selected = 'general', values = {}) => send(res, status, page(c, title, inquiryPage(c, selected, values, message), path));
+  if (type !== 'application/x-www-form-urlencoded') return again(415, errors.unsupportedTitle, errors.unsupportedMessage);
   let body = '';
   req.setEncoding('utf8');
   for await (const chunk of req.iterator({ destroyOnReturn: false })) {
     body += chunk;
     if (body.length > 24000) {
       req.resume();
-      return again(413, 'Inquiry too large', 'Shorten your message and try again.');
+      return again(413, errors.tooLargeTitle, errors.tooLargeMessage);
     }
   }
   const form = new URLSearchParams(body);
@@ -63,7 +72,7 @@ async function handleInquiry(req, res, path) {
   const values = Object.fromEntries(fields.map((field) => [field, (form.get(field) ?? '').trim()]));
   const selected = selectedService(form.get('service'));
   const valid = values.name && values.name.length <= 120 && values.email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email) && values.message.length >= 10 && values.message.length <= 2000;
-  if (!valid) return again(422, 'Check your inquiry', 'Enter your name, a valid email address, and a message between 10 and 2,000 characters.', selected, values);
+  if (!valid) return again(422, errors.invalidTitle, errors.invalidMessage, selected, values);
   res.writeHead(303, { Location: '/inquire/complete', 'Cache-Control': 'no-store' }).end();
 }
 
@@ -77,7 +86,7 @@ const server = createServer(async (req, res) => {
     }
     if (req.method !== 'GET' && req.method !== 'HEAD') {
       res.setHeader('Allow', path === '/inquire' ? 'GET, HEAD, POST' : 'GET, HEAD');
-      send(res, 405, 'Method not allowed', 'text/plain; charset=utf-8');
+      send(res, 405, copyFor(languageFromRequest(req)).t.errors.methodNotAllowed, 'text/plain; charset=utf-8');
       return;
     }
     if (path === '/particles') {
@@ -89,46 +98,48 @@ const server = createServer(async (req, res) => {
       send(res, 200, await readFile(new URL(`./public${filePath}`, import.meta.url)), staticFiles[path]);
       return;
     }
+    const c = copyFor(languageFromRequest(req));
+    const { t } = c;
     const serviceSlug = /^\/services\/([^/]+)$/.exec(path)?.[1];
     let status = 200;
     let content;
     let title;
     let description;
     if (path === '/services') {
-      title = 'Services';
-      content = servicesPage();
-      description = 'Construction partnerships, business development, building materials, marketing, and partner referrals.';
+      title = t.shared.menu.services;
+      content = servicesPage(c);
+      description = t.meta.directoryDescription;
     } else if (Object.hasOwn(services, serviceSlug)) {
-      title = services[serviceSlug].title;
-      content = servicePage(serviceSlug);
-      description = services[serviceSlug].intro;
+      title = c.services[serviceSlug].title;
+      content = servicePage(c, serviceSlug);
+      description = c.services[serviceSlug].intro;
     } else if (path === '/services/partner-referrals') {
-      title = 'Partner Referrals';
-      content = referralsPage();
-      description = 'Introductions to partners for financing, visa, company setup, and legal support.';
+      title = t.partnerReferrals.title;
+      content = referralsPage(c);
+      description = t.meta.referralsDescription;
     } else if (path === '/about') {
-      title = 'About';
-      content = aboutPage();
+      title = t.shared.menu.about;
+      content = aboutPage(c);
     } else if (path === '/contact') {
-      title = 'Contact';
-      content = contactPage();
+      title = t.shared.menu.contact;
+      content = contactPage(c);
     } else if (path === '/inquire') {
-      title = 'Discuss a Project';
+      title = t.shared.actions.discussProject;
       const selected = selectedService(url.searchParams.get('service'));
-      const topic = referralTopics.find((item) => item.title === url.searchParams.get('topic'))?.title ?? '';
-      content = inquiryPage(selected, { topic });
+      const topic = c.referralTopics.find((item) => item.value === url.searchParams.get('topic'))?.value ?? '';
+      content = inquiryPage(c, selected, { topic });
     } else if (path === '/inquire/complete') {
-      title = 'Demo Complete';
-      content = completePage();
+      title = t.meta.completeTitle;
+      content = completePage(c);
     } else {
       status = 404;
-      title = 'Page Not Found';
-      content = notFoundPage();
+      title = t.notFound.title;
+      content = notFoundPage(c);
     }
-    send(res, status, page(title, content, path, description));
+    send(res, status, page(c, title, content, path, description));
   } catch (error) {
     console.error(error.code ?? error.name);
-    if (!res.headersSent) send(res, 500, 'The page could not be loaded.', 'text/plain; charset=utf-8');
+    if (!res.headersSent) send(res, 500, copyFor(languageFromRequest(req)).t.errors.pageLoadFailed, 'text/plain; charset=utf-8');
   }
 });
 

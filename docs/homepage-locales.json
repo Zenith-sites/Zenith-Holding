@@ -1,0 +1,1277 @@
+{
+  "source": {
+    "revision": "0924d37e7b6f93effe8c8e2abe857a81becf3d22",
+    "path": "public/particles/index.html"
+  },
+  "locales": {
+    "ar": {
+      "direction": "rtl",
+      "meta": {
+        "title": "Zenith Holding | شراكات البناء وتطوير الأعمال ومواد البناء",
+        "description": "تساعد Zenith Holding المستثمرين وشركات الاستثمار على استكشاف شراكات البناء وتطوير أعمالهم وتأمين مواد البناء."
+      },
+      "a11y": {
+        "skipToContent": "انتقل إلى المحتوى",
+        "headerHome": "Zenith Holding، نظرة عامة",
+        "footerHome": "Zenith Holding، العودة إلى النظرة العامة",
+        "chapterNavigation": "أقسام الصفحة الرئيسية",
+        "footerNavigation": "روابط تذييل الصفحة"
+      },
+      "menu": {
+        "home": "الرئيسية",
+        "services": "الخدمات",
+        "partnerReferrals": "الإحالة إلى الشركاء",
+        "about": "من نحن",
+        "contact": "اتصل بنا",
+        "language": "اللغة",
+        "open": "افتح القائمة",
+        "close": "أغلق القائمة",
+        "closeButton": "إغلاق"
+      },
+      "motion": {
+        "pause": "أوقف الحركة مؤقتًا",
+        "play": "شغّل الحركة",
+        "scroll": "مرّر لأسفل"
+      },
+      "actions": {
+        "exploreServices": "استكشف الخدمات",
+        "discussProject": "ناقش مشروعًا",
+        "exploreConstruction": "استكشف شراكات البناء",
+        "exploreBusiness": "استكشف تطوير الأعمال",
+        "exploreMaterials": "استكشف مواد البناء",
+        "explorePartnerReferrals": "استكشف الإحالة إلى الشركاء"
+      },
+      "serviceLabel": "خدماتنا",
+      "chapters": {
+        "overview": {
+          "navLabel": "نظرة عامة",
+          "audience": "للمستثمرين وشركات الاستثمار",
+          "title": [
+            {
+              "text": "خذ "
+            },
+            {
+              "text": "مشروعك",
+              "emphasis": "outline"
+            },
+            {
+              "text": " المقبل خطوة إلى الأمام."
+            }
+          ],
+          "lead": "تساعد Zenith Holding المستثمرين وشركات الاستثمار على استكشاف شراكات البناء وتطوير أعمالهم وتأمين مواد البناء."
+        },
+        "construction": {
+          "navLabel": "البناء",
+          "navAriaLabel": "البناء — شراكات البناء",
+          "navShortLabel": "البناء",
+          "title": "شراكات البناء",
+          "lead": [
+            {
+              "text": "أخبرنا عن "
+            },
+            {
+              "text": "مشروعك الإنشائي",
+              "emphasis": "strong"
+            },
+            {
+              "text": " أو عن الفرصة التي تبحث عنها. يمكننا مناقشة "
+            },
+            {
+              "text": "مرحلة المشروع",
+              "emphasis": "strong"
+            },
+            {
+              "text": " وأهدافك و"
+            },
+            {
+              "text": "الطريقة التي تود المشاركة بها",
+              "emphasis": "strong"
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        "business": {
+          "navLabel": "الأعمال",
+          "navAriaLabel": "الأعمال — تطوير الأعمال",
+          "title": "تطوير الأعمال",
+          "lead": [
+            {
+              "text": "أخبرنا بما تريد تحقيقه، سواء كان "
+            },
+            {
+              "text": "بناء شراكات جديدة",
+              "emphasis": "strong"
+            },
+            {
+              "text": "، أو "
+            },
+            {
+              "text": "تحديد فرص للنمو",
+              "emphasis": "strong"
+            },
+            {
+              "text": "، أو تطوير مبادرة تجارية جديدة."
+            }
+          ]
+        },
+        "materials": {
+          "navLabel": "المواد",
+          "navAriaLabel": "المواد — مواد البناء",
+          "title": "مواد البناء",
+          "lead": [
+            {
+              "text": "هل تبحث عن مواد لمشروع إنشائي؟ شارك معنا "
+            },
+            {
+              "text": "المواصفات",
+              "emphasis": "strong"
+            },
+            {
+              "text": " و"
+            },
+            {
+              "text": "الكميات",
+              "emphasis": "strong"
+            },
+            {
+              "text": " و"
+            },
+            {
+              "text": "متطلبات التسليم",
+              "emphasis": "strong"
+            },
+            {
+              "text": " لبدء استفسار عن التوريد."
+            }
+          ]
+        },
+        "start": {
+          "navLabel": "ابدأ",
+          "navAriaLabel": "ابدأ محادثة",
+          "eyebrow": "ابدأ محادثة",
+          "title": [
+            {
+              "text": "أخبرنا بما "
+            },
+            {
+              "text": "تعمل",
+              "emphasis": "outline"
+            },
+            {
+              "text": " عليه."
+            }
+          ],
+          "lead": [
+            {
+              "text": "قدّم لنا نبذة عن "
+            },
+            {
+              "text": "مشروعك",
+              "emphasis": "strong"
+            },
+            {
+              "text": " أو "
+            },
+            {
+              "text": "هدفك التجاري",
+              "emphasis": "strong"
+            },
+            {
+              "text": " لنحدد نقطة البداية المناسبة."
+            }
+          ],
+          "referralPrompt": "هل تحتاج إلى دعم في التمويل أو التأشيرات أو تأسيس شركة أو المسائل القانونية؟"
+        }
+      },
+      "copyright": "© Zenith Holding"
+    },
+    "zh-Hans": {
+      "direction": "ltr",
+      "meta": {
+        "title": "Zenith Holding | 建筑项目合作、业务拓展与建筑材料",
+        "description": "Zenith Holding 协助投资者和投资机构探索建筑项目合作机会、拓展业务并采购建筑材料。"
+      },
+      "a11y": {
+        "skipToContent": "跳转到内容",
+        "headerHome": "Zenith Holding，概览",
+        "footerHome": "Zenith Holding，返回概览",
+        "chapterNavigation": "首页各部分导航",
+        "footerNavigation": "页脚导航"
+      },
+      "menu": {
+        "home": "首页",
+        "services": "服务",
+        "partnerReferrals": "合作方引荐",
+        "about": "关于我们",
+        "contact": "联系我们",
+        "language": "语言",
+        "open": "打开菜单",
+        "close": "关闭菜单",
+        "closeButton": "关闭"
+      },
+      "motion": {
+        "pause": "暂停动画",
+        "play": "播放动画",
+        "scroll": "向下滚动"
+      },
+      "actions": {
+        "exploreServices": "查看服务",
+        "discussProject": "洽谈项目",
+        "exploreConstruction": "了解建筑项目合作",
+        "exploreBusiness": "了解业务拓展",
+        "exploreMaterials": "了解建筑材料",
+        "explorePartnerReferrals": "了解合作方引荐"
+      },
+      "serviceLabel": "我们的服务",
+      "chapters": {
+        "overview": {
+          "navLabel": "概览",
+          "audience": "面向投资者和投资机构",
+          "title": [
+            {
+              "text": "让您的下一个"
+            },
+            {
+              "text": "项目",
+              "emphasis": "outline"
+            },
+            {
+              "text": "迈出下一步。"
+            }
+          ],
+          "lead": "Zenith Holding 协助投资者和投资机构探索建筑项目合作机会、拓展业务并采购建筑材料。"
+        },
+        "construction": {
+          "navLabel": "建筑合作",
+          "navAriaLabel": "建筑合作 — 建筑项目合作",
+          "navShortLabel": "建筑",
+          "title": "建筑项目合作",
+          "lead": [
+            {
+              "text": "欢迎介绍您的"
+            },
+            {
+              "text": "建筑项目",
+              "emphasis": "strong"
+            },
+            {
+              "text": "，或说明您正在寻找的机会。我们可以讨论"
+            },
+            {
+              "text": "项目所处阶段",
+              "emphasis": "strong"
+            },
+            {
+              "text": "、您的目标和"
+            },
+            {
+              "text": "您希望如何参与",
+              "emphasis": "strong"
+            },
+            {
+              "text": "。"
+            }
+          ]
+        },
+        "business": {
+          "navLabel": "业务",
+          "navAriaLabel": "业务 — 业务拓展",
+          "title": "业务拓展",
+          "lead": [
+            {
+              "text": "欢迎告诉我们您希望实现的目标，比如"
+            },
+            {
+              "text": "建立新的合作关系",
+              "emphasis": "strong"
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "寻找增长机会",
+              "emphasis": "strong"
+            },
+            {
+              "text": "，或推进新的业务计划。"
+            }
+          ]
+        },
+        "materials": {
+          "navLabel": "材料",
+          "navAriaLabel": "材料 — 建筑材料",
+          "title": "建筑材料",
+          "lead": [
+            {
+              "text": "正在为建筑项目寻找材料？请提供"
+            },
+            {
+              "text": "规格",
+              "emphasis": "strong"
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "数量",
+              "emphasis": "strong"
+            },
+            {
+              "text": "和"
+            },
+            {
+              "text": "交付要求",
+              "emphasis": "strong"
+            },
+            {
+              "text": "，以便开始采购咨询。"
+            }
+          ]
+        },
+        "start": {
+          "navLabel": "开始",
+          "navAriaLabel": "开始沟通",
+          "eyebrow": "开始沟通",
+          "title": [
+            {
+              "text": "说说您"
+            },
+            {
+              "text": "正在推进",
+              "emphasis": "outline"
+            },
+            {
+              "text": "的事情。"
+            }
+          ],
+          "lead": [
+            {
+              "text": "请简要介绍您的"
+            },
+            {
+              "text": "项目",
+              "emphasis": "strong"
+            },
+            {
+              "text": "或"
+            },
+            {
+              "text": "业务目标",
+              "emphasis": "strong"
+            },
+            {
+              "text": "，以便我们一起找到合适的切入点。"
+            }
+          ],
+          "referralPrompt": "需要融资、签证、公司设立或法律方面的支持？"
+        }
+      },
+      "copyright": "© Zenith Holding"
+    },
+    "fr": {
+      "direction": "ltr",
+      "meta": {
+        "title": "Zenith Holding | Partenariats de construction, développement commercial et matériaux de construction",
+        "description": "Zenith Holding aide les investisseurs et les sociétés d’investissement à explorer des partenariats de construction, à développer leurs activités et à s’approvisionner en matériaux de construction."
+      },
+      "a11y": {
+        "skipToContent": "Aller au contenu",
+        "headerHome": "Zenith Holding, vue d’ensemble",
+        "footerHome": "Zenith Holding, retour à la vue d’ensemble",
+        "chapterNavigation": "Sections de la page d’accueil",
+        "footerNavigation": "Navigation de pied de page"
+      },
+      "menu": {
+        "home": "Accueil",
+        "services": "Services",
+        "partnerReferrals": "Mise en relation",
+        "about": "À propos",
+        "contact": "Contact",
+        "language": "Langue",
+        "open": "Ouvrir le menu",
+        "close": "Fermer le menu",
+        "closeButton": "Fermer"
+      },
+      "motion": {
+        "pause": "Mettre l’animation en pause",
+        "play": "Lire l’animation",
+        "scroll": "Défiler"
+      },
+      "actions": {
+        "exploreServices": "Découvrir les services",
+        "discussProject": "Parler d’un projet",
+        "exploreConstruction": "Découvrir les partenariats de construction",
+        "exploreBusiness": "Découvrir le développement commercial",
+        "exploreMaterials": "Découvrir les matériaux de construction",
+        "explorePartnerReferrals": "Découvrir la mise en relation"
+      },
+      "serviceLabel": "Nos services",
+      "chapters": {
+        "overview": {
+          "navLabel": "Aperçu",
+          "audience": "Pour les investisseurs et les sociétés d’investissement",
+          "title": [
+            {
+              "text": "Faites avancer votre prochain "
+            },
+            {
+              "text": "projet",
+              "emphasis": "outline"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "lead": "Zenith Holding aide les investisseurs et les sociétés d’investissement à explorer des partenariats de construction, à développer leurs activités et à s’approvisionner en matériaux de construction."
+        },
+        "construction": {
+          "navLabel": "Construction",
+          "navAriaLabel": "Bâtir — Partenariats de construction",
+          "navShortLabel": "Bâtir",
+          "title": "Partenariats de construction",
+          "lead": [
+            {
+              "text": "Parlez-nous de votre "
+            },
+            {
+              "text": "projet de construction",
+              "emphasis": "strong"
+            },
+            {
+              "text": " ou de l’opportunité que vous recherchez. Nous pouvons discuter du "
+            },
+            {
+              "text": "stade du projet",
+              "emphasis": "strong"
+            },
+            {
+              "text": ", de vos objectifs et de "
+            },
+            {
+              "text": "la façon dont vous souhaitez y participer",
+              "emphasis": "strong"
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        "business": {
+          "navLabel": "Développement",
+          "navAriaLabel": "Développement commercial",
+          "title": "Développement commercial",
+          "lead": [
+            {
+              "text": "Dites-nous ce que vous souhaitez accomplir, qu’il s’agisse de "
+            },
+            {
+              "text": "nouer de nouveaux partenariats",
+              "emphasis": "strong"
+            },
+            {
+              "text": ", de "
+            },
+            {
+              "text": "repérer des pistes de croissance",
+              "emphasis": "strong"
+            },
+            {
+              "text": " ou de lancer une nouvelle initiative commerciale."
+            }
+          ]
+        },
+        "materials": {
+          "navLabel": "Matériaux",
+          "navAriaLabel": "Matériaux de construction",
+          "title": "Matériaux de construction",
+          "lead": [
+            {
+              "text": "Vous cherchez des matériaux pour un projet de construction ? Précisez vos "
+            },
+            {
+              "text": "spécifications",
+              "emphasis": "strong"
+            },
+            {
+              "text": ", vos "
+            },
+            {
+              "text": "quantités",
+              "emphasis": "strong"
+            },
+            {
+              "text": " et vos "
+            },
+            {
+              "text": "besoins de livraison",
+              "emphasis": "strong"
+            },
+            {
+              "text": " pour lancer une demande d’approvisionnement."
+            }
+          ]
+        },
+        "start": {
+          "navLabel": "Échanger",
+          "navAriaLabel": "Échanger sur votre projet",
+          "eyebrow": "Commençons à échanger",
+          "title": [
+            {
+              "text": "Sur quoi "
+            },
+            {
+              "text": "travaillez",
+              "emphasis": "outline"
+            },
+            {
+              "text": "-vous ?"
+            }
+          ],
+          "lead": [
+            {
+              "text": "Présentez-nous brièvement votre "
+            },
+            {
+              "text": "projet",
+              "emphasis": "strong"
+            },
+            {
+              "text": " ou votre "
+            },
+            {
+              "text": "objectif commercial",
+              "emphasis": "strong"
+            },
+            {
+              "text": " pour que nous puissions trouver le bon point de départ."
+            }
+          ],
+          "referralPrompt": "Besoin d’aide pour le financement, les visas, la création d’entreprise ou une question juridique ?"
+        }
+      },
+      "copyright": "© Zenith Holding"
+    },
+    "hi": {
+      "direction": "ltr",
+      "meta": {
+        "title": "Zenith Holding | निर्माण में साझेदारी, व्यवसाय विकास और निर्माण सामग्री",
+        "description": "Zenith Holding निवेशकों और निवेश कंपनियों को निर्माण में साझेदारी के अवसर तलाशने, अपना व्यवसाय बढ़ाने और निर्माण सामग्री जुटाने में मदद करती है।"
+      },
+      "a11y": {
+        "skipToContent": "मुख्य सामग्री पर जाएँ",
+        "headerHome": "Zenith Holding, परिचय",
+        "footerHome": "Zenith Holding, परिचय पर लौटें",
+        "chapterNavigation": "मुख्य पृष्ठ के अनुभाग",
+        "footerNavigation": "पृष्ठ के निचले हिस्से की नेविगेशन"
+      },
+      "menu": {
+        "home": "मुख्य पृष्ठ",
+        "services": "सेवाएँ",
+        "partnerReferrals": "साझेदारों से परिचय",
+        "about": "हमारे बारे में",
+        "contact": "संपर्क",
+        "language": "भाषा",
+        "open": "मेनू खोलें",
+        "close": "मेनू बंद करें",
+        "closeButton": "बंद करें"
+      },
+      "motion": {
+        "pause": "एनीमेशन रोकें",
+        "play": "एनीमेशन चलाएँ",
+        "scroll": "नीचे स्क्रॉल करें"
+      },
+      "actions": {
+        "exploreServices": "सेवाएँ देखें",
+        "discussProject": "परियोजना पर बात करें",
+        "exploreConstruction": "निर्माण साझेदारी के बारे में जानें",
+        "exploreBusiness": "व्यवसाय विकास के बारे में जानें",
+        "exploreMaterials": "निर्माण सामग्री के बारे में जानें",
+        "explorePartnerReferrals": "साझेदारों से परिचय के बारे में जानें"
+      },
+      "serviceLabel": "हमारी सेवाएँ",
+      "chapters": {
+        "overview": {
+          "navLabel": "परिचय",
+          "audience": "निवेशकों और निवेश कंपनियों के लिए",
+          "title": [
+            {
+              "text": "अपनी अगली "
+            },
+            {
+              "text": "परियोजना",
+              "emphasis": "outline"
+            },
+            {
+              "text": " को आगे बढ़ाएँ।"
+            }
+          ],
+          "lead": "Zenith Holding निवेशकों और निवेश कंपनियों को निर्माण में साझेदारी के अवसर तलाशने, अपना व्यवसाय बढ़ाने और निर्माण सामग्री जुटाने में मदद करती है।"
+        },
+        "construction": {
+          "navLabel": "निर्माण",
+          "navAriaLabel": "निर्माण में साझेदारी",
+          "navShortLabel": "निर्माण",
+          "title": "निर्माण में साझेदारी",
+          "lead": [
+            {
+              "text": "हमें अपनी "
+            },
+            {
+              "text": "निर्माण परियोजना",
+              "emphasis": "strong"
+            },
+            {
+              "text": " या उस अवसर के बारे में बताएँ जिसकी आप तलाश में हैं। हम "
+            },
+            {
+              "text": "परियोजना के चरण",
+              "emphasis": "strong"
+            },
+            {
+              "text": ", आपके लक्ष्यों और "
+            },
+            {
+              "text": "आप किस तरह भाग लेना चाहते हैं",
+              "emphasis": "strong"
+            },
+            {
+              "text": ", इस पर बात कर सकते हैं।"
+            }
+          ]
+        },
+        "business": {
+          "navLabel": "व्यवसाय",
+          "navAriaLabel": "व्यवसाय विकास",
+          "title": "व्यवसाय विकास",
+          "lead": [
+            {
+              "text": "बताएँ कि आप क्या हासिल करना चाहते हैं, चाहे वह "
+            },
+            {
+              "text": "नई साझेदारियाँ बनाना",
+              "emphasis": "strong"
+            },
+            {
+              "text": " हो, "
+            },
+            {
+              "text": "विकास के अवसर पहचानना",
+              "emphasis": "strong"
+            },
+            {
+              "text": " हो या कोई नई व्यावसायिक पहल आगे बढ़ाना हो।"
+            }
+          ]
+        },
+        "materials": {
+          "navLabel": "सामग्री",
+          "navAriaLabel": "निर्माण सामग्री",
+          "title": "निर्माण सामग्री",
+          "lead": [
+            {
+              "text": "क्या आप किसी निर्माण परियोजना के लिए सामग्री ढूँढ रहे हैं? खरीद संबंधी पूछताछ शुरू करने के लिए "
+            },
+            {
+              "text": "तकनीकी विवरण",
+              "emphasis": "strong"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "मात्रा",
+              "emphasis": "strong"
+            },
+            {
+              "text": " और "
+            },
+            {
+              "text": "डिलीवरी की ज़रूरतें",
+              "emphasis": "strong"
+            },
+            {
+              "text": " बताएँ।"
+            }
+          ]
+        },
+        "start": {
+          "navLabel": "शुरुआत",
+          "navAriaLabel": "शुरुआत — बातचीत शुरू करें",
+          "eyebrow": "बातचीत शुरू करें",
+          "title": [
+            {
+              "text": "बताएँ कि आप "
+            },
+            {
+              "text": "किस काम",
+              "emphasis": "outline"
+            },
+            {
+              "text": " में लगे हैं।"
+            }
+          ],
+          "lead": [
+            {
+              "text": "अपनी "
+            },
+            {
+              "text": "परियोजना",
+              "emphasis": "strong"
+            },
+            {
+              "text": " या अपने "
+            },
+            {
+              "text": "व्यावसायिक लक्ष्य",
+              "emphasis": "strong"
+            },
+            {
+              "text": " का संक्षिप्त परिचय दें, ताकि हम शुरुआत का सही रास्ता तय कर सकें।"
+            }
+          ],
+          "referralPrompt": "क्या वित्तपोषण, वीज़ा, कंपनी शुरू करने या कानूनी मामलों में मदद चाहिए?"
+        }
+      },
+      "copyright": "© Zenith Holding"
+    },
+    "ja": {
+      "direction": "ltr",
+      "meta": {
+        "title": "Zenith Holding | 建設事業の協業・事業開発・建設資材",
+        "description": "Zenith Holdingは、投資家や投資会社の建設事業での協業、事業開発、建設資材の調達を支援します。"
+      },
+      "a11y": {
+        "skipToContent": "本文へ移動",
+        "headerHome": "Zenith Holding、概要",
+        "footerHome": "Zenith Holding、概要に戻る",
+        "chapterNavigation": "ホームページのセクション",
+        "footerNavigation": "フッターナビゲーション"
+      },
+      "menu": {
+        "home": "ホーム",
+        "services": "サービス",
+        "partnerReferrals": "パートナー紹介",
+        "about": "会社概要",
+        "contact": "お問い合わせ",
+        "language": "言語",
+        "open": "メニューを開く",
+        "close": "メニューを閉じる",
+        "closeButton": "閉じる"
+      },
+      "motion": {
+        "pause": "アニメーションを一時停止",
+        "play": "アニメーションを再生",
+        "scroll": "スクロール"
+      },
+      "actions": {
+        "exploreServices": "サービスを見る",
+        "discussProject": "プロジェクトについて相談する",
+        "exploreConstruction": "建設事業の協業を見る",
+        "exploreBusiness": "事業開発を見る",
+        "exploreMaterials": "建設資材を見る",
+        "explorePartnerReferrals": "パートナー紹介を見る"
+      },
+      "serviceLabel": "サービス",
+      "chapters": {
+        "overview": {
+          "navLabel": "概要",
+          "audience": "投資家および投資会社の皆さまへ",
+          "title": [
+            {
+              "text": "次の"
+            },
+            {
+              "text": "プロジェクト",
+              "emphasis": "outline"
+            },
+            {
+              "text": "を、一歩前へ。"
+            }
+          ],
+          "lead": "Zenith Holdingは、投資家や投資会社の建設事業での協業、事業開発、建設資材の調達を支援します。"
+        },
+        "construction": {
+          "navLabel": "建設協業",
+          "navAriaLabel": "建設 — 建設事業の協業",
+          "navShortLabel": "建設",
+          "title": "建設事業の協業",
+          "lead": [
+            {
+              "text": "お持ちの"
+            },
+            {
+              "text": "建設プロジェクト",
+              "emphasis": "strong"
+            },
+            {
+              "text": "や、お探しの事業機会についてお聞かせください。"
+            },
+            {
+              "text": "プロジェクトの進捗段階",
+              "emphasis": "strong"
+            },
+            {
+              "text": "や目標、"
+            },
+            {
+              "text": "どのように関わりたいか",
+              "emphasis": "strong"
+            },
+            {
+              "text": "をお伺いします。"
+            }
+          ]
+        },
+        "business": {
+          "navLabel": "事業開発",
+          "navAriaLabel": "事業開発",
+          "title": "事業開発",
+          "lead": [
+            {
+              "text": "新たな提携関係の構築",
+              "emphasis": "strong"
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "成長機会の発掘",
+              "emphasis": "strong"
+            },
+            {
+              "text": "、新しい事業の立ち上げなど、実現したいことをお聞かせください。"
+            }
+          ]
+        },
+        "materials": {
+          "navLabel": "資材",
+          "navAriaLabel": "資材 — 建設資材",
+          "title": "建設資材",
+          "lead": [
+            {
+              "text": "建設プロジェクトに必要な資材をお探しですか。"
+            },
+            {
+              "text": "仕様",
+              "emphasis": "strong"
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "数量",
+              "emphasis": "strong"
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "納品条件",
+              "emphasis": "strong"
+            },
+            {
+              "text": "をお知らせいただければ、資材調達のご相談を始められます。"
+            }
+          ]
+        },
+        "start": {
+          "navLabel": "相談",
+          "navAriaLabel": "相談を始める",
+          "eyebrow": "ご相談を始める",
+          "title": [
+            {
+              "text": "取り組んでいること",
+              "emphasis": "outline"
+            },
+            {
+              "text": "をお聞かせください。"
+            }
+          ],
+          "lead": [
+            {
+              "text": "プロジェクト",
+              "emphasis": "strong"
+            },
+            {
+              "text": "や"
+            },
+            {
+              "text": "事業目標",
+              "emphasis": "strong"
+            },
+            {
+              "text": "の概要をお聞かせください。何から始めるとよいか、一緒に考えます。"
+            }
+          ],
+          "referralPrompt": "資金調達、ビザ、会社設立、法務について支援が必要ですか。"
+        }
+      },
+      "copyright": "© Zenith Holding"
+    },
+    "fa": {
+      "direction": "rtl",
+      "meta": {
+        "title": "Zenith Holding | مشارکت در ساخت، توسعه کسب‌وکار و مصالح ساختمانی",
+        "description": "Zenith Holding به سرمایه‌گذاران و شرکت‌های سرمایه‌گذاری کمک می‌کند فرصت‌های مشارکت در ساخت را بررسی کنند، کسب‌وکارشان را توسعه دهند و مصالح ساختمانی موردنیازشان را تأمین کنند."
+      },
+      "a11y": {
+        "skipToContent": "رفتن به محتوای اصلی",
+        "headerHome": "Zenith Holding، معرفی",
+        "footerHome": "Zenith Holding، بازگشت به معرفی",
+        "chapterNavigation": "بخش‌های صفحه اصلی",
+        "footerNavigation": "پیوندهای پایین صفحه"
+      },
+      "menu": {
+        "home": "صفحه اصلی",
+        "services": "خدمات",
+        "partnerReferrals": "معرفی به شرکا",
+        "about": "درباره ما",
+        "contact": "تماس",
+        "language": "زبان",
+        "open": "باز کردن منو",
+        "close": "بستن منو",
+        "closeButton": "بستن"
+      },
+      "motion": {
+        "pause": "توقف موقت حرکت",
+        "play": "پخش حرکت",
+        "scroll": "پیمایش به پایین"
+      },
+      "actions": {
+        "exploreServices": "مشاهده خدمات",
+        "discussProject": "گفت‌وگو درباره پروژه",
+        "exploreConstruction": "مشاهده مشارکت در ساخت",
+        "exploreBusiness": "مشاهده توسعه کسب‌وکار",
+        "exploreMaterials": "مشاهده مصالح ساختمانی",
+        "explorePartnerReferrals": "مشاهده خدمات معرفی به شرکا"
+      },
+      "serviceLabel": "خدمات ما",
+      "chapters": {
+        "overview": {
+          "navLabel": "معرفی",
+          "audience": "برای سرمایه‌گذاران و شرکت‌های سرمایه‌گذاری",
+          "title": [
+            {
+              "text": "پروژه",
+              "emphasis": "outline"
+            },
+            {
+              "text": " بعدی‌تان را یک قدم جلو ببرید."
+            }
+          ],
+          "lead": "Zenith Holding به سرمایه‌گذاران و شرکت‌های سرمایه‌گذاری کمک می‌کند فرصت‌های مشارکت در ساخت را بررسی کنند، کسب‌وکارشان را توسعه دهند و مصالح ساختمانی موردنیازشان را تأمین کنند."
+        },
+        "construction": {
+          "navLabel": "ساخت‌وساز",
+          "navAriaLabel": "ساخت — مشارکت در ساخت",
+          "navShortLabel": "ساخت",
+          "title": "مشارکت در ساخت",
+          "lead": [
+            {
+              "text": "از "
+            },
+            {
+              "text": "پروژه ساختمانی‌تان",
+              "emphasis": "strong"
+            },
+            {
+              "text": " یا فرصتی که دنبالش هستید بگویید. می‌توانیم درباره "
+            },
+            {
+              "text": "مرحله پروژه",
+              "emphasis": "strong"
+            },
+            {
+              "text": "، هدف‌ها و "
+            },
+            {
+              "text": "نحوه مشارکت مدنظرتان",
+              "emphasis": "strong"
+            },
+            {
+              "text": " گفت‌وگو کنیم."
+            }
+          ]
+        },
+        "business": {
+          "navLabel": "کسب‌وکار",
+          "navAriaLabel": "کسب‌وکار — توسعه کسب‌وکار",
+          "title": "توسعه کسب‌وکار",
+          "lead": [
+            {
+              "text": "بگویید چه هدفی دارید، از "
+            },
+            {
+              "text": "ایجاد همکاری‌های تازه",
+              "emphasis": "strong"
+            },
+            {
+              "text": " و "
+            },
+            {
+              "text": "شناسایی فرصت‌های رشد",
+              "emphasis": "strong"
+            },
+            {
+              "text": " گرفته تا پیش بردن یک طرح کسب‌وکار جدید."
+            }
+          ]
+        },
+        "materials": {
+          "navLabel": "مصالح",
+          "navAriaLabel": "مصالح ساختمانی",
+          "title": "مصالح ساختمانی",
+          "lead": [
+            {
+              "text": "برای پروژه ساختمانی‌تان به مصالح نیاز دارید؟ برای شروع استعلام تأمین، "
+            },
+            {
+              "text": "مشخصات",
+              "emphasis": "strong"
+            },
+            {
+              "text": "، "
+            },
+            {
+              "text": "مقدار",
+              "emphasis": "strong"
+            },
+            {
+              "text": " و "
+            },
+            {
+              "text": "شرایط تحویل",
+              "emphasis": "strong"
+            },
+            {
+              "text": " را با ما در میان بگذارید."
+            }
+          ]
+        },
+        "start": {
+          "navLabel": "گفت‌وگو",
+          "navAriaLabel": "شروع گفت‌وگو",
+          "eyebrow": "شروع گفت‌وگو",
+          "title": [
+            {
+              "text": "بگویید روی چه چیزی "
+            },
+            {
+              "text": "کار می‌کنید",
+              "emphasis": "outline"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "lead": [
+            {
+              "text": "توضیح کوتاهی درباره "
+            },
+            {
+              "text": "پروژه",
+              "emphasis": "strong"
+            },
+            {
+              "text": " یا "
+            },
+            {
+              "text": "هدف کسب‌وکارتان",
+              "emphasis": "strong"
+            },
+            {
+              "text": " بدهید تا نقطه شروع مناسبی پیدا کنیم."
+            }
+          ],
+          "referralPrompt": "برای تأمین مالی، ویزا، ثبت شرکت یا امور حقوقی به کمک نیاز دارید؟"
+        }
+      },
+      "copyright": "© Zenith Holding"
+    },
+    "ru": {
+      "direction": "ltr",
+      "meta": {
+        "title": "Zenith Holding | Партнёрство в строительстве, развитие бизнеса и строительные материалы",
+        "description": "Zenith Holding помогает инвесторам и инвестиционным компаниям искать возможности для партнёрства в строительстве, развивать бизнес и подбирать строительные материалы."
+      },
+      "a11y": {
+        "skipToContent": "Перейти к содержанию",
+        "headerHome": "Zenith Holding, обзор",
+        "footerHome": "Zenith Holding, вернуться к обзору",
+        "chapterNavigation": "Разделы главной страницы",
+        "footerNavigation": "Навигация внизу страницы"
+      },
+      "menu": {
+        "home": "Главная",
+        "services": "Услуги",
+        "partnerReferrals": "Знакомство с партнёрами",
+        "about": "О компании",
+        "contact": "Контакты",
+        "language": "Язык",
+        "open": "Открыть меню",
+        "close": "Закрыть меню",
+        "closeButton": "Закрыть"
+      },
+      "motion": {
+        "pause": "Приостановить анимацию",
+        "play": "Воспроизвести анимацию",
+        "scroll": "Листайте вниз"
+      },
+      "actions": {
+        "exploreServices": "Посмотреть услуги",
+        "discussProject": "Обсудить проект",
+        "exploreConstruction": "Узнать о партнёрстве в строительстве",
+        "exploreBusiness": "Узнать о развитии бизнеса",
+        "exploreMaterials": "Узнать о строительных материалах",
+        "explorePartnerReferrals": "Как обратиться к партнёрам"
+      },
+      "serviceLabel": "Наши услуги",
+      "chapters": {
+        "overview": {
+          "navLabel": "Обзор",
+          "audience": "Для инвесторов и инвестиционных компаний",
+          "title": [
+            {
+              "text": "Сделайте следующий шаг в своём "
+            },
+            {
+              "text": "проекте",
+              "emphasis": "outline"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "lead": "Zenith Holding помогает инвесторам и инвестиционным компаниям искать возможности для партнёрства в строительстве, развивать бизнес и подбирать строительные материалы."
+        },
+        "construction": {
+          "navLabel": "Строительство",
+          "navAriaLabel": "Стройка — партнёрство в строительстве",
+          "navShortLabel": "Стройка",
+          "title": "Партнёрство в строительстве",
+          "lead": [
+            {
+              "text": "Расскажите о вашем "
+            },
+            {
+              "text": "строительном проекте",
+              "emphasis": "strong"
+            },
+            {
+              "text": " или о том, какую возможность вы ищете. Обсудим "
+            },
+            {
+              "text": "стадию проекта",
+              "emphasis": "strong"
+            },
+            {
+              "text": ", ваши цели и "
+            },
+            {
+              "text": "формат участия, который вам подходит",
+              "emphasis": "strong"
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        "business": {
+          "navLabel": "Бизнес",
+          "navAriaLabel": "Бизнес — развитие бизнеса",
+          "title": "Развитие бизнеса",
+          "lead": [
+            {
+              "text": "Расскажите, чего вы хотите достичь: "
+            },
+            {
+              "text": "наладить новые партнёрства",
+              "emphasis": "strong"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "найти возможности для роста",
+              "emphasis": "strong"
+            },
+            {
+              "text": " или развить новую бизнес-инициативу."
+            }
+          ]
+        },
+        "materials": {
+          "navLabel": "Материалы",
+          "navAriaLabel": "Строительные материалы",
+          "title": "Строительные материалы",
+          "lead": [
+            {
+              "text": "Ищете материалы для строительного проекта? Укажите "
+            },
+            {
+              "text": "спецификации",
+              "emphasis": "strong"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "необходимое количество",
+              "emphasis": "strong"
+            },
+            {
+              "text": " и "
+            },
+            {
+              "text": "требования к доставке",
+              "emphasis": "strong"
+            },
+            {
+              "text": ", чтобы начать обсуждение поставки."
+            }
+          ]
+        },
+        "start": {
+          "navLabel": "Связаться",
+          "navAriaLabel": "Связаться и начать обсуждение",
+          "eyebrow": "Начнём обсуждение",
+          "title": [
+            {
+              "text": "Расскажите, над чем вы "
+            },
+            {
+              "text": "работаете",
+              "emphasis": "outline"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "lead": [
+            {
+              "text": "Кратко опишите ваш "
+            },
+            {
+              "text": "проект",
+              "emphasis": "strong"
+            },
+            {
+              "text": " или "
+            },
+            {
+              "text": "бизнес-цель",
+              "emphasis": "strong"
+            },
+            {
+              "text": ", чтобы мы могли определить, с чего начать."
+            }
+          ],
+          "referralPrompt": "Нужна поддержка с финансированием, визами, регистрацией компании или юридическими вопросами?"
+        }
+      },
+      "copyright": "© Zenith Holding"
+    }
+  }
+}

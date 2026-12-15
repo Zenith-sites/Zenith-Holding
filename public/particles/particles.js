@@ -1,5 +1,6 @@
 import { initCursor, initMenu, interceptPageLinks, takeArrival } from '/shared/ui.js';
 import { chooseLanguage, storedLanguage } from '/particles/language.js';
+import { applyLocale } from '/particles/locale.js';
 import { WebGLRenderer, Scene, PerspectiveCamera, BufferGeometry, BufferAttribute, Points, ShaderMaterial, AdditiveBlending, Group, Vector3 } from '/vendor/three/three.js';
 
 const root = document.documentElement;
@@ -511,7 +512,7 @@ function start() {
   scene.add(starPoints);
 
   /* ----- Layout: the form sits beside the copy on wide screens and above it on narrow ones. ----- */
-  const placements = scenes.map((el) => (el.dataset.copy === 'left' ? 1 : -1));
+  const placements = scenes.map((el) => (el.dataset.copy === 'left' ? 1 : -1)); /* flipped for right-to-left pages, where the copy sits on the other side */
   const view = { x: [], y: [], scale: [] };
   function layout() {
     const width = innerWidth;
@@ -530,7 +531,7 @@ function start() {
         view.y[k] = (0.5 - (top + bottom) / 2 / height) * visibleHeight;
         view.scale[k] = Math.max(0.3, Math.min(0.72, (visibleWidth * 0.9) / 5.6, (((bottom - top) / height) * visibleHeight) / 5.2));
       } else {
-        view.x[k] = placements[k] * visibleWidth * 0.2;
+        view.x[k] = placements[k] * (root.dir === 'rtl' ? -1 : 1) * visibleWidth * 0.2;
         view.y[k] = 0;
         view.scale[k] = Math.min(1.0, (visibleWidth * 0.46) / 5.6, visibleHeight / 5.6);
       }
@@ -635,7 +636,7 @@ function start() {
   function setPaused(value) {
     paused = value;
     motionButton.setAttribute('aria-pressed', String(value));
-    motionLabel.textContent = value ? 'Play motion' : 'Pause motion';
+    motionLabel.textContent = value ? (motionButton.dataset.labelPlay || 'Play motion') : (motionButton.dataset.labelPause || 'Pause motion');
     motionButton.title = motionLabel.textContent;
     if (value) { cancelAnimationFrame(frame); frame = 0; renderFrame(0); } else wake();
   }
@@ -820,7 +821,7 @@ initMenu();
 
 const loader = document.querySelector('#loader');
 const language = document.querySelector('#language');
-const inertTargets = [...document.querySelectorAll('.header, .chapters, main')];
+const inertTargets = [...document.querySelectorAll('.header, .chapters, main, .skip, .motion')];
 
 function setInert(value) {
   inertTargets.forEach((el) => el.toggleAttribute('inert', value));
@@ -896,9 +897,12 @@ function playOpening(t) {
   if (header) rise(header, 'translateY(-40px)', t.header, 800);
 }
 
+let afterEntry = null; /* what to do once the page can be used, for keyboard visitors who just picked a language */
 function finishLoading(t = OPENING.full) {
   root.classList.remove('loading');
   setInert(false);
+  afterEntry?.();
+  afterEntry = null;
   if (quiet() || !renderer) { intro = 0; return; }
   playOpening(t);
   const t0 = performance.now();
@@ -969,15 +973,17 @@ function startLeave(duration) {
 const languageToast = document.querySelector('#lang-toast');
 let toastTimer = 0;
 let reopening = false;
+const languageNote = () => ''; /* every page follows the language now, so there is nothing extra to say */
 async function reopenLanguage() {
   if (reopening || !language) return;
   reopening = true;
   setInert(true);
-  const chosen = await chooseLanguage(language, { still: quiet() });
+  const chosen = await chooseLanguage(language, { still: quiet(), onPick: (picked) => applyLocale(picked.code) });
   setInert(false);
   reopening = false;
+  if (chosen.viaKeyboard) document.querySelector('.menu-toggle')?.focus({ preventScroll: true }); /* back to a visible control */
   if (languageToast) {
-    languageToast.textContent = chosen.ready ? `${chosen.name} selected.` : `${chosen.english} is coming soon. For now the site continues in English.`;
+    languageToast.textContent = languageNote(chosen) || `${chosen.name} selected.`;
     languageToast.dataset.show = '';
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => { delete languageToast.dataset.show; }, 3200);
@@ -1012,15 +1018,22 @@ function hideLoader() {
 
 async function enter() {
   let note = '';
+  let viaKeyboard = false;
   if (wantsLanguage) {
     setInert(true);
-    const chosen = await chooseLanguage(language, { still: quiet() });
+    const chosen = await chooseLanguage(language, { still: quiet(), onPick: (picked) => applyLocale(picked.code) });
     if (location.search) history.replaceState(null, '', location.pathname + location.hash);
-    if (!chosen.ready) note = `${chosen.english} is coming soon. For now the site continues in English.`;
+    note = languageNote(chosen);
+    viaKeyboard = chosen.viaKeyboard;
+  } else {
+    await applyLocale(storedLanguage()?.code ?? 'en'); /* before anything shows, so the English never flashes */
   }
+  if (viaKeyboard) afterEntry = () => document.querySelector('#overview-title')?.focus({ preventScroll: true });
   if (!loader || quiet() || !renderer) {
     hideLoader();
     setInert(false);
+    afterEntry?.();
+    afterEntry = null;
     intro = 0;
   } else if (!wantsLanguage && (arrivedFromPage || toChapter)) {
     hideLoader();

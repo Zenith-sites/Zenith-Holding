@@ -121,3 +121,35 @@ html:not(.has-cursor) .cursor-dot, html:not(.has-cursor) .cursor-disc { display:
   .roll-a, .roll-b { transition: none; }
   .menu-list li, .menu[data-open] .menu-list li { transition: opacity .01s; transform: none; }
 }
+
+/* ---------- Other languages (home page and inner pages) ----------
+   Right to left: grid and flex layouts mirror on their own; these fix the physical values above. */
+html[dir='rtl'] .header-actions { margin-left: 0; margin-right: auto; }
+html[dir='rtl'] .action { text-align: right; }
+@media (min-width: 901px) {
+  html[dir='rtl'] .menu-list { right: auto; left: 0; }
+}
+html[dir='rtl'] .menu-list, html[dir='rtl'] .menu-list a, html[dir='rtl'] .menu-list button { text-align: left; }
+html[dir='rtl'] .menu-list a, html[dir='rtl'] .menu-list button { transition: padding-left .25s var(--ease), color .2s; }
+html[dir='rtl'] .menu-list a:hover, html[dir='rtl'] .menu-list a:focus-visible, html[dir='rtl'] .menu-list button:hover, html[dir='rtl'] .menu-list button:focus-visible { padding-right: 0; padding-left: 16px; }
+
+/* Fonts. The brand faces have no Arabic, Devanagari, Chinese, Japanese or Cyrillic glyphs, so those languages use another
+   face. Persian uses Estedad (SIL OFL, self-hosted, Arabic-script glyphs only, so Latin names stay in Instrument); the rest use the
+   system fonts of each script. */
+@font-face { font-family: Estedad; src: url('/fonts/estedad-400.woff2') format('woff2'); font-weight: 400 600; font-display: swap; unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC; }
+@font-face { font-family: Estedad; src: url('/fonts/estedad-700.woff2') format('woff2'); font-weight: 700; font-display: swap; unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC; }
+html:lang(ar) { --display: 'Segoe UI', Tahoma, 'Geeza Pro', 'Noto Sans Arabic', 'Noto Naskh Arabic', Dubai, sans-serif; font-family: Instrument, var(--display); }
+html:lang(fa) { --display: Estedad, Tahoma, 'Segoe UI', 'Geeza Pro', 'Noto Sans Arabic', sans-serif; font-family: Estedad, Instrument, var(--display); }
+html:lang(hi) { --display: 'Nirmala UI', 'Kohinoor Devanagari', 'Noto Sans Devanagari', Mangal, sans-serif; font-family: Instrument, var(--display); }
+html:lang(ja) { --display: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', Meiryo, 'Noto Sans CJK JP', 'Noto Sans JP', sans-serif; font-family: Instrument, var(--display); }
+html:lang(zh-Hans) { --display: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif; font-family: Instrument, var(--display); }
+html:lang(ru) { --display: 'Roboto Condensed', 'Arial Narrow', Oswald, 'Helvetica Neue', Arial, sans-serif; }
+/* Letter-spacing and capitals break joined Arabic and Devanagari and mean little in Chinese and Japanese; the lines are taller so
+   marks above and below the line are not clipped. */
+html:is(:lang(ar), :lang(fa), :lang(hi), :lang(ja), :lang(zh-Hans)) :is(h1, h2, h3, .eyebrow, .scroll-hint, label, .row-title, .row-title small) { letter-spacing: 0; text-transform: none; }
+html:is(:lang(ar), :lang(fa), :lang(hi), :lang(ja), :lang(zh-Hans)) :is(h1, h2, .row-title) { line-height: 1.25; }
+html:is(:lang(ar), :lang(fa), :lang(hi)) :is(.lead, .body, .row-text, .steps p, .checks li, .group-head p, .band p, .form-note, .field-hint) { line-height: 1.8; }
+/* The Japanese header action is too long to sit beside the logo and menu on the narrowest phones; the same action is in the page. */
+@media (max-width: 400px) {
+  html:lang(ja) .header-link { display: none; }
+}
