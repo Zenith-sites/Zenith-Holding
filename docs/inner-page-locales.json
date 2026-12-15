@@ -1,0 +1,1812 @@
+{
+  "source": {
+    "revision": "0924d37e7b6f93effe8c8e2abe857a81becf3d22",
+    "paths": [
+      "content.mjs",
+      "render.mjs",
+      "server.mjs",
+      "public/shared/ui.js"
+    ]
+  },
+  "locales": {
+    "ar": {
+      "direction": "rtl",
+      "shared": {
+        "skipToContent": "انتقل إلى المحتوى",
+        "logoHome": "Zenith Holding · الرئيسية",
+        "footerNavigation": "روابط تذييل الصفحة",
+        "menu": {
+          "home": "الرئيسية",
+          "services": "الخدمات",
+          "partnerReferrals": "الإحالة إلى الشركاء",
+          "about": "من نحن",
+          "contact": "اتصل بنا",
+          "language": "اللغة",
+          "open": "افتح القائمة",
+          "close": "أغلق القائمة",
+          "closeButton": "إغلاق"
+        },
+        "actions": {
+          "discussProject": "ناقش مشروعًا",
+          "exploreServices": "استكشف الخدمات"
+        },
+        "copyright": "© Zenith Holding"
+      },
+      "meta": {
+        "defaultDescription": "شراكات البناء وتطوير الأعمال ومواد البناء للمستثمرين وشركات الاستثمار.",
+        "directoryDescription": "شراكات البناء وتطوير الأعمال ومواد البناء والتسويق والإحالة إلى الشركاء.",
+        "referralsDescription": "الإحالة إلى شركاء في التمويل والتأشيرات وتأسيس الشركات والدعم القانوني.",
+        "completeTitle": "اكتمل اختبار نموذج الاستفسار"
+      },
+      "directory": {
+        "title": "خدماتنا",
+        "lead": "شراكات البناء وتطوير الأعمال ومواد البناء هي خدماتنا الأساسية. نوفر أيضاً التسويق والإحالة إلى الشركاء.",
+        "coreTitle": "الخدمات الأساسية",
+        "coreText": "ثلاث طرق لبدء العمل مع Zenith Holding.",
+        "extraTitle": "خدمات إضافية",
+        "extraText": "دعم يتكامل مع مشروعك أو خطة عملك.",
+        "finalTitle": "هل تحتاج إلى مساعدة في تحديد نقطة البداية؟",
+        "finalText": "أخبرنا قليلاً عن مشروعك أو هدفك لنرشدك إلى المسار المناسب."
+      },
+      "servicePage": {
+        "coreService": "خدمة أساسية",
+        "allServices": "جميع الخدمات",
+        "startConversation": "ابدأ محادثة",
+        "howItWorks": "خطوات العمل",
+        "whatToShare": "ما المعلومات التي يمكنك مشاركتها؟",
+        "moreServices": "خدمات أخرى",
+        "readyToStart": "هل أنت مستعد للبدء؟"
+      },
+      "services": {
+        "construction-partnerships": {
+          "title": "شراكات البناء",
+          "summary": "شارك في مشاريع البناء، بدءاً من تحديد الفرصة وحتى الاتفاق على صيغة الشراكة.",
+          "intro": "استكشف سبل المشاركة في مشاريع البناء، بدءاً من تحديد الفرصة وحتى مناقشة صيغة الشراكة.",
+          "details": "أخبرنا بمرحلة المشروع وما تريد تحقيقه والدور الذي ترغب فيه. يمكننا البدء بمناقشة الفرصة وأولوياتك وما يمكن لكل طرف تقديمه.",
+          "who": "للمستثمرين وشركات الاستثمار الراغبين في المشاركة في مشاريع البناء، وللأفراد الذين لديهم مشروع.",
+          "steps": [
+            [
+              "عرّفنا بالفرصة",
+              "أخبرنا عن المشروع ومرحلته وما تبحث عنه."
+            ],
+            [
+              "ناقش مدى ملاءمة التعاون",
+              "نناقش أولوياتك والدور الذي ترغب فيه وما يمكن لكل طرف تقديمه."
+            ],
+            [
+              "اتفق على الخطوة التالية",
+              "نحدد معاً ما يستحق الدراسة ومن ينبغي إشراكه."
+            ]
+          ],
+          "share": [
+            "المشروع وموقعه",
+            "المرحلة الحالية للمشروع",
+            "نوع المشاركة التي تفكر فيها",
+            "التوقيت وأي قيود"
+          ],
+          "action": "ناقش شراكة في البناء",
+          "prompt": "مرحلة المشروع وأهدافك ونوع المشاركة التي تفكر فيها"
+        },
+        "business-development": {
+          "title": "تطوير الأعمال",
+          "summary": "حدّد فرص النمو، وابنِ شراكات جديدة، وطوّر مبادرتك التجارية المقبلة.",
+          "intro": "حدّد فرص النمو، وابنِ شراكات جديدة، وطوّر مبادرتك التجارية المقبلة.",
+          "details": "شاركنا أولويات شركتك والفرص التي تستكشفها. يمكننا مناقشة العلاقات والموارد والقرارات التي قد تساعدك على التقدم.",
+          "who": "للشركات وشركات الاستثمار التي لديها هدف للنمو أو مبادرة جديدة أو شراكة تسعى إلى بنائها.",
+          "steps": [
+            [
+              "أخبرنا بهدفك",
+              "عرّفنا بشركتك وما تريد تحقيقه."
+            ],
+            [
+              "استكشف الخيارات",
+              "نناقش الشراكات والفرص والقرارات التي قد تساعدك على التقدم."
+            ],
+            [
+              "اتفق على الخطوة التالية",
+              "نحدد ما ينبغي البدء به ومن ينبغي إشراكه."
+            ]
+          ],
+          "share": [
+            "شركتك والقطاع الذي تعمل فيه",
+            "الهدف أو المبادرة التي تعمل عليها",
+            "نوع الدعم الذي تبحث عنه",
+            "التوقيت وأي قيود"
+          ],
+          "action": "ناقش أهدافك التجارية",
+          "prompt": "شركتك وأهداف النمو ونوع الدعم الذي تبحث عنه"
+        },
+        "building-materials": {
+          "title": "مواد البناء",
+          "summary": "ابدأ استفساراً عن توريد المواد وفق مواصفات مشروعك وجدوله الزمني.",
+          "intro": "ابدأ استفساراً عن توريد مواد البناء وفق مواصفات مشروعك وجدوله الزمني.",
+          "details": "شاركنا المواد التي تحتاجها والمواصفات والكميات المعروفة ومتطلبات التسليم للمشروع.",
+          "who": "لمشاريع البناء والشركات القائمة عليها التي تحتاج إلى تأمين مواد وفق مواصفات وجدول زمني محددين.",
+          "steps": [
+            [
+              "أخبرنا بما تحتاجه",
+              "أرسل أنواع المواد والمواصفات والكميات التي تعرفها."
+            ],
+            [
+              "أكّد التفاصيل",
+              "نراجع متطلبات التسليم وما بقي من تفاصيل تحتاج إلى تحديد."
+            ],
+            [
+              "تلقَّ رداً على طلب عرض السعر",
+              "نرد على استفسارك بشأن توريد المواد."
+            ]
+          ],
+          "share": [
+            "المواد المطلوبة",
+            "المواصفات والكميات، إن كانت معروفة",
+            "مكان التسليم وموعده",
+            "أي معايير أو شهادات مطلوبة"
+          ],
+          "action": "اطلب عرض سعر للمواد",
+          "prompt": "مواصفات المواد والكميات ومتطلبات التسليم"
+        },
+        "marketing": {
+          "title": "التسويق",
+          "summary": "قدّم مشروعك أو شركتك بصورة تناسب الجمهور الذي تريد الوصول إليه.",
+          "intro": "قدّم مشروعك أو شركتك بصورة تناسب الجمهور الذي تريد الوصول إليه.",
+          "details": "أخبرنا بما تروّج له والجمهور الذي تريد الوصول إليه. يمكننا مناقشة كيفية تقديمه للسوق والدعم المناسب لخطط مشروعك أو أعمالك.",
+          "who": "للمشاريع والشركات التي تريد تقديم نفسها بوضوح للمستثمرين أو الشركاء أو العملاء.",
+          "steps": [
+            [
+              "أخبرنا بما تروّج له",
+              "عرّفنا بالمشروع أو الشركة والجمهور المستهدف."
+            ],
+            [
+              "حدّد الرسالة",
+              "نناقش كيفية تقديم المشروع أو الشركة وأين ينبغي أن يظهر."
+            ],
+            [
+              "اتفق على الخطوة التالية",
+              "نقرر ما يجب تجهيزه أولاً."
+            ]
+          ],
+          "share": [
+            "ما الذي تروّج له",
+            "الجمهور الذي تريد الوصول إليه",
+            "أهدافك والإطار الزمني",
+            "أي مواد أعددتها بالفعل"
+          ],
+          "action": "ناقش الدعم التسويقي",
+          "prompt": "ما الذي تروّج له، والجمهور المستهدف، وأهدافك"
+        }
+      },
+      "partnerReferrals": {
+        "title": "الإحالة إلى الشركاء",
+        "lead": "نساعدك على التواصل مع شريك يمكنه مراجعة طلبك وتقديم الخدمة.",
+        "responsibility": "تتولى Zenith Holding إحالتك إلى الشريك. يراجع الشريك طلبك ويقدّم الخدمة.",
+        "nextStep": "اختر الموضوع المناسب وشاركنا وصفاً موجزاً لاحتياجك لنناقش الإحالة معك.",
+        "badge": "إحالة",
+        "requestAction": "اطلب الإحالة إلى شريك",
+        "otherTitle": "هل تحتاج إلى مساعدة في موضوع آخر؟",
+        "otherText": "أخبرنا بنوع الإحالة التي قد تساعدك.",
+        "prompt": "نوع الإحالة التي تحتاج إليها"
+      },
+      "referralTopics": {
+        "financing": {
+          "title": "التمويل",
+          "text": "الإحالة إلى شريك تمويل. قرار الموافقة على الطلب يعود إلى الشريك."
+        },
+        "visa": {
+          "title": "التأشيرات",
+          "text": "الإحالة إلى شريك يمكنه تقديم المشورة للشركات أو الأفراد بشأن مسارات التأشيرات والهجرة."
+        },
+        "company-setup": {
+          "title": "تأسيس الشركات",
+          "text": "الإحالة إلى شريك يدعم تأسيس الشركات وتسجيلها."
+        },
+        "legal": {
+          "title": "المسائل القانونية",
+          "text": "الإحالة إلى شريك قانوني للإجابة عن أسئلة تتعلق بمشروعك أو شركتك."
+        }
+      },
+      "about": {
+        "title": "عن Zenith Holding",
+        "lead": "شراكات البناء وتطوير الأعمال ومواد البناء ضمن مجموعة واحدة.",
+        "audienceTitle": "مع من نعمل؟",
+        "audienceText": "نعمل مع المستثمرين وشركات الاستثمار والأفراد الذين يخططون للمضي قدماً في مشروع بناء أو مبادرة تجارية.",
+        "processTitle": "كيف نعمل؟",
+        "finalTitle": "تعرّف على خدماتنا",
+        "finalText": "استكشف الخدمات أو أخبرنا عن مشروعك.",
+        "steps": [
+          [
+            "نبدأ بهدفك",
+            "تبدأ كل محادثة بفهم ما تريد تحقيقه والمرحلة التي وصلت إليها."
+          ],
+          [
+            "نجد المسار المناسب",
+            "نربط هدفك بخدمة مناسبة أو بشريك أقدر على المساعدة."
+          ],
+          [
+            "نوضّح الخطوات",
+            "تعرف دور كل طرف وما الخطوة التالية."
+          ]
+        ]
+      },
+      "contact": {
+        "title": "اتصل بـ Zenith Holding",
+        "lead": "أخبرنا عن مشروعك أو أهدافك أو الخدمة التي تبحث عنها.",
+        "pathsTitle": "ابدأ باستفسار",
+        "pathsText": "اختر خدمة إذا كنت تعرف ما تحتاجه، أو أرسل استفساراً عاماً."
+      },
+      "inquiry": {
+        "title": "ناقش مشروعًا",
+        "eyebrow": "استفسار",
+        "lead": "أخبرنا قليلاً عن مشروعك أو الدعم الذي تحتاجه.",
+        "demoNote": "يمكنك تجربة نموذج الاستفسار هذا. تُحذف البيانات التي تدخلها بعد التجربة.",
+        "serviceLabel": "الخدمة",
+        "referralTopicLabel": "موضوع الإحالة (اختياري)",
+        "selectTopic": "اختر موضوعاً",
+        "name": "الاسم",
+        "email": "البريد الإلكتروني",
+        "message": "ما الذي ترغب في مناقشته؟",
+        "submit": "جرّب نموذج الاستفسار",
+        "generalTitle": "استفسار عام",
+        "generalPrompt": "أخبرنا قليلاً عما تحتاجه",
+        "completeTitle": "اكتمل اختبار نموذج الاستفسار",
+        "completeText": "تم التحقق من بيانات النموذج وحُذفت بعد التجربة.",
+        "backToServices": "العودة إلى الخدمات"
+      },
+      "notFound": {
+        "title": "الصفحة غير موجودة",
+        "lead": "تحقق من العنوان أو ارجع إلى صفحة الخدمات."
+      },
+      "errors": {
+        "unsupportedTitle": "صيغة النموذج غير مدعومة",
+        "unsupportedMessage": "استخدم نموذج الاستفسار لتقديم هذا الطلب.",
+        "tooLargeTitle": "الطلب أطول من الحد المسموح",
+        "tooLargeMessage": "اختصر رسالتك وحاول مرة أخرى.",
+        "invalidTitle": "راجع استفسارك",
+        "invalidMessage": "أدخل اسمك وعنوان بريد إلكتروني صالحاً ورسالة بين 10 و2,000 حرف.",
+        "methodNotAllowed": "هذه الطريقة غير مسموح بها.",
+        "pageLoadFailed": "تعذّر تحميل الصفحة."
+      }
+    },
+    "zh-Hans": {
+      "direction": "ltr",
+      "shared": {
+        "skipToContent": "跳转到内容",
+        "logoHome": "Zenith Holding · 首页",
+        "footerNavigation": "页脚导航",
+        "menu": {
+          "home": "首页",
+          "services": "服务",
+          "partnerReferrals": "合作方引荐",
+          "about": "关于我们",
+          "contact": "联系我们",
+          "language": "语言",
+          "open": "打开菜单",
+          "close": "关闭菜单",
+          "closeButton": "关闭"
+        },
+        "actions": {
+          "discussProject": "洽谈项目",
+          "exploreServices": "查看服务"
+        },
+        "copyright": "© Zenith Holding"
+      },
+      "meta": {
+        "defaultDescription": "面向投资者和投资机构的建筑项目合作、业务拓展和建筑材料服务。",
+        "directoryDescription": "建筑项目合作、业务拓展、建筑材料、市场营销和合作方引荐。",
+        "referralsDescription": "为融资、签证、公司设立和法律支持引荐合作方。",
+        "completeTitle": "咨询表单演示已完成"
+      },
+      "directory": {
+        "title": "我们的服务",
+        "lead": "建筑项目合作、业务拓展和建筑材料是我们的核心服务。我们还提供市场营销和合作方引荐。",
+        "coreTitle": "核心服务",
+        "coreText": "与 Zenith Holding 开始合作的三种方式。",
+        "extraTitle": "补充服务",
+        "extraText": "为您的项目或商业计划提供配套支持。",
+        "finalTitle": "不确定从哪里开始？",
+        "finalText": "请简单介绍您的项目或目标，我们会帮您找到合适的方向。"
+      },
+      "servicePage": {
+        "coreService": "核心服务",
+        "allServices": "全部服务",
+        "startConversation": "开始沟通",
+        "howItWorks": "合作流程",
+        "whatToShare": "需要准备哪些信息",
+        "moreServices": "其他服务",
+        "readyToStart": "准备开始了吗？"
+      },
+      "services": {
+        "construction-partnerships": {
+          "title": "建筑项目合作",
+          "summary": "参与建筑项目，从明确合作机会到商定合作方式。",
+          "intro": "探索参与建筑项目的方式，从明确合作机会到讨论合作方式。",
+          "details": "请介绍项目所处阶段、您想实现的目标以及希望承担的角色。我们可以先讨论合作机会、您的优先事项和各方可能的投入。",
+          "who": "面向希望参与建筑项目的投资者和投资机构，以及有自己项目的个人。",
+          "steps": [
+            [
+              "介绍合作机会",
+              "请告诉我们项目概况、目前阶段和您的需求。"
+            ],
+            [
+              "讨论合作是否合适",
+              "我们会讨论您的优先事项、希望承担的角色，以及各方可以作出的贡献。"
+            ],
+            [
+              "商定下一步",
+              "我们一起确定接下来要探索的问题，以及需要哪些人参与。"
+            ]
+          ],
+          "share": [
+            "项目概况和所在地",
+            "项目当前阶段",
+            "您希望采用的参与方式",
+            "时间安排和限制条件"
+          ],
+          "action": "洽谈建筑项目合作",
+          "prompt": "项目阶段、目标和您希望采用的参与方式"
+        },
+        "business-development": {
+          "title": "业务拓展",
+          "summary": "寻找增长机会、建立新的合作关系，并推进下一项业务计划。",
+          "intro": "寻找增长机会、建立新的合作关系，并推进下一项业务计划。",
+          "details": "请介绍贵公司的优先事项和正在考察的机会。我们可以讨论哪些合作关系、资源和决策有助于推进工作。",
+          "who": "面向有增长目标、正在推进新计划或希望建立合作关系的企业和投资机构。",
+          "steps": [
+            [
+              "介绍您的目标",
+              "请告诉我们贵公司的情况和您想实现的目标。"
+            ],
+            [
+              "探索可行方向",
+              "我们讨论有助于推进工作的合作机会、业务机会和决策。"
+            ],
+            [
+              "商定下一步",
+              "一起确定应优先推进什么，以及需要谁参与。"
+            ]
+          ],
+          "share": [
+            "公司及所属行业",
+            "正在推进的目标或计划",
+            "希望获得的支持",
+            "时间安排和限制条件"
+          ],
+          "action": "洽谈业务目标",
+          "prompt": "公司情况、增长目标和希望获得的支持"
+        },
+        "building-materials": {
+          "title": "建筑材料",
+          "summary": "根据项目的规格和时间安排开始采购咨询。",
+          "intro": "根据项目的规格和时间安排，开始建筑材料采购咨询。",
+          "details": "请提供所需材料、已知规格和数量，以及项目的交付要求。",
+          "who": "面向需要按规格和进度采购材料的建筑项目及相关企业。",
+          "steps": [
+            [
+              "说明需求",
+              "请提供已知的材料、规格和数量。"
+            ],
+            [
+              "确认细节",
+              "我们会一起确认交付要求和仍需明确的信息。"
+            ],
+            [
+              "获取询价答复",
+              "我们会就您的采购咨询作出答复。"
+            ]
+          ],
+          "share": [
+            "所需材料",
+            "已知的规格和数量",
+            "交付地点和时间",
+            "所需标准或证书"
+          ],
+          "action": "索取材料报价",
+          "prompt": "材料规格、数量和交付要求"
+        },
+        "marketing": {
+          "title": "市场营销",
+          "summary": "明确项目或公司的定位，让目标受众更好地了解您。",
+          "intro": "明确项目或公司的定位，让目标受众更好地了解您。",
+          "details": "请介绍您要推广的内容和目标受众。我们可以讨论如何让市场定位和推广支持配合您的项目或业务计划。",
+          "who": "面向希望让投资者、合作方或客户更好理解其项目或业务的团队和企业。",
+          "steps": [
+            [
+              "介绍推广内容",
+              "请介绍项目或公司及其目标受众。"
+            ],
+            [
+              "明确核心信息",
+              "我们讨论如何定位，以及宜通过哪些渠道呈现。"
+            ],
+            [
+              "商定下一步",
+              "一起决定先准备什么。"
+            ]
+          ],
+          "share": [
+            "要推广的内容",
+            "希望触达的受众",
+            "目标和时间安排",
+            "已经准备好的材料"
+          ],
+          "action": "洽谈营销支持",
+          "prompt": "推广内容、目标受众和希望实现的目标"
+        }
+      },
+      "partnerReferrals": {
+        "title": "合作方引荐",
+        "lead": "我们协助您联系能审核您的请求并提供服务的合作方。",
+        "responsibility": "Zenith Holding 负责引荐。合作方会审核您的请求并提供服务。",
+        "nextStep": "请选择合适的主题，简单说明您的需求，我们会和您讨论如何引荐。",
+        "badge": "引荐",
+        "requestAction": "申请引荐",
+        "otherTitle": "还有其他需求？",
+        "otherText": "请告诉我们哪类引荐对您有帮助。",
+        "prompt": "您需要哪类引荐"
+      },
+      "referralTopics": {
+        "financing": {
+          "title": "融资",
+          "text": "为您引荐融资合作方。申请是否获批由合作方决定。"
+        },
+        "visa": {
+          "title": "签证",
+          "text": "引荐能够为企业或个人提供签证和移民路径建议的合作方。"
+        },
+        "company-setup": {
+          "title": "公司设立",
+          "text": "引荐能够协助设立和注册公司的合作方。"
+        },
+        "legal": {
+          "title": "法律支持",
+          "text": "引荐法律服务合作方，协助解答与您的项目或公司有关的问题。"
+        }
+      },
+      "about": {
+        "title": "关于 Zenith Holding",
+        "lead": "整合建筑项目合作、业务拓展和建筑材料服务。",
+        "audienceTitle": "我们的合作对象",
+        "audienceText": "我们与希望推进建筑项目或业务计划的投资者、投资机构及个人合作。",
+        "processTitle": "我们的工作方式",
+        "finalTitle": "了解我们的服务",
+        "finalText": "查看服务，或向我们介绍您的项目。",
+        "steps": [
+          [
+            "从您的目标出发",
+            "每次沟通都从了解您的目标和当前情况开始。"
+          ],
+          [
+            "找到合适的路径",
+            "我们根据您的目标匹配服务，或引荐更适合提供帮助的合作方。"
+          ],
+          [
+            "明确下一步",
+            "让您清楚各方的职责以及接下来要做什么。"
+          ]
+        ]
+      },
+      "contact": {
+        "title": "联系 Zenith Holding",
+        "lead": "请介绍您的项目、目标或正在寻找的服务。",
+        "pathsTitle": "从咨询开始",
+        "pathsText": "如果您知道需要哪项服务，请直接选择。也可以提交一般咨询。"
+      },
+      "inquiry": {
+        "title": "洽谈项目",
+        "eyebrow": "咨询",
+        "lead": "请简单介绍您的项目或需要的支持。",
+        "demoNote": "您可以试用此咨询表单。提交的数据会在试用后删除。",
+        "serviceLabel": "服务",
+        "referralTopicLabel": "引荐主题（选填）",
+        "selectTopic": "请选择主题",
+        "name": "姓名",
+        "email": "电子邮箱",
+        "message": "您希望讨论什么？",
+        "submit": "试用咨询表单",
+        "generalTitle": "一般咨询",
+        "generalPrompt": "请简单介绍您的需求",
+        "completeTitle": "咨询表单演示已完成",
+        "completeText": "表单验证通过。您填写的信息已删除。",
+        "backToServices": "返回服务页"
+      },
+      "notFound": {
+        "title": "找不到页面",
+        "lead": "请检查地址，或返回服务页。"
+      },
+      "errors": {
+        "unsupportedTitle": "不支持此表单格式",
+        "unsupportedMessage": "请使用网站上的咨询表单提交请求。",
+        "tooLargeTitle": "请求内容过长",
+        "tooLargeMessage": "请缩短留言后重试。",
+        "invalidTitle": "请检查您的咨询信息",
+        "invalidMessage": "请输入姓名、有效的电子邮箱地址，以及 10 至 2,000 个字符的留言。",
+        "methodNotAllowed": "不允许使用此请求方法。",
+        "pageLoadFailed": "无法加载页面。"
+      }
+    },
+    "fr": {
+      "direction": "ltr",
+      "shared": {
+        "skipToContent": "Aller au contenu",
+        "logoHome": "Zenith Holding · Accueil",
+        "footerNavigation": "Navigation de pied de page",
+        "menu": {
+          "home": "Accueil",
+          "services": "Services",
+          "partnerReferrals": "Mise en relation",
+          "about": "À propos",
+          "contact": "Contact",
+          "language": "Langue",
+          "open": "Ouvrir le menu",
+          "close": "Fermer le menu",
+          "closeButton": "Fermer"
+        },
+        "actions": {
+          "discussProject": "Parler d’un projet",
+          "exploreServices": "Découvrir les services"
+        },
+        "copyright": "© Zenith Holding"
+      },
+      "meta": {
+        "defaultDescription": "Partenariats de construction, développement commercial et matériaux de construction pour les investisseurs et les sociétés d’investissement.",
+        "directoryDescription": "Partenariats de construction, développement commercial, matériaux de construction, marketing et mise en relation.",
+        "referralsDescription": "Mise en relation avec des partenaires pour le financement, les visas, la création d’entreprise et l’assistance juridique.",
+        "completeTitle": "Test du formulaire terminé"
+      },
+      "directory": {
+        "title": "Nos activités",
+        "lead": "Les partenariats de construction, le développement commercial et les matériaux de construction sont nos services principaux. Le marketing et la mise en relation complètent cette offre.",
+        "coreTitle": "Services principaux",
+        "coreText": "Trois façons d’entamer une collaboration avec Zenith Holding.",
+        "extraTitle": "Services complémentaires",
+        "extraText": "Un accompagnement qui s’intègre à votre projet ou à votre plan de développement.",
+        "finalTitle": "Vous hésitez sur la marche à suivre ?",
+        "finalText": "Parlez-nous brièvement de votre projet ou de votre objectif. Nous vous orienterons vers le service adapté."
+      },
+      "servicePage": {
+        "coreService": "Service principal",
+        "allServices": "Tous les services",
+        "startConversation": "Commençons à échanger",
+        "howItWorks": "Comment ça se passe ?",
+        "whatToShare": "Quelles informations préparer ?",
+        "moreServices": "Autres services",
+        "readyToStart": "On commence ?"
+      },
+      "services": {
+        "construction-partnerships": {
+          "title": "Partenariats de construction",
+          "summary": "Participez à des projets de construction, de la définition de l’opportunité à l’accord sur les modalités du partenariat.",
+          "intro": "Explorez les possibilités de participation à des projets de construction, de la définition de l’opportunité à la discussion sur la forme du partenariat.",
+          "details": "Indiquez-nous où en est le projet, ce que vous souhaitez obtenir et le rôle que vous aimeriez jouer. Nous pouvons commencer par examiner l’opportunité, vos priorités et les contributions possibles de chaque partie.",
+          "who": "Pour les investisseurs et les sociétés d’investissement qui souhaitent participer à des projets de construction, ainsi que pour les particuliers qui portent leur propre projet.",
+          "steps": [
+            [
+              "Présentez l’opportunité",
+              "Parlez-nous du projet, de son stade d’avancement et de ce que vous recherchez."
+            ],
+            [
+              "Évaluez la pertinence du partenariat",
+              "Nous abordons vos priorités, le rôle souhaité et les contributions possibles de chaque partie."
+            ],
+            [
+              "Convenez de la prochaine étape",
+              "Nous déterminons ensemble les pistes à examiner et les personnes à associer à la démarche."
+            ]
+          ],
+          "share": [
+            "La nature et l’emplacement du projet",
+            "Son stade d’avancement",
+            "La forme de participation envisagée",
+            "Le calendrier et les éventuelles contraintes"
+          ],
+          "action": "Parler d’un partenariat de construction",
+          "prompt": "Stade du projet, objectifs et forme de participation envisagée"
+        },
+        "business-development": {
+          "title": "Développement commercial",
+          "summary": "Repérez des pistes de croissance, nouez de nouveaux partenariats et faites avancer votre prochaine initiative commerciale.",
+          "intro": "Repérez des pistes de croissance, nouez de nouveaux partenariats et faites avancer votre prochaine initiative commerciale.",
+          "details": "Présentez les priorités de votre entreprise et les opportunités que vous examinez. Nous pouvons discuter des relations, des ressources et des décisions qui vous aideraient à avancer.",
+          "who": "Pour les entreprises et les sociétés d’investissement qui poursuivent un objectif de croissance, une nouvelle initiative ou un projet de partenariat.",
+          "steps": [
+            [
+              "Présentez votre objectif",
+              "Parlez-nous de votre entreprise et de ce que vous voulez accomplir."
+            ],
+            [
+              "Examinez les options",
+              "Nous discutons des partenariats, des opportunités et des décisions susceptibles de vous faire avancer."
+            ],
+            [
+              "Convenez de la prochaine étape",
+              "Nous déterminons ce qui mérite d’être traité en priorité et qui doit être impliqué."
+            ]
+          ],
+          "share": [
+            "Votre entreprise et son secteur",
+            "L’objectif ou l’initiative en cours",
+            "Le type d’accompagnement recherché",
+            "Le calendrier et les éventuelles contraintes"
+          ],
+          "action": "Parler de vos objectifs commerciaux",
+          "prompt": "Votre entreprise, vos objectifs de croissance et l’accompagnement recherché"
+        },
+        "building-materials": {
+          "title": "Matériaux de construction",
+          "summary": "Lancez une demande d’approvisionnement adaptée aux spécifications et au calendrier de votre projet.",
+          "intro": "Lancez une demande d’approvisionnement en matériaux de construction adaptée aux spécifications et au calendrier de votre projet.",
+          "details": "Indiquez les matériaux nécessaires, les spécifications et les quantités déjà connues, ainsi que les conditions de livraison du projet.",
+          "who": "Pour les projets de construction et les entreprises qui doivent s’approvisionner selon des spécifications et un calendrier précis.",
+          "steps": [
+            [
+              "Précisez vos besoins",
+              "Indiquez les matériaux, les spécifications et les quantités que vous connaissez déjà."
+            ],
+            [
+              "Confirmez les détails",
+              "Nous passons en revue les conditions de livraison et les points à préciser."
+            ],
+            [
+              "Obtenez une réponse à votre demande de devis",
+              "Nous répondons à votre demande d’approvisionnement."
+            ]
+          ],
+          "share": [
+            "Les matériaux recherchés",
+            "Les spécifications et les quantités connues",
+            "Le lieu et le calendrier de livraison",
+            "Les normes ou certificats éventuellement requis"
+          ],
+          "action": "Demander un devis de matériaux",
+          "prompt": "Spécifications des matériaux, quantités et conditions de livraison"
+        },
+        "marketing": {
+          "title": "Marketing",
+          "summary": "Positionnez votre projet ou votre entreprise auprès du public que vous souhaitez toucher.",
+          "intro": "Positionnez votre projet ou votre entreprise auprès du public que vous souhaitez toucher.",
+          "details": "Présentez ce que vous souhaitez promouvoir et les personnes que vous voulez atteindre. Nous pouvons examiner comment le positionnement et l’accompagnement marketing s’inscrivent dans vos plans de projet ou d’entreprise.",
+          "who": "Pour les équipes de projet et les entreprises qui souhaitent mieux se faire comprendre des investisseurs, des partenaires ou des clients.",
+          "steps": [
+            [
+              "Présentez ce que vous souhaitez promouvoir",
+              "Parlez-nous du projet ou de l’entreprise et de son public."
+            ],
+            [
+              "Définissez le message",
+              "Nous discutons du positionnement et des canaux de diffusion adaptés."
+            ],
+            [
+              "Convenez de la prochaine étape",
+              "Nous décidons ensemble de ce qu’il faut préparer en premier."
+            ]
+          ],
+          "share": [
+            "Ce que vous souhaitez promouvoir",
+            "Le public que vous souhaitez toucher",
+            "Vos objectifs et votre calendrier",
+            "Les supports déjà disponibles"
+          ],
+          "action": "Parler d’un accompagnement marketing",
+          "prompt": "Ce que vous souhaitez promouvoir, le public visé et vos objectifs"
+        }
+      },
+      "partnerReferrals": {
+        "title": "Mise en relation",
+        "lead": "Nous vous aidons à entrer en contact avec un partenaire qui peut examiner votre demande et fournir la prestation.",
+        "responsibility": "Zenith Holding vous met en relation. Le partenaire examine votre demande et fournit la prestation.",
+        "nextStep": "Choisissez le sujet qui vous concerne et décrivez brièvement votre besoin. Nous discuterons avec vous de la mise en relation.",
+        "badge": "Mise en relation",
+        "requestAction": "Demander une mise en relation",
+        "otherTitle": "Vous avez un autre besoin ?",
+        "otherText": "Précisez le type de mise en relation qui vous serait utile.",
+        "prompt": "Le type de mise en relation recherché"
+      },
+      "referralTopics": {
+        "financing": {
+          "title": "Financement",
+          "text": "Mise en relation avec un partenaire financier. La décision d’accepter la demande appartient au partenaire."
+        },
+        "visa": {
+          "title": "Visas",
+          "text": "Mise en relation avec un partenaire qui peut conseiller les entreprises ou les particuliers sur les démarches de visa et d’immigration."
+        },
+        "company-setup": {
+          "title": "Création d’entreprise",
+          "text": "Mise en relation avec un partenaire qui accompagne la constitution et l’immatriculation d’une société."
+        },
+        "legal": {
+          "title": "Assistance juridique",
+          "text": "Mise en relation avec un partenaire juridique pour des questions liées à votre projet ou à votre entreprise."
+        }
+      },
+      "about": {
+        "title": "À propos de Zenith Holding",
+        "lead": "Un seul interlocuteur pour les partenariats de construction, le développement commercial et les matériaux de construction.",
+        "audienceTitle": "Avec qui travaillons-nous ?",
+        "audienceText": "Nous travaillons avec des investisseurs, des sociétés d’investissement et des particuliers qui souhaitent faire avancer un projet de construction ou une initiative commerciale.",
+        "processTitle": "Notre approche",
+        "finalTitle": "Découvrez nos activités",
+        "finalText": "Parcourez nos services ou parlez-nous de votre projet.",
+        "steps": [
+          [
+            "Partir de votre objectif",
+            "Chaque échange commence par ce que vous voulez accomplir et la situation dans laquelle vous êtes aujourd’hui."
+          ],
+          [
+            "Trouver la bonne démarche",
+            "Nous vous orientons vers un service adapté à votre objectif ou vers un partenaire mieux placé pour vous aider."
+          ],
+          [
+            "Clarifier la suite",
+            "Vous savez qui intervient et quelle est la prochaine étape."
+          ]
+        ]
+      },
+      "contact": {
+        "title": "Contacter Zenith Holding",
+        "lead": "Parlez-nous de votre projet, de vos objectifs ou du service que vous recherchez.",
+        "pathsTitle": "Commencer par une demande",
+        "pathsText": "Choisissez un service si vous connaissez votre besoin. Vous pouvez aussi nous adresser une demande générale."
+      },
+      "inquiry": {
+        "title": "Parler d’un projet",
+        "eyebrow": "Demande",
+        "lead": "Parlez-nous brièvement de votre projet ou de l’accompagnement dont vous avez besoin.",
+        "demoNote": "Vous pouvez tester ce formulaire. Les données saisies sont supprimées après le test.",
+        "serviceLabel": "Service",
+        "referralTopicLabel": "Sujet de la mise en relation (facultatif)",
+        "selectTopic": "Choisir un sujet",
+        "name": "Nom",
+        "email": "Adresse e-mail",
+        "message": "De quoi souhaitez-vous discuter ?",
+        "submit": "Tester le formulaire",
+        "generalTitle": "Demande générale",
+        "generalPrompt": "Décrivez brièvement votre besoin",
+        "completeTitle": "Test du formulaire terminé",
+        "completeText": "Les données du formulaire ont été validées puis supprimées.",
+        "backToServices": "Retour aux services"
+      },
+      "notFound": {
+        "title": "Page introuvable",
+        "lead": "Vérifiez l’adresse ou revenez à la liste des services."
+      },
+      "errors": {
+        "unsupportedTitle": "Format de formulaire non pris en charge",
+        "unsupportedMessage": "Utilisez le formulaire du site pour envoyer cette demande.",
+        "tooLargeTitle": "Demande trop longue",
+        "tooLargeMessage": "Raccourcissez votre message, puis réessayez.",
+        "invalidTitle": "Vérifiez votre demande",
+        "invalidMessage": "Saisissez votre nom, une adresse e-mail valide et un message de 10 à 2 000 caractères.",
+        "methodNotAllowed": "Cette méthode de requête n’est pas autorisée.",
+        "pageLoadFailed": "La page n’a pas pu être chargée."
+      }
+    },
+    "hi": {
+      "direction": "ltr",
+      "shared": {
+        "skipToContent": "मुख्य सामग्री पर जाएँ",
+        "logoHome": "Zenith Holding · मुख्य पृष्ठ",
+        "footerNavigation": "पृष्ठ के निचले हिस्से की नेविगेशन",
+        "menu": {
+          "home": "मुख्य पृष्ठ",
+          "services": "सेवाएँ",
+          "partnerReferrals": "साझेदारों से परिचय",
+          "about": "हमारे बारे में",
+          "contact": "संपर्क",
+          "language": "भाषा",
+          "open": "मेनू खोलें",
+          "close": "मेनू बंद करें",
+          "closeButton": "बंद करें"
+        },
+        "actions": {
+          "discussProject": "परियोजना पर बात करें",
+          "exploreServices": "सेवाएँ देखें"
+        },
+        "copyright": "© Zenith Holding"
+      },
+      "meta": {
+        "defaultDescription": "निवेशकों और निवेश कंपनियों के लिए निर्माण में साझेदारी, व्यवसाय विकास और निर्माण सामग्री।",
+        "directoryDescription": "निर्माण में साझेदारी, व्यवसाय विकास, निर्माण सामग्री, मार्केटिंग और साझेदारों से परिचय।",
+        "referralsDescription": "वित्तपोषण, वीज़ा, कंपनी शुरू करने और कानूनी सहायता के लिए साझेदारों से परिचय।",
+        "completeTitle": "फ़ॉर्म की जाँच पूरी हुई"
+      },
+      "directory": {
+        "title": "हम क्या करते हैं",
+        "lead": "निर्माण में साझेदारी, व्यवसाय विकास और निर्माण सामग्री हमारी मुख्य सेवाएँ हैं। मार्केटिंग और साझेदारों से परिचय की सुविधा भी उपलब्ध है।",
+        "coreTitle": "मुख्य सेवाएँ",
+        "coreText": "Zenith Holding के साथ काम शुरू करने के तीन रास्ते।",
+        "extraTitle": "अतिरिक्त सेवाएँ",
+        "extraText": "आपकी परियोजना या व्यावसायिक योजना के साथ उपयोगी सहयोग।",
+        "finalTitle": "समझ नहीं आ रहा कि कहाँ से शुरू करें?",
+        "finalText": "अपनी परियोजना या लक्ष्य के बारे में थोड़ा बताएँ। हम आपको उपयुक्त सेवा तक पहुँचने में मदद करेंगे।"
+      },
+      "servicePage": {
+        "coreService": "मुख्य सेवा",
+        "allServices": "सभी सेवाएँ",
+        "startConversation": "बातचीत शुरू करें",
+        "howItWorks": "प्रक्रिया कैसे काम करती है?",
+        "whatToShare": "क्या जानकारी साझा करें?",
+        "moreServices": "अन्य सेवाएँ",
+        "readyToStart": "क्या आप शुरू करने के लिए तैयार हैं?"
+      },
+      "services": {
+        "construction-partnerships": {
+          "title": "निर्माण में साझेदारी",
+          "summary": "निर्माण परियोजनाओं में भाग लें। अवसर तय करने से लेकर साझेदारी का तरीका तय करने तक साथ काम करें।",
+          "intro": "निर्माण परियोजनाओं में भाग लेने के विकल्प जानें। हम अवसर समझने से लेकर साझेदारी के संभावित तरीके पर बात कर सकते हैं।",
+          "details": "बताएँ कि परियोजना किस चरण में है, आपका लक्ष्य क्या है और आप क्या भूमिका निभाना चाहते हैं। हम अवसर, आपकी प्राथमिकताओं और हर पक्ष के संभावित योगदान पर बातचीत शुरू कर सकते हैं।",
+          "who": "यह सेवा निर्माण परियोजनाओं में भाग लेना चाहने वाले निवेशकों और निवेश कंपनियों के साथ-साथ अपनी परियोजना पर काम कर रहे लोगों के लिए है।",
+          "steps": [
+            [
+              "अवसर की जानकारी दें",
+              "परियोजना, उसके मौजूदा चरण और अपनी ज़रूरत के बारे में बताएँ।"
+            ],
+            [
+              "साझेदारी की संभावना पर बात करें",
+              "हम आपकी प्राथमिकताओं, आपकी इच्छित भूमिका और हर पक्ष के संभावित योगदान पर बात करेंगे।"
+            ],
+            [
+              "अगला कदम तय करें",
+              "हम मिलकर तय करेंगे कि आगे क्या देखना है और किन लोगों को शामिल करना है।"
+            ]
+          ],
+          "share": [
+            "परियोजना का विवरण और उसका स्थान",
+            "परियोजना का मौजूदा चरण",
+            "आप किस तरह भाग लेना चाहते हैं",
+            "समय-सीमा और कोई प्रतिबंध"
+          ],
+          "action": "निर्माण साझेदारी पर बात करें",
+          "prompt": "परियोजना का चरण, लक्ष्य और भागीदारी का तरीका"
+        },
+        "business-development": {
+          "title": "व्यवसाय विकास",
+          "summary": "विकास के अवसर पहचानें, नई साझेदारियाँ बनाएँ और अपनी अगली व्यावसायिक पहल आगे बढ़ाएँ।",
+          "intro": "विकास के अवसर पहचानें, नई साझेदारियाँ बनाएँ और अपनी अगली व्यावसायिक पहल आगे बढ़ाएँ।",
+          "details": "कंपनी की प्राथमिकताएँ और वे अवसर बताएँ जिन पर आप विचार कर रहे हैं। हम उन संबंधों, संसाधनों और फ़ैसलों पर बात कर सकते हैं जो आगे बढ़ने में मदद करें।",
+          "who": "यह सेवा उन कंपनियों और निवेश कंपनियों के लिए है जिनका कोई विकास लक्ष्य, नई पहल या साझेदारी की योजना है।",
+          "steps": [
+            [
+              "अपने लक्ष्य के बारे में बताएँ",
+              "अपनी कंपनी और आप क्या हासिल करना चाहते हैं, इसकी जानकारी दें।"
+            ],
+            [
+              "विकल्पों पर विचार करें",
+              "हम उन साझेदारियों, अवसरों और फ़ैसलों पर बात करेंगे जो आगे बढ़ने में मदद कर सकते हैं।"
+            ],
+            [
+              "अगला कदम तय करें",
+              "हम तय करेंगे कि पहले किस काम को आगे बढ़ाना है और किसे शामिल करना है।"
+            ]
+          ],
+          "share": [
+            "आपकी कंपनी और उसका क्षेत्र",
+            "वह लक्ष्य या पहल जिस पर आप काम कर रहे हैं",
+            "आपको किस तरह का सहयोग चाहिए",
+            "समय-सीमा और कोई प्रतिबंध"
+          ],
+          "action": "व्यावसायिक लक्ष्यों पर बात करें",
+          "prompt": "कंपनी, विकास के लक्ष्य और ज़रूरी सहयोग"
+        },
+        "building-materials": {
+          "title": "निर्माण सामग्री",
+          "summary": "परियोजना के तकनीकी विवरण और समय-सीमा के मुताबिक सामग्री की आपूर्ति के लिए पूछताछ शुरू करें।",
+          "intro": "परियोजना के तकनीकी विवरण और समय-सीमा के मुताबिक निर्माण सामग्री की आपूर्ति के लिए पूछताछ शुरू करें।",
+          "details": "कौन-सी सामग्री चाहिए, उपलब्ध तकनीकी विवरण और मात्रा क्या हैं, और डिलीवरी की क्या ज़रूरतें हैं, यह बताएँ।",
+          "who": "यह सेवा उन निर्माण परियोजनाओं और कंपनियों के लिए है जिन्हें तय तकनीकी मानकों और समय-सीमा के अनुसार सामग्री चाहिए।",
+          "steps": [
+            [
+              "अपनी ज़रूरत बताएँ",
+              "जो सामग्री, तकनीकी विवरण और मात्राएँ तय हैं, उनकी जानकारी भेजें।"
+            ],
+            [
+              "विवरण की पुष्टि करें",
+              "हम डिलीवरी की ज़रूरतों और बाकी तय किए जाने वाले विवरणों पर बात करेंगे।"
+            ],
+            [
+              "मूल्य अनुरोध का जवाब पाएँ",
+              "हम सामग्री की आपूर्ति से जुड़ी आपकी पूछताछ का जवाब देंगे।"
+            ]
+          ],
+          "share": [
+            "ज़रूरी सामग्री",
+            "उपलब्ध तकनीकी विवरण और मात्रा",
+            "डिलीवरी की जगह और समय",
+            "कोई ज़रूरी मानक या प्रमाणपत्र"
+          ],
+          "action": "सामग्री का मूल्य प्रस्ताव माँगें",
+          "prompt": "सामग्री के तकनीकी विवरण, मात्रा और डिलीवरी की ज़रूरतें"
+        },
+        "marketing": {
+          "title": "मार्केटिंग",
+          "summary": "अपनी परियोजना या कंपनी को उस तरह प्रस्तुत करें जो आपके लक्षित लोगों के लिए प्रासंगिक हो।",
+          "intro": "अपनी परियोजना या कंपनी को उस तरह प्रस्तुत करें जो आपके लक्षित लोगों के लिए प्रासंगिक हो।",
+          "details": "बताएँ कि आप किसका प्रचार कर रहे हैं और किन लोगों तक पहुँचना चाहते हैं। हम बात कर सकते हैं कि बाज़ार में पहचान बनाने और लोगों तक पहुँचने का काम आपकी परियोजना या व्यावसायिक योजना के साथ कैसे चले।",
+          "who": "यह उन परियोजनाओं और कंपनियों के लिए है जो चाहती हैं कि निवेशक, साझेदार या ग्राहक उनके काम को बेहतर समझें।",
+          "steps": [
+            [
+              "बताएँ कि आप किसका प्रचार कर रहे हैं",
+              "परियोजना या कंपनी और उसके लक्षित लोगों का परिचय दें।"
+            ],
+            [
+              "संदेश तैयार करें",
+              "हम चर्चा करेंगे कि इसे कैसे प्रस्तुत करें और किन माध्यमों से लोगों तक पहुँचाएँ।"
+            ],
+            [
+              "अगला कदम तय करें",
+              "हम तय करेंगे कि पहले क्या तैयार करना है।"
+            ]
+          ],
+          "share": [
+            "आप किसका प्रचार कर रहे हैं",
+            "आप किन लोगों तक पहुँचना चाहते हैं",
+            "लक्ष्य और समय-सीमा",
+            "पहले से उपलब्ध कोई सामग्री"
+          ],
+          "action": "मार्केटिंग सहयोग पर बात करें",
+          "prompt": "प्रचार का विषय, लक्षित लोग और लक्ष्य"
+        }
+      },
+      "partnerReferrals": {
+        "title": "साझेदारों से परिचय",
+        "lead": "हम आपको ऐसे साझेदार से जोड़ने में मदद करते हैं जो आपका अनुरोध देख सके और सेवा दे सके।",
+        "responsibility": "Zenith Holding आपका परिचय कराती है। साझेदार आपके अनुरोध की समीक्षा करता है और सेवा देता है।",
+        "nextStep": "उपयुक्त विषय चुनें और संक्षेप में अपनी ज़रूरत बताएँ। हम आपसे बात करेंगे कि किससे परिचय मददगार होगा।",
+        "badge": "परिचय",
+        "requestAction": "साझेदार से परिचय का अनुरोध करें",
+        "otherTitle": "क्या किसी और विषय में मदद चाहिए?",
+        "otherText": "बताएँ कि किस तरह के साझेदार से परिचय आपके लिए उपयोगी होगा।",
+        "prompt": "आपको किस तरह के साझेदार से परिचय चाहिए"
+      },
+      "referralTopics": {
+        "financing": {
+          "title": "वित्तपोषण",
+          "text": "वित्तपोषण साझेदार से परिचय। अनुरोध मंज़ूर करने का निर्णय साझेदार का है।"
+        },
+        "visa": {
+          "title": "वीज़ा",
+          "text": "ऐसे साझेदार से परिचय जो कंपनियों या व्यक्तियों को वीज़ा और आव्रजन के विकल्पों पर सलाह दे सके।"
+        },
+        "company-setup": {
+          "title": "कंपनी शुरू करना",
+          "text": "ऐसे साझेदार से परिचय जो कंपनी के गठन और पंजीकरण में मदद कर सके।"
+        },
+        "legal": {
+          "title": "कानूनी सहायता",
+          "text": "आपकी परियोजना या कंपनी से जुड़े सवालों के लिए कानूनी साझेदार से परिचय।"
+        }
+      },
+      "about": {
+        "title": "Zenith Holding के बारे में",
+        "lead": "निर्माण में साझेदारी, व्यवसाय विकास और निर्माण सामग्री के लिए एक ही जगह।",
+        "audienceTitle": "हम किसके साथ काम करते हैं?",
+        "audienceText": "हम उन निवेशकों, निवेश कंपनियों और व्यक्तियों के साथ काम करते हैं जो कोई निर्माण परियोजना या व्यावसायिक पहल आगे बढ़ाना चाहते हैं।",
+        "processTitle": "हम कैसे काम करते हैं?",
+        "finalTitle": "हमारा काम देखें",
+        "finalText": "हमारी सेवाएँ देखें या अपनी परियोजना के बारे में बताएँ।",
+        "steps": [
+          [
+            "आपके लक्ष्य से शुरुआत",
+            "पहले हम समझते हैं कि आप क्या हासिल करना चाहते हैं और अभी किस चरण में हैं।"
+          ],
+          [
+            "उपयुक्त रास्ता तलाशना",
+            "हम आपके लक्ष्य के अनुसार सेवा सुझाते हैं या ऐसे साझेदार से परिचय कराते हैं जो बेहतर मदद कर सके।"
+          ],
+          [
+            "अगला कदम स्पष्ट करना",
+            "आप जानते हैं कि किसकी क्या ज़िम्मेदारी है और आगे क्या करना है।"
+          ]
+        ]
+      },
+      "contact": {
+        "title": "Zenith Holding से संपर्क करें",
+        "lead": "अपनी परियोजना, लक्ष्य या उस सेवा के बारे में बताएँ जिसकी आपको तलाश है।",
+        "pathsTitle": "पूछताछ से शुरुआत करें",
+        "pathsText": "अगर आपको अपनी ज़रूरत पता है, तो सेवा चुनें। आप सामान्य पूछताछ भी भेज सकते हैं।"
+      },
+      "inquiry": {
+        "title": "परियोजना पर बात करें",
+        "eyebrow": "पूछताछ",
+        "lead": "अपनी परियोजना या ज़रूरी सहयोग के बारे में संक्षेप में बताएँ।",
+        "demoNote": "यह फ़ॉर्म आज़माने के लिए है। भरी गई जानकारी जाँच के बाद हटा दी जाती है।",
+        "serviceLabel": "सेवा",
+        "referralTopicLabel": "परिचय का विषय (वैकल्पिक)",
+        "selectTopic": "विषय चुनें",
+        "name": "नाम",
+        "email": "ईमेल",
+        "message": "आप किस बारे में बात करना चाहते हैं?",
+        "submit": "पूछताछ फ़ॉर्म आज़माएँ",
+        "generalTitle": "सामान्य पूछताछ",
+        "generalPrompt": "अपनी ज़रूरत के बारे में थोड़ा बताएँ",
+        "completeTitle": "पूछताछ फ़ॉर्म की जाँच पूरी हुई",
+        "completeText": "फ़ॉर्म में भरी जानकारी की जाँच सफल रही और जानकारी हटा दी गई।",
+        "backToServices": "सेवाओं पर लौटें"
+      },
+      "notFound": {
+        "title": "पृष्ठ नहीं मिला",
+        "lead": "पता जाँचें या सेवाओं की सूची पर लौटें।"
+      },
+      "errors": {
+        "unsupportedTitle": "इस फ़ॉर्म का प्रारूप समर्थित नहीं है",
+        "unsupportedMessage": "यह अनुरोध भेजने के लिए साइट का पूछताछ फ़ॉर्म इस्तेमाल करें।",
+        "tooLargeTitle": "अनुरोध बहुत लंबा है",
+        "tooLargeMessage": "संदेश छोटा करें और दोबारा कोशिश करें।",
+        "invalidTitle": "अपनी पूछताछ जाँचें",
+        "invalidMessage": "अपना नाम और मान्य ईमेल पता भरें, और 10 से 2,000 वर्णों का संदेश लिखें।",
+        "methodNotAllowed": "अनुरोध का यह तरीका स्वीकार नहीं है।",
+        "pageLoadFailed": "पृष्ठ लोड नहीं हो सका।"
+      }
+    },
+    "ja": {
+      "direction": "ltr",
+      "shared": {
+        "skipToContent": "本文へ移動",
+        "logoHome": "Zenith Holding · ホーム",
+        "footerNavigation": "フッターナビゲーション",
+        "menu": {
+          "home": "ホーム",
+          "services": "サービス",
+          "partnerReferrals": "パートナー紹介",
+          "about": "会社概要",
+          "contact": "お問い合わせ",
+          "language": "言語",
+          "open": "メニューを開く",
+          "close": "メニューを閉じる",
+          "closeButton": "閉じる"
+        },
+        "actions": {
+          "discussProject": "プロジェクトについて相談する",
+          "exploreServices": "サービスを見る"
+        },
+        "copyright": "© Zenith Holding"
+      },
+      "meta": {
+        "defaultDescription": "投資家・投資会社に向けた建設事業の協業、事業開発、建設資材の調達。",
+        "directoryDescription": "建設事業の協業、事業開発、建設資材、マーケティング、パートナー紹介。",
+        "referralsDescription": "資金調達、ビザ、会社設立、法務のパートナー紹介。",
+        "completeTitle": "お問い合わせフォームのテスト完了"
+      },
+      "directory": {
+        "title": "サービス内容",
+        "lead": "建設事業の協業、事業開発、建設資材が主なサービスです。マーケティング支援とパートナー紹介にも対応します。",
+        "coreTitle": "主なサービス",
+        "coreText": "Zenith Holdingとの取り組みを始める三つの方法です。",
+        "extraTitle": "関連サービス",
+        "extraText": "プロジェクトや事業計画に合わせた支援です。",
+        "finalTitle": "どこから始めるかお迷いですか？",
+        "finalText": "プロジェクトや目標を簡単にお聞かせください。適した窓口をご案内します。"
+      },
+      "servicePage": {
+        "coreService": "主なサービス",
+        "allServices": "サービス一覧",
+        "startConversation": "ご相談を始める",
+        "howItWorks": "ご利用の流れ",
+        "whatToShare": "ご共有いただきたい情報",
+        "moreServices": "その他のサービス",
+        "readyToStart": "ご相談をご希望ですか？"
+      },
+      "services": {
+        "construction-partnerships": {
+          "title": "建設事業の協業",
+          "summary": "事業機会の整理から協業の進め方の合意まで、建設プロジェクトへの参加を検討できます。",
+          "intro": "事業機会の整理から協業の進め方の検討まで、建設プロジェクトへの関わり方をご相談いただけます。",
+          "details": "プロジェクトの進捗、目標、ご希望の役割をお知らせください。事業機会、優先事項、各当事者が貢献できることから話し合います。",
+          "who": "建設プロジェクトへの参加をご検討の投資家・投資会社、またはご自身のプロジェクトをお持ちの個人が対象です。",
+          "steps": [
+            [
+              "事業機会を共有する",
+              "プロジェクトの概要、進捗段階、希望する支援をお聞かせください。"
+            ],
+            [
+              "協業の可能性を話し合う",
+              "優先事項、ご希望の役割、各当事者が貢献できることを整理します。"
+            ],
+            [
+              "次のステップを決める",
+              "次に検討することと、関与が必要な関係者を一緒に確認します。"
+            ]
+          ],
+          "share": [
+            "プロジェクトの概要と所在地",
+            "現在の進捗段階",
+            "想定している参加の形",
+            "スケジュールと制約事項"
+          ],
+          "action": "建設事業の協業について相談する",
+          "prompt": "プロジェクトの段階、目標、ご希望の参加の形"
+        },
+        "business-development": {
+          "title": "事業開発",
+          "summary": "成長機会を見つけ、新しい提携関係を築き、次の事業を前に進めます。",
+          "intro": "成長機会を見つけ、新しい提携関係を築き、次の事業を前に進めます。",
+          "details": "会社の優先事項と検討中の機会をお知らせください。前に進むうえで必要な関係づくり、リソース、意思決定をご相談いただけます。",
+          "who": "成長目標、新たな事業の構想、または築きたい提携関係のある企業や投資会社が対象です。",
+          "steps": [
+            [
+              "目標を共有する",
+              "会社の概要と達成したいことをお聞かせください。"
+            ],
+            [
+              "選択肢を検討する",
+              "取り組みを進めるための提携先、機会、判断すべきことを話し合います。"
+            ],
+            [
+              "次のステップを決める",
+              "何に優先して取り組むか、誰の関与が必要かを確認します。"
+            ]
+          ],
+          "share": [
+            "会社の概要と業種",
+            "目標や取り組んでいる事業",
+            "希望する支援内容",
+            "スケジュールと制約事項"
+          ],
+          "action": "事業の目標について相談する",
+          "prompt": "会社の概要、成長目標、希望する支援"
+        },
+        "building-materials": {
+          "title": "建設資材",
+          "summary": "プロジェクトの仕様と日程に合わせて資材調達をご相談いただけます。",
+          "intro": "建設プロジェクトの仕様と日程に合わせて、建設資材の調達をご相談いただけます。",
+          "details": "必要な資材、分かっている仕様や数量、プロジェクトの納品条件をお知らせください。",
+          "who": "指定の仕様と日程に沿って資材を調達する必要がある建設プロジェクト、およびその事業者が対象です。",
+          "steps": [
+            [
+              "必要な資材を共有する",
+              "分かっている資材の種類、仕様、数量をお知らせください。"
+            ],
+            [
+              "詳細を確認する",
+              "納品条件や、これから決める必要がある事項を確認します。"
+            ],
+            [
+              "見積もりの依頼への回答を受け取る",
+              "資材調達についてのお問い合わせに回答します。"
+            ]
+          ],
+          "share": [
+            "必要な資材",
+            "分かっている仕様と数量",
+            "納品場所と納期",
+            "必要な規格や証明書"
+          ],
+          "action": "資材の見積もりを依頼する",
+          "prompt": "資材の仕様、数量、納品条件"
+        },
+        "marketing": {
+          "title": "マーケティング",
+          "summary": "届けたい相手に合わせて、プロジェクトや会社の伝え方を整理します。",
+          "intro": "届けたい相手に合わせて、プロジェクトや会社の伝え方を整理します。",
+          "details": "紹介したい内容と届けたい相手をお知らせください。プロジェクトや事業計画に合う位置づけや、対外的な発信の支援についてご相談いただけます。",
+          "who": "投資家、パートナー、顧客に事業内容をよりよく伝えたいプロジェクトや企業が対象です。",
+          "steps": [
+            [
+              "発信する内容を共有する",
+              "プロジェクトまたは会社の概要と対象となる相手をお聞かせください。"
+            ],
+            [
+              "伝える内容を整理する",
+              "どう位置づけるか、どの場で発信するかを話し合います。"
+            ],
+            [
+              "次のステップを決める",
+              "最初に準備するものを決めます。"
+            ]
+          ],
+          "share": [
+            "紹介したい内容",
+            "届けたい相手",
+            "目標とスケジュール",
+            "すでにお持ちの資料"
+          ],
+          "action": "マーケティング支援について相談する",
+          "prompt": "紹介したい内容、届けたい相手、目標"
+        }
+      },
+      "partnerReferrals": {
+        "title": "パートナー紹介",
+        "lead": "ご相談内容を確認し、サービスを提供できるパートナーとのおつなぎを支援します。",
+        "responsibility": "Zenith Holdingがパートナーを紹介します。ご相談内容の確認とサービスの提供は、紹介先が行います。",
+        "nextStep": "該当する項目を選び、必要なことを簡単にお知らせください。ご紹介についてご相談いただけます。",
+        "badge": "紹介",
+        "requestAction": "パートナー紹介を依頼する",
+        "otherTitle": "ほかにご相談はありますか？",
+        "otherText": "どのようなパートナーの紹介が必要かお聞かせください。",
+        "prompt": "希望する紹介の種類"
+      },
+      "referralTopics": {
+        "financing": {
+          "title": "資金調達",
+          "text": "資金調達を支援するパートナーを紹介します。申請の承認は紹介先が判断します。"
+        },
+        "visa": {
+          "title": "ビザ",
+          "text": "企業や個人にビザや移民手続きの選択肢を案内できるパートナーを紹介します。"
+        },
+        "company-setup": {
+          "title": "会社設立",
+          "text": "会社の設立や登記を支援するパートナーを紹介します。"
+        },
+        "legal": {
+          "title": "法務",
+          "text": "プロジェクトや会社に関する法的なご質問に対応するパートナーを紹介します。"
+        }
+      },
+      "about": {
+        "title": "Zenith Holdingについて",
+        "lead": "建設事業の協業、事業開発、建設資材を一つの窓口でご相談いただけます。",
+        "audienceTitle": "ご相談の対象",
+        "audienceText": "建設プロジェクトや新たな事業を進めたい投資家、投資会社、個人の方と取り組みます。",
+        "processTitle": "取り組み方",
+        "finalTitle": "サービス内容を確認する",
+        "finalText": "サービスをご覧いただくか、プロジェクトについてお聞かせください。",
+        "steps": [
+          [
+            "目標から始める",
+            "最初に、達成したいことと現在の状況をお聞きします。"
+          ],
+          [
+            "適した窓口を見つける",
+            "目標に合ったサービス、またはより適した支援ができるパートナーをご案内します。"
+          ],
+          [
+            "役割と次の手順を明確にする",
+            "各当事者が何を担当し、次に何をするかを明確にします。"
+          ]
+        ]
+      },
+      "contact": {
+        "title": "Zenith Holdingへのお問い合わせ",
+        "lead": "プロジェクトや目標、お探しのサービスをお聞かせください。",
+        "pathsTitle": "お問い合わせから始める",
+        "pathsText": "ご希望のサービスを選ぶか、一般のお問い合わせをお送りください。"
+      },
+      "inquiry": {
+        "title": "プロジェクトについて相談する",
+        "eyebrow": "お問い合わせ",
+        "lead": "プロジェクトの概要や希望する支援をお聞かせください。",
+        "demoNote": "このフォームはテスト用です。入力内容はテスト後に破棄されます。",
+        "serviceLabel": "サービス",
+        "referralTopicLabel": "紹介の種類（任意）",
+        "selectTopic": "項目を選択",
+        "name": "お名前",
+        "email": "メールアドレス",
+        "message": "どのようなご相談ですか？",
+        "submit": "お問い合わせフォームを試す",
+        "generalTitle": "一般のお問い合わせ",
+        "generalPrompt": "必要なことを簡単にお聞かせください",
+        "completeTitle": "お問い合わせフォームのテストが完了しました",
+        "completeText": "入力内容の検証が完了しました。データは破棄されました。",
+        "backToServices": "サービス一覧に戻る"
+      },
+      "notFound": {
+        "title": "ページが見つかりません",
+        "lead": "アドレスをご確認いただくか、サービス一覧にお戻りください。"
+      },
+      "errors": {
+        "unsupportedTitle": "対応していないフォーム形式です",
+        "unsupportedMessage": "お問い合わせフォームから送信してください。",
+        "tooLargeTitle": "お問い合わせが長すぎます",
+        "tooLargeMessage": "内容を短くして、もう一度お試しください。",
+        "invalidTitle": "お問い合わせ内容をご確認ください",
+        "invalidMessage": "お名前、有効なメールアドレス、10〜2,000文字の本文を入力してください。",
+        "methodNotAllowed": "このリクエスト方法は許可されていません。",
+        "pageLoadFailed": "ページを読み込めませんでした。"
+      }
+    },
+    "fa": {
+      "direction": "rtl",
+      "shared": {
+        "skipToContent": "رفتن به محتوای اصلی",
+        "logoHome": "Zenith Holding · صفحه اصلی",
+        "footerNavigation": "پیوندهای پایین صفحه",
+        "menu": {
+          "home": "صفحه اصلی",
+          "services": "خدمات",
+          "partnerReferrals": "معرفی به شرکا",
+          "about": "درباره ما",
+          "contact": "تماس",
+          "language": "زبان",
+          "open": "باز کردن منو",
+          "close": "بستن منو",
+          "closeButton": "بستن"
+        },
+        "actions": {
+          "discussProject": "گفت‌وگو درباره پروژه",
+          "exploreServices": "مشاهده خدمات"
+        },
+        "copyright": "© Zenith Holding"
+      },
+      "meta": {
+        "defaultDescription": "مشارکت در ساخت، توسعه کسب‌وکار و مصالح ساختمانی برای سرمایه‌گذاران و شرکت‌های سرمایه‌گذاری.",
+        "directoryDescription": "مشارکت در ساخت، توسعه کسب‌وکار، مصالح ساختمانی، بازاریابی و معرفی به شرکا.",
+        "referralsDescription": "معرفی به شرکای تأمین مالی، ویزا، ثبت شرکت و امور حقوقی.",
+        "completeTitle": "پایان آزمایش فرم درخواست"
+      },
+      "directory": {
+        "title": "خدمات ما",
+        "lead": "مشارکت در ساخت، توسعه کسب‌وکار و مصالح ساختمانی خدمات اصلی ما هستند. بازاریابی و معرفی به شرکا هم در دسترس‌اند.",
+        "coreTitle": "خدمات اصلی",
+        "coreText": "سه مسیر برای شروع همکاری با Zenith Holding.",
+        "extraTitle": "خدمات تکمیلی",
+        "extraText": "خدماتی که در کنار پروژه یا برنامه کسب‌وکارتان می‌توانند به شما کمک کنند.",
+        "finalTitle": "از کجا شروع کنیم؟",
+        "finalText": "کمی درباره پروژه یا هدفتان بگویید تا مسیر مناسب را پیدا کنیم."
+      },
+      "servicePage": {
+        "coreService": "خدمت اصلی",
+        "allServices": "همه خدمات",
+        "startConversation": "شروع گفت‌وگو",
+        "howItWorks": "مراحل کار",
+        "whatToShare": "چه اطلاعاتی آماده کنید؟",
+        "moreServices": "خدمات دیگر",
+        "readyToStart": "آماده‌اید شروع کنیم؟"
+      },
+      "services": {
+        "construction-partnerships": {
+          "title": "مشارکت در ساخت",
+          "summary": "در پروژه‌های ساختمانی مشارکت کنید، از تعریف فرصت تا توافق درباره شیوه همکاری.",
+          "intro": "راه‌های مشارکت در پروژه‌های ساختمانی را بررسی کنید، از تعریف فرصت تا گفت‌وگو درباره شیوه همکاری.",
+          "details": "بگویید پروژه در چه مرحله‌ای است، چه هدفی دارید و می‌خواهید چه نقشی داشته باشید. می‌توانیم گفت‌وگو را از خود فرصت، اولویت‌های شما و سهم احتمالی هر طرف شروع کنیم.",
+          "who": "برای سرمایه‌گذاران و شرکت‌های سرمایه‌گذاری که می‌خواهند در ساخت مشارکت کنند و افرادی که پروژه‌ای دارند.",
+          "steps": [
+            [
+              "فرصت را معرفی کنید",
+              "درباره پروژه، مرحله فعلی و آنچه دنبالش هستید بگویید."
+            ],
+            [
+              "تناسب همکاری را بررسی کنید",
+              "درباره اولویت‌ها، نقش مدنظرتان و سهم احتمالی هر طرف گفت‌وگو می‌کنیم."
+            ],
+            [
+              "قدم بعدی را مشخص کنید",
+              "با هم تعیین می‌کنیم چه موضوعی را در ادامه بررسی کنیم و چه کسانی باید درگیر شوند."
+            ]
+          ],
+          "share": [
+            "معرفی پروژه و موقعیت آن",
+            "مرحله فعلی پروژه",
+            "نوع مشارکت مدنظرتان",
+            "زمان‌بندی و محدودیت‌های احتمالی"
+          ],
+          "action": "گفت‌وگو درباره مشارکت در ساخت",
+          "prompt": "مرحله پروژه، هدف‌ها و نوع مشارکت مدنظرتان"
+        },
+        "business-development": {
+          "title": "توسعه کسب‌وکار",
+          "summary": "فرصت‌های رشد را شناسایی کنید، همکاری‌های تازه بسازید و طرح بعدی کسب‌وکارتان را پیش ببرید.",
+          "intro": "فرصت‌های رشد را شناسایی کنید، همکاری‌های تازه بسازید و طرح بعدی کسب‌وکارتان را پیش ببرید.",
+          "details": "از اولویت‌های شرکت و فرصت‌هایی که بررسی می‌کنید بگویید. می‌توانیم درباره روابط، منابع و تصمیم‌هایی که به پیشبرد کار کمک می‌کنند گفت‌وگو کنیم.",
+          "who": "برای شرکت‌ها و مجموعه‌های سرمایه‌گذاری که هدفی برای رشد، طرحی تازه یا همکاری مشخصی در نظر دارند.",
+          "steps": [
+            [
+              "از هدفتان بگویید",
+              "شرکتتان را معرفی کنید و بگویید چه می‌خواهید به دست بیاورید."
+            ],
+            [
+              "گزینه‌ها را بررسی کنید",
+              "درباره همکاری‌ها، فرصت‌ها و تصمیم‌هایی گفت‌وگو می‌کنیم که به پیشرفت کار کمک می‌کنند."
+            ],
+            [
+              "قدم بعدی را مشخص کنید",
+              "توافق می‌کنیم اول سراغ کدام گزینه برویم و چه کسانی باید درگیر شوند."
+            ]
+          ],
+          "share": [
+            "معرفی شرکت و حوزه فعالیت آن",
+            "هدف یا طرحی که روی آن کار می‌کنید",
+            "نوع کمکی که دنبالش هستید",
+            "زمان‌بندی و محدودیت‌های احتمالی"
+          ],
+          "action": "گفت‌وگو درباره هدف‌های کسب‌وکار",
+          "prompt": "شرکت، اهداف رشد و نوع کمک مدنظرتان"
+        },
+        "building-materials": {
+          "title": "مصالح ساختمانی",
+          "summary": "استعلام تأمین مصالح را بر اساس مشخصات و زمان‌بندی پروژه شروع کنید.",
+          "intro": "برای تأمین مصالح ساختمانی متناسب با مشخصات و زمان‌بندی پروژه‌تان استعلام بگیرید.",
+          "details": "مصالح موردنیاز، مشخصات و مقادیری را که می‌دانید و شرایط تحویل پروژه با ما در میان بگذارید.",
+          "who": "برای پروژه‌های ساختمانی و شرکت‌هایی که باید مصالح را طبق مشخصات و زمان‌بندی تأمین کنند.",
+          "steps": [
+            [
+              "نیازتان را توضیح دهید",
+              "نوع مصالح، مشخصات و مقادیری را که در دست دارید بفرستید."
+            ],
+            [
+              "جزئیات را تأیید کنید",
+              "شرایط تحویل و مواردی را که هنوز باید مشخص شوند مرور می‌کنیم."
+            ],
+            [
+              "پاسخ استعلام را دریافت کنید",
+              "به استعلام تأمین مصالح شما پاسخ می‌دهیم."
+            ]
+          ],
+          "share": [
+            "مصالح موردنیاز",
+            "مشخصات و مقادیر در صورت دسترسی",
+            "محل و زمان تحویل",
+            "استانداردها یا گواهی‌های لازم"
+          ],
+          "action": "استعلام قیمت مصالح",
+          "prompt": "مشخصات و مقادیر مصالح و شرایط تحویل"
+        },
+        "marketing": {
+          "title": "بازاریابی",
+          "summary": "پروژه یا شرکتتان را برای مخاطبانی که می‌خواهید به آن‌ها برسید، درست معرفی کنید.",
+          "intro": "پروژه یا شرکتتان را برای مخاطبانی که می‌خواهید به آن‌ها برسید، درست معرفی کنید.",
+          "details": "بگویید چه چیزی را معرفی می‌کنید و مخاطبتان کیست. می‌توانیم بررسی کنیم جایگاه‌سازی و فعالیت‌های مرتبط با بازار چطور در کنار برنامه پروژه یا کسب‌وکارتان قرار بگیرد.",
+          "who": "برای پروژه‌ها و شرکت‌هایی که می‌خواهند سرمایه‌گذاران، شرکا یا مشتریان بهتر آن‌ها را بشناسند.",
+          "steps": [
+            [
+              "موضوع معرفی را مشخص کنید",
+              "درباره پروژه یا شرکت و مخاطبانش بگویید."
+            ],
+            [
+              "پیام را شکل دهید",
+              "درباره نحوه معرفی و جایی که باید دیده شود گفت‌وگو می‌کنیم."
+            ],
+            [
+              "قدم بعدی را مشخص کنید",
+              "تعیین می‌کنیم اول چه چیزی آماده شود."
+            ]
+          ],
+          "share": [
+            "موضوعی که می‌خواهید معرفی کنید",
+            "مخاطبانی که می‌خواهید به آن‌ها برسید",
+            "هدف‌ها و زمان‌بندی",
+            "محتوا یا اقلامی که از قبل دارید"
+          ],
+          "action": "گفت‌وگو درباره پشتیبانی بازاریابی",
+          "prompt": "موضوع معرفی، مخاطبان و هدف‌هایتان"
+        }
+      },
+      "partnerReferrals": {
+        "title": "معرفی به شرکا",
+        "lead": "به شما کمک می‌کنیم با شریکی ارتباط بگیرید که بتواند درخواستتان را بررسی کند و خدمت را ارائه دهد.",
+        "responsibility": "Zenith Holding شما را معرفی می‌کند. شریک درخواستتان را بررسی می‌کند و خدمت را ارائه می‌دهد.",
+        "nextStep": "موضوع مناسب را انتخاب کنید و کمی درباره نیازتان بگویید تا در مورد معرفی با شما گفت‌وگو کنیم.",
+        "badge": "ارجاع",
+        "requestAction": "درخواست معرفی به شریک",
+        "otherTitle": "دنبال موضوع دیگری هستید؟",
+        "otherText": "بگویید معرفی به چه نوع شریکی می‌تواند کمکتان کند.",
+        "prompt": "نوع معرفی‌ای که به شما کمک می‌کند"
+      },
+      "referralTopics": {
+        "financing": {
+          "title": "تأمین مالی",
+          "text": "معرفی به شریک تأمین مالی. تصمیم درباره تأیید درخواست با شریک است."
+        },
+        "visa": {
+          "title": "ویزا",
+          "text": "معرفی به شریکی که می‌تواند به شرکت‌ها یا افراد درباره مسیرهای ویزا و مهاجرت مشاوره بدهد."
+        },
+        "company-setup": {
+          "title": "ثبت شرکت",
+          "text": "معرفی به شریکی که برای تأسیس و ثبت شرکت کمک می‌کند."
+        },
+        "legal": {
+          "title": "امور حقوقی",
+          "text": "معرفی به شریک حقوقی برای سؤال‌های مرتبط با پروژه یا شرکتتان."
+        }
+      },
+      "about": {
+        "title": "درباره Zenith Holding",
+        "lead": "مشارکت در ساخت، توسعه کسب‌وکار و تأمین مصالح ساختمانی در یک مجموعه.",
+        "audienceTitle": "با چه کسانی همکاری می‌کنیم؟",
+        "audienceText": "با سرمایه‌گذاران، شرکت‌های سرمایه‌گذاری و افرادی همکاری می‌کنیم که می‌خواهند یک پروژه ساختمانی یا طرح کسب‌وکار را پیش ببرند.",
+        "processTitle": "روش کار ما",
+        "finalTitle": "با خدمات ما آشنا شوید",
+        "finalText": "خدمات را ببینید یا درباره پروژه‌تان بگویید.",
+        "steps": [
+          [
+            "از هدفتان شروع می‌کنیم",
+            "هر گفت‌وگو با هدف شما و وضعیت فعلی‌تان شروع می‌شود."
+          ],
+          [
+            "مسیر مناسب را پیدا می‌کنیم",
+            "متناسب با هدفتان، یک خدمت معرفی می‌کنیم یا شما را به شریک مناسب ارجاع می‌دهیم."
+          ],
+          [
+            "قدم بعدی را روشن می‌کنیم",
+            "مشخص است مسئولیت هر طرف چیست و قدم بعدی کدام است."
+          ]
+        ]
+      },
+      "contact": {
+        "title": "تماس با Zenith Holding",
+        "lead": "درباره پروژه، هدف‌ها یا خدمتی که دنبالش هستید بگویید.",
+        "pathsTitle": "با یک درخواست شروع کنید",
+        "pathsText": "اگر می‌دانید چه نیازی دارید، خدمت را انتخاب کنید. می‌توانید درخواست عمومی هم ثبت کنید."
+      },
+      "inquiry": {
+        "title": "گفت‌وگو درباره پروژه",
+        "eyebrow": "درخواست",
+        "lead": "کمی درباره پروژه یا کمکی که نیاز دارید بگویید.",
+        "demoNote": "می‌توانید این فرم آزمایشی را امتحان کنید. اطلاعات واردشده پس از آزمایش حذف می‌شود.",
+        "serviceLabel": "خدمت",
+        "referralTopicLabel": "موضوع ارجاع (اختیاری)",
+        "selectTopic": "موضوعی انتخاب کنید",
+        "name": "نام",
+        "email": "ایمیل",
+        "message": "دوست دارید درباره چه موضوعی صحبت کنیم؟",
+        "submit": "آزمایش فرم درخواست",
+        "generalTitle": "درخواست عمومی",
+        "generalPrompt": "کمی درباره نیازتان بگویید",
+        "completeTitle": "آزمایش فرم درخواست تمام شد",
+        "completeText": "اطلاعات فرم معتبر بود و پس از آزمایش حذف شد.",
+        "backToServices": "بازگشت به خدمات"
+      },
+      "notFound": {
+        "title": "صفحه پیدا نشد",
+        "lead": "آدرس را بررسی کنید یا به صفحه خدمات برگردید."
+      },
+      "errors": {
+        "unsupportedTitle": "قالب فرم پشتیبانی نمی‌شود",
+        "unsupportedMessage": "برای ثبت این درخواست از فرم سایت استفاده کنید.",
+        "tooLargeTitle": "درخواست بیش از حد طولانی است",
+        "tooLargeMessage": "پیام را کوتاه‌تر کنید و دوباره امتحان کنید.",
+        "invalidTitle": "درخواست را بررسی کنید",
+        "invalidMessage": "نام، ایمیل معتبر و پیامی بین ۱۰ تا ۲٬۰۰۰ نویسه وارد کنید.",
+        "methodNotAllowed": "این روش مجاز نیست.",
+        "pageLoadFailed": "صفحه بارگیری نشد."
+      }
+    },
+    "ru": {
+      "direction": "ltr",
+      "shared": {
+        "skipToContent": "Перейти к содержанию",
+        "logoHome": "Zenith Holding · Главная",
+        "footerNavigation": "Навигация внизу страницы",
+        "menu": {
+          "home": "Главная",
+          "services": "Услуги",
+          "partnerReferrals": "Знакомство с партнёрами",
+          "about": "О компании",
+          "contact": "Контакты",
+          "language": "Язык",
+          "open": "Открыть меню",
+          "close": "Закрыть меню",
+          "closeButton": "Закрыть"
+        },
+        "actions": {
+          "discussProject": "Обсудить проект",
+          "exploreServices": "Посмотреть услуги"
+        },
+        "copyright": "© Zenith Holding"
+      },
+      "meta": {
+        "defaultDescription": "Партнёрство в строительстве, развитие бизнеса и строительные материалы для инвесторов и инвестиционных компаний.",
+        "directoryDescription": "Партнёрство в строительстве, развитие бизнеса, строительные материалы, маркетинг и знакомство с партнёрами.",
+        "referralsDescription": "Знакомство с партнёрами по финансированию, визам, регистрации компаний и юридическим вопросам.",
+        "completeTitle": "Проверка формы завершена"
+      },
+      "directory": {
+        "title": "Чем мы занимаемся",
+        "lead": "Партнёрство в строительстве, развитие бизнеса и строительные материалы — наши основные услуги. Также доступны маркетинг и знакомство с партнёрами.",
+        "coreTitle": "Основные услуги",
+        "coreText": "Три способа начать работу с Zenith Holding.",
+        "extraTitle": "Дополнительные услуги",
+        "extraText": "Поддержка, которая дополняет ваш проект или бизнес-план.",
+        "finalTitle": "С чего начать?",
+        "finalText": "Кратко расскажите о своём проекте или цели, и мы подскажем, куда обратиться."
+      },
+      "servicePage": {
+        "coreService": "Основная услуга",
+        "allServices": "Все услуги",
+        "startConversation": "Начнём обсуждение",
+        "howItWorks": "Как это работает",
+        "whatToShare": "Какие сведения подготовить",
+        "moreServices": "Другие услуги",
+        "readyToStart": "Готовы начать?"
+      },
+      "services": {
+        "construction-partnerships": {
+          "title": "Партнёрство в строительстве",
+          "summary": "Участвуйте в строительных проектах — от определения возможности до согласования формата партнёрства.",
+          "intro": "Узнайте, как принять участие в строительном проекте — от определения возможности до обсуждения формата партнёрства.",
+          "details": "Расскажите, на какой стадии проект, чего вы хотите добиться и какую роль готовы взять на себя. Начать можно с обсуждения самой возможности, ваших приоритетов и вклада каждой стороны.",
+          "who": "Для инвесторов и инвестиционных компаний, которые хотят участвовать в строительных проектах, а также для частных лиц с собственным проектом.",
+          "steps": [
+            [
+              "Расскажите о возможности",
+              "Опишите проект, его стадию и то, что вы ищете."
+            ],
+            [
+              "Обсудите, подходит ли партнёрство",
+              "Обсудим ваши приоритеты, желаемую роль и возможный вклад каждой стороны."
+            ],
+            [
+              "Согласуйте следующий шаг",
+              "Вместе решим, что изучить дальше и кого нужно привлечь."
+            ]
+          ],
+          "share": [
+            "Описание и местоположение проекта",
+            "Текущая стадия проекта",
+            "Предполагаемый формат участия",
+            "Сроки и возможные ограничения"
+          ],
+          "action": "Обсудить партнёрство в строительстве",
+          "prompt": "Стадия проекта, цели и предполагаемый формат участия"
+        },
+        "business-development": {
+          "title": "Развитие бизнеса",
+          "summary": "Найдите возможности для роста, наладьте новые партнёрства и развивайте следующую бизнес-инициативу.",
+          "intro": "Найдите возможности для роста, наладьте новые партнёрства и развивайте следующую бизнес-инициативу.",
+          "details": "Расскажите о приоритетах компании и возможностях, которые вы рассматриваете. Мы можем обсудить, какие связи, ресурсы и решения помогут продвинуться дальше.",
+          "who": "Для компаний и инвестиционных организаций, у которых есть цель роста, новая инициатива или планы на партнёрство.",
+          "steps": [
+            [
+              "Расскажите о цели",
+              "Опишите свою компанию и то, чего хотите добиться."
+            ],
+            [
+              "Изучите варианты",
+              "Обсудим партнёрства, возможности и решения, которые помогут продвинуться."
+            ],
+            [
+              "Согласуйте следующий шаг",
+              "Определим, за что взяться в первую очередь и кого привлечь."
+            ]
+          ],
+          "share": [
+            "Ваша компания и её сфера деятельности",
+            "Цель или инициатива, над которой вы работаете",
+            "Поддержка, которую вы ищете",
+            "Сроки и возможные ограничения"
+          ],
+          "action": "Обсудить цели бизнеса",
+          "prompt": "Компания, цели роста и необходимая поддержка"
+        },
+        "building-materials": {
+          "title": "Строительные материалы",
+          "summary": "Подготовьте запрос на поставку с учётом спецификаций и сроков проекта.",
+          "intro": "Подготовьте запрос на поставку строительных материалов с учётом спецификаций и сроков проекта.",
+          "details": "Сообщите, какие материалы нужны, какие спецификации и количества вам уже известны и каковы требования к доставке.",
+          "who": "Для строительных проектов и компаний, которым требуются материалы по заданным спецификациям и графику.",
+          "steps": [
+            [
+              "Расскажите о потребности",
+              "Укажите известные вам материалы, спецификации и количества."
+            ],
+            [
+              "Подтвердите детали",
+              "Мы уточним требования к доставке и параметры, которые ещё предстоит определить."
+            ],
+            [
+              "Получите ответ на запрос цены",
+              "Мы ответим на ваш запрос о поставке материалов."
+            ]
+          ],
+          "share": [
+            "Необходимые материалы",
+            "Известные спецификации и количества",
+            "Место и сроки доставки",
+            "Требуемые стандарты или сертификаты"
+          ],
+          "action": "Запросить цену на материалы",
+          "prompt": "Спецификации и количество материалов, требования к доставке"
+        },
+        "marketing": {
+          "title": "Маркетинг",
+          "summary": "Определите, как представить проект или компанию нужной аудитории.",
+          "intro": "Определите, как представить проект или компанию нужной аудитории.",
+          "details": "Расскажите, что вы продвигаете и к кому хотите обратиться. Мы можем обсудить, как позиционирование и поддержка выхода на рынок дополнят ваш проект или бизнес-план.",
+          "who": "Для команд проектов и компаний, которые хотят понятно представить себя инвесторам, партнёрам или клиентам.",
+          "steps": [
+            [
+              "Расскажите, что вы продвигаете",
+              "Опишите проект или компанию и её аудиторию."
+            ],
+            [
+              "Сформулируйте сообщение",
+              "Обсудим, как представить проект или компанию и где об этом рассказать."
+            ],
+            [
+              "Согласуйте следующий шаг",
+              "Определим, что подготовить в первую очередь."
+            ]
+          ],
+          "share": [
+            "Что вы продвигаете",
+            "К кому хотите обратиться",
+            "Цели и сроки",
+            "Материалы, которые у вас уже есть"
+          ],
+          "action": "Обсудить поддержку в маркетинге",
+          "prompt": "Что вы продвигаете, ваша аудитория и цели"
+        }
+      },
+      "partnerReferrals": {
+        "title": "Знакомство с партнёрами",
+        "lead": "Мы поможем связаться с партнёром, который сможет рассмотреть ваш запрос и оказать услугу.",
+        "responsibility": "Zenith Holding знакомит вас с партнёром. Партнёр рассматривает запрос и оказывает услугу.",
+        "nextStep": "Выберите подходящую тему и кратко опишите потребность. Мы обсудим с вами, к какому партнёру можно обратиться.",
+        "badge": "Знакомство с партнёром",
+        "requestAction": "Запросить знакомство с партнёром",
+        "otherTitle": "Нужна помощь по другому вопросу?",
+        "otherText": "Расскажите, с каким специалистом или партнёром вам было бы полезно связаться.",
+        "prompt": "С каким партнёром вам полезно связаться"
+      },
+      "referralTopics": {
+        "financing": {
+          "title": "Финансирование",
+          "text": "Знакомство с партнёром по финансированию. Решение об одобрении заявки принимает партнёр."
+        },
+        "visa": {
+          "title": "Визы",
+          "text": "Знакомство с партнёром, который может консультировать компании и частных лиц по визовым и иммиграционным процедурам."
+        },
+        "company-setup": {
+          "title": "Регистрация компании",
+          "text": "Знакомство с партнёром, который помогает с учреждением и регистрацией компании."
+        },
+        "legal": {
+          "title": "Юридические вопросы",
+          "text": "Знакомство с юридическим партнёром по вопросам, связанным с вашим проектом или компанией."
+        }
+      },
+      "about": {
+        "title": "О Zenith Holding",
+        "lead": "Партнёрство в строительстве, развитие бизнеса и строительные материалы в одном месте.",
+        "audienceTitle": "С кем мы работаем",
+        "audienceText": "Мы работаем с инвесторами, инвестиционными компаниями и частными лицами, которые хотят развивать строительный проект или бизнес-инициативу.",
+        "processTitle": "Как мы работаем",
+        "finalTitle": "Посмотрите, чем мы занимаемся",
+        "finalText": "Изучите услуги или расскажите о своём проекте.",
+        "steps": [
+          [
+            "Начинаем с вашей цели",
+            "Сначала выясняем, чего вы хотите добиться и на каком этапе находитесь."
+          ],
+          [
+            "Находим подходящий вариант",
+            "Подбираем услугу под вашу цель или знакомим с партнёром, который лучше подходит для этой задачи."
+          ],
+          [
+            "Уточняем, что дальше",
+            "Вы знаете, кто за что отвечает и каким будет следующий шаг."
+          ]
+        ]
+      },
+      "contact": {
+        "title": "Связаться с Zenith Holding",
+        "lead": "Расскажите о проекте, целях или услуге, которую вы ищете.",
+        "pathsTitle": "Начните с запроса",
+        "pathsText": "Выберите услугу, если знаете, что вам нужно, или отправьте общий запрос."
+      },
+      "inquiry": {
+        "title": "Обсудить проект",
+        "eyebrow": "Запрос",
+        "lead": "Кратко расскажите о проекте или о необходимой поддержке.",
+        "demoNote": "Это тестовая форма. Введённые данные удаляются после проверки.",
+        "serviceLabel": "Услуга",
+        "referralTopicLabel": "Тема обращения к партнёру (необязательно)",
+        "selectTopic": "Выберите тему",
+        "name": "Имя",
+        "email": "Электронная почта",
+        "message": "Что вы хотите обсудить?",
+        "submit": "Проверить форму запроса",
+        "generalTitle": "Общий запрос",
+        "generalPrompt": "Кратко опишите, что вам нужно",
+        "completeTitle": "Проверка формы запроса завершена",
+        "completeText": "Проверка данных прошла успешно. Введённые сведения удалены.",
+        "backToServices": "Вернуться к услугам"
+      },
+      "notFound": {
+        "title": "Страница не найдена",
+        "lead": "Проверьте адрес или вернитесь к списку услуг."
+      },
+      "errors": {
+        "unsupportedTitle": "Формат формы не поддерживается",
+        "unsupportedMessage": "Отправьте запрос через форму на сайте.",
+        "tooLargeTitle": "Запрос слишком длинный",
+        "tooLargeMessage": "Сократите сообщение и попробуйте снова.",
+        "invalidTitle": "Проверьте свой запрос",
+        "invalidMessage": "Укажите имя, действительный адрес электронной почты и сообщение длиной от 10 до 2 000 символов.",
+        "methodNotAllowed": "Этот метод запроса не разрешён.",
+        "pageLoadFailed": "Не удалось загрузить страницу."
+      }
+    }
+  }
+}
