@@ -117,7 +117,14 @@ function render(code, locale) {
 }
 
 /* Show the page in `code` ("en" restores the English original). Resolves once the words are in place. */
+/* The inner pages are rendered on the server, which cannot read localStorage, so the choice is also kept in a plain cookie
+   (just the language code, a year, this site only) for it to read. */
+function rememberForServer(code) {
+  try { document.cookie = `zenith-lang=${code}; path=/; max-age=31536000; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`; } catch { /* cookies can be blocked */ }
+}
+
 export async function applyLocale(code) {
+  rememberForServer(code);
   let locale = null;
   if (code !== 'en') {
     try { locale = (await load())[code] ?? null; } catch { locale = null; }

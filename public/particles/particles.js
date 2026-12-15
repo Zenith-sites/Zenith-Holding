@@ -973,7 +973,7 @@ function startLeave(duration) {
 const languageToast = document.querySelector('#lang-toast');
 let toastTimer = 0;
 let reopening = false;
-const languageNote = (chosen) => (chosen.code === 'en' ? '' : `Homepage in ${chosen.english}. Other pages are in English for now.`);
+const languageNote = () => ''; /* every page follows the language now, so there is nothing extra to say */
 async function reopenLanguage() {
   if (reopening || !language) return;
   reopening = true;

@@ -164,27 +164,10 @@ html.choosing .loader-text, html.choosing .loader-note { opacity: 0; }
 
 /* Translated home page (see locale.js). The picker itself stays left to right. */
 
-/* Right to left (Arabic, Persian): the grid and flex layouts mirror on their own; these fix the physical values
-   that live in the shared header and menu without editing them. */
-html[dir='rtl'] .header-actions { margin-left: 0; margin-right: auto; }
-html[dir='rtl'] .menu-list { right: auto; left: 0; text-align: left; }
-html[dir='rtl'] .menu-list a, html[dir='rtl'] .menu-list button { text-align: left; transition: padding-left .25s var(--ease), color .2s; }
-html[dir='rtl'] .menu-list a:hover, html[dir='rtl'] .menu-list a:focus-visible, html[dir='rtl'] .menu-list button:hover, html[dir='rtl'] .menu-list button:focus-visible { padding-right: 0; padding-left: 16px; }
+/* Right to left and the language fonts live in base.css (the inner pages need them too). Here: the home page's own parts. */
 html[dir='rtl'] .scroll-hint::after { transform-origin: right; }
-html[dir='rtl'] .action { text-align: right; }
 
-/* Non-Latin scripts: system fonts (the brand fonts have no glyphs for them), no letter-spacing or capitals, which break
-   joined Arabic and Devanagari, and a taller line so marks above and below the line are not clipped. */
-html:lang(ar) { --display: 'Segoe UI', Tahoma, 'Geeza Pro', 'Noto Sans Arabic', 'Noto Naskh Arabic', Dubai, sans-serif; font-family: Instrument, var(--display); }
-/* Persian uses Estedad (SIL OFL, self-hosted, Arabic-script glyphs only, so Latin names stay in Instrument). */
-@font-face { font-family: Estedad; src: url('/fonts/estedad-400.woff2') format('woff2'); font-weight: 400 600; font-display: swap; unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC; }
-@font-face { font-family: Estedad; src: url('/fonts/estedad-700.woff2') format('woff2'); font-weight: 700; font-display: swap; unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC; }
-html:lang(fa) { --display: Estedad, Tahoma, 'Segoe UI', 'Geeza Pro', 'Noto Sans Arabic', sans-serif; font-family: Estedad, Instrument, var(--display); }
-html:lang(hi) { --display: 'Nirmala UI', 'Kohinoor Devanagari', 'Noto Sans Devanagari', Mangal, sans-serif; font-family: Instrument, var(--display); }
-html:lang(ja) { --display: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', Meiryo, 'Noto Sans CJK JP', 'Noto Sans JP', sans-serif; font-family: Instrument, var(--display); }
-html:lang(zh-Hans) { --display: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif; font-family: Instrument, var(--display); }
-html:lang(ar) :is(h1, h2), html:lang(fa) :is(h1, h2), html:lang(hi) :is(h1, h2), html:lang(ja) :is(h1, h2), html:lang(zh-Hans) :is(h1, h2) { letter-spacing: 0; text-transform: none; line-height: 1.22; }
-html:lang(ar) :is(.eyebrow, .scroll-hint), html:lang(fa) :is(.eyebrow, .scroll-hint), html:lang(hi) :is(.eyebrow, .scroll-hint), html:lang(ja) :is(.eyebrow, .scroll-hint), html:lang(zh-Hans) :is(.eyebrow, .scroll-hint) { letter-spacing: 0; text-transform: none; }
+/* Non-Latin scripts and Russian: smaller headings, because the glyphs are wider or taller than the Latin condensed face. */
 html:lang(ar) .lead, html:lang(fa) .lead, html:lang(hi) .lead { line-height: 1.8; }
 html:lang(ar) h1, html:lang(fa) h1, html:lang(hi) h1, html:lang(ja) h1, html:lang(zh-Hans) h1 { font-size: clamp(2.8rem, 5.2vw, 6.2rem); }
 html:lang(ar) h2, html:lang(fa) h2, html:lang(hi) h2, html:lang(ja) h2, html:lang(zh-Hans) h2 { font-size: clamp(2.6rem, 5.4vw, 5.8rem); }
@@ -192,8 +175,6 @@ html:lang(ar) #start-title, html:lang(fa) #start-title, html:lang(hi) #start-tit
 /* An outline stroke cuts through joined letters, so those scripts get a solid copper word instead. */
 html:lang(ar) .outline, html:lang(fa) .outline, html:lang(hi) .outline { color: var(--copper); -webkit-text-stroke: 0; }
 
-/* Russian: Cyrillic is wider than the Latin condensed face and the brand font has no Cyrillic, so the headings are smaller. */
-html:lang(ru) { --display: 'Roboto Condensed', 'Arial Narrow', Oswald, 'Helvetica Neue', Arial, sans-serif; }
 html:lang(ru) h1 { font-size: clamp(2.6rem, 4.6vw, 5.6rem); line-height: .98; }
 html:lang(ru) h2 { font-size: clamp(2.5rem, 4.8vw, 5.4rem); line-height: .98; }
 html:lang(ru) #start-title { font-size: clamp(2.3rem, 4.4vw, 4.8rem); }
@@ -205,8 +186,4 @@ html:lang(ru) #start-title { font-size: clamp(2.3rem, 4.4vw, 4.8rem); }
   html:lang(ru) h1 { font-size: clamp(2.3rem, 10.5vw, 4rem); }
   html:lang(ru) h2 { font-size: clamp(2.2rem, 9.8vw, 3.6rem); }
   html:lang(ru) #start-title { font-size: clamp(1.8rem, 7.4vw, 2.6rem); }
-}
-/* The Japanese header action is too long to sit beside the logo and menu on the narrowest phones; the same action stays in the page. */
-@media (max-width: 400px) {
-  html:lang(ja) .header-link { display: none; }
 }
