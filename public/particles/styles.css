@@ -175,7 +175,11 @@ html[dir='rtl'] .action { text-align: right; }
 
 /* Non-Latin scripts: system fonts (the brand fonts have no glyphs for them), no letter-spacing or capitals, which break
    joined Arabic and Devanagari, and a taller line so marks above and below the line are not clipped. */
-html:lang(ar), html:lang(fa) { --display: 'Segoe UI', Tahoma, 'Geeza Pro', 'Noto Sans Arabic', 'Noto Naskh Arabic', Dubai, sans-serif; font-family: Instrument, var(--display); }
+html:lang(ar) { --display: 'Segoe UI', Tahoma, 'Geeza Pro', 'Noto Sans Arabic', 'Noto Naskh Arabic', Dubai, sans-serif; font-family: Instrument, var(--display); }
+/* Persian uses Estedad (SIL OFL, self-hosted, Arabic-script glyphs only, so Latin names stay in Instrument). */
+@font-face { font-family: Estedad; src: url('/fonts/estedad-400.woff2') format('woff2'); font-weight: 400 600; font-display: swap; unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC; }
+@font-face { font-family: Estedad; src: url('/fonts/estedad-700.woff2') format('woff2'); font-weight: 700; font-display: swap; unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC; }
+html:lang(fa) { --display: Estedad, Tahoma, 'Segoe UI', 'Geeza Pro', 'Noto Sans Arabic', sans-serif; font-family: Estedad, Instrument, var(--display); }
 html:lang(hi) { --display: 'Nirmala UI', 'Kohinoor Devanagari', 'Noto Sans Devanagari', Mangal, sans-serif; font-family: Instrument, var(--display); }
 html:lang(ja) { --display: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', Meiryo, 'Noto Sans CJK JP', 'Noto Sans JP', sans-serif; font-family: Instrument, var(--display); }
 html:lang(zh-Hans) { --display: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif; font-family: Instrument, var(--display); }
